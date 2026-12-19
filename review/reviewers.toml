@@ -1,0 +1,30 @@
+# Reviewer registry. One table per reviewer; review/README.md explains the fields.
+# tools/reviews.py validates this file in check.sh and reports each reviewer's last run.
+
+[handoff-review]
+purpose = "Gate before a ledger handoff: check.sh, scope against the claim, repo standards the tools can't see, the ledger entry"
+trigger = "pre-handoff"
+scope = "a commit range and the thread's claimed paths"
+verdict = "PASS or FAIL"
+deterministic = "tools/check.sh"
+
+[ux-review]
+purpose = "For each UI component: who uses it, what they need to see and decide, and whether it meets the UX standards; ends with a fix prompt"
+trigger = "per-component"
+scope = "one or more ui/src/panels or chrome components, or a stage"
+verdict = "PASS or FAIL"
+deterministic = "npm run check --prefix ui"
+
+[cruft-audit]
+purpose = "Doc maintenance: over-indexing, oversteering, dead code and docs, duplicated or stale facts"
+trigger = "periodic"
+scope = "the whole repo"
+verdict = "FINDINGS"
+deterministic = "tools/repo_lint.py"
+
+[rules-redteam]
+purpose = "Challenge-rules compliance: truth reads, case-keyed behaviour, manifest lies, rule gaps, evidence quality"
+trigger = "pre-submit"
+scope = "the whole repo, or a new module before it is marked fixed"
+verdict = "YES, NO or AT RISK (would a judge disqualify it today)"
+deterministic = "tools/submission/rules_audit.py"

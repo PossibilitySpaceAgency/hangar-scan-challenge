@@ -1,0 +1,28 @@
+// Hosted submission: a Worker in front of the Python runner container, results in R2.
+// Deploy steps, cost and limits: src/hangar/service/README.md § Hosting.
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "hangar-scan",
+  "main": "src/index.ts",
+  "compatibility_date": "2026-12-01",
+  "triggers": { "crons": ["17 * * * *"] },
+  "observability": { "enabled": true },
+  // The full app (ui/scripts/build-hosted.sh): app at /, old upload page at /simple, replay, examples.
+  // Static assets are served before the Worker runs.
+  "assets": { "directory": "./public" },
+  "containers": [
+    {
+      "class_name": "Runner",
+      // Root Dockerfile, built with the repo root as context (the map STL is copied in).
+      "image": "../../Dockerfile",
+      "image_build_context": "../..",
+      // 4 vCPU, 12 GiB, 20 GB disk: the largest default size. The 787 baseline peaks well under it.
+      "instance_type": "standard-4",
+      "max_instances": 3
+    }
+  ],
+  "durable_objects": { "bindings": [{ "name": "RUNNER", "class_name": "Runner" }] },
+  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["Runner"] }],
+  "r2_buckets": [{ "binding": "RESULTS", "bucket_name": "hangar-scan-results" }],
+  "vars": { "RUNNERS": "3", "MAX_UPLOAD_MB": "100" }
+}

@@ -1,0 +1,44 @@
+# Retired placements and thin-wire annotations for reproducing the 12/17 experiments only.
+[[case]]
+id = "mast-guyed"
+mesh = ".local/objects/mast-guyed/model.stl"
+tests = "Features thinner than a pixel at range; honest failure expected"
+placements = [
+  { name = "a", x = -15.0, y = 5.0, yaw = 0.0 },
+  { name = "b", x = 20.0, y = -10.0, yaw = 45.0, held_out = true },
+]
+
+# Judge only. Half-open triangle intervals in prepare.py mast_guyed() append order.
+# Each wire has 11,680 faces followed by a 12-face plate and 64-face fitting.
+[case.thin_feature_ranges]
+wire_6mm = [23856, 35536]
+wire_8mm = [35612, 47292]
+wire_10mm = [47368, 59048]
+wire_12mm = [59124, 70804]
+
+[[case]]
+id = "rocket-stage-wall"
+mesh = ".local/objects/rocket-stage-wall/model.stl"
+tests = "Roof cavity, wall adjacency"
+placements = [
+  { name = "a", x = -37.5, y = 0.0, yaw = 0.0 },
+  { name = "b", x = 37.5, y = -10.0, yaw = 90.0, held_out = true },
+]
+
+[[case]]
+id = "small-part"
+mesh = ".local/objects/small-part/model.stl"
+tests = "Detection at range"
+placements = [
+  { name = "a", x = 5.0, y = 5.0, yaw = 0.0 },
+  { name = "b", x = -30.0, y = -25.0, yaw = 60.0, held_out = true },
+]
+
+[[case]]
+id = "vehicle-group"
+mesh = ".local/objects/vehicle-group/model.stl"
+tests = "Disconnected parts that must stay separate"
+placements = [
+  { name = "a", x = 12.0, y = 10.0, yaw = 0.0 },
+  { name = "b", x = -10.0, y = -15.0, yaw = 120.0, held_out = true },
+]

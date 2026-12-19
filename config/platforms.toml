@@ -1,0 +1,1307 @@
+# Hardware catalogue: platforms. Hand-maintained source of truth; NOT generated. Coordinate edits in the local collaboration ledger.
+# Schema, grades and field conventions: config/README.md. Validate before committing a change.
+# Researched 2026-12-16 by five parallel research passes, then merged and grade-checked.
+# Datasheet values are best case. "third-party", "derived" and "assumption" grades are not specs.
+# Sections: arms, tracks, mobile bases, lifts, drones (full entries since 2026-12-17), legged and wheeled ground robots.
+
+schema = "gmr-catalogue-v1"
+
+# =============================================================================
+# Section from e-platforms.toml
+# =============================================================================
+# Catalogue draft fragment: platforms (group E). Researched 2026-12-16.
+# Schema: config/README.md.
+# Schema extensions used here (flag for review): [[platform.joint]] rows
+# (range_deg, speed_deg_per_s) and battery_wh.
+
+[[platform]]
+id = "fanuc-m-710ic-20l"
+make = "FANUC"
+model = "M-710iC/20L with R-30iB Plus controller"
+kind = "arm"
+status = "candidate"
+why = "Long-reach (3.11 m) 20 kg industrial arm; a 2022 secondhand unit is listed at $42,500"
+product_url = "https://www.fanucamerica.com/products/robot/m-710ic-20l"
+datasheet = { url = "https://www.fanucamerica.com/uploads/files/data-sheets/m-710ic-20l-datasheet.pdf?preview", title = "M-710iC/20L datasheet (one page, FANUC America)", retrieved = "2026-12-16" }
+model_3d = { url = "https://github.com/FANUC-CORPORATION/fanuc_description/tree/main/fanuc_m710_description", license = "Apache-2.0 per fanuc_m710_description/package.xml; repo LICENSES/ also holds BSD-2, BSD-3 and MIT texts, so the mesh licence is not individually confirmed", note = "Official FANUC description: robot/m710ic_20l.urdf.xacro with visual .dae and collision .stl meshes under meshes/m710ic_20l. ROS-Industrial fanuc_m710ic_support has only the 45M and 50 variants." }
+notes = "Joint values are total sweep and max speed from the datasheet table, not signed limits; take signed limits from the official URDF. Datasheet gives average power 2.5 kW; the web page gives 3 kW. Web page marketing text says 'medium payloads for up to 12 kg' while its own table says 20 kg; datasheet says 20 kg. Mounting: floor, angle, inverted (web page); motion range is de-rated for wall and angle mount per FANUC. Mass 540 kg is arm only (no controller). Gaps: controller mass and footprint; external real-time motion interface for autonomous control (FANUC options such as remote motion or streaming) not researched. Not battery powered (mains)."
+
+payload_kg = { v = 20, grade = "spec", src = "p.1", cond = "at wrist" }
+reach_m = { v = 3.11, grade = "spec", src = "p.1" }
+repeatability_mm = { v = 0.06, grade = "spec", src = "p.1", cond = "+/-, based on ISO 9283" }
+mass_kg = { v = 540, grade = "spec", src = "p.1", cond = "mechanical unit only" }
+power_w = { v = 2500, grade = "spec", src = "p.1", cond = "average power consumption; web page says 3 kW" }
+ip_rating = { v = "Body IP54 standard / IP67 optional; wrist and J3 arm IP67", grade = "spec", src = "p.1" }
+mounting = { v = "Floor / angle / inverted", grade = "vendor", src = "https://www.fanucamerica.com/products/robot/m-710ic-20l" }
+interface = { v = "R-30iB Plus controller", grade = "vendor", src = "https://www.fanucamerica.com/products/robot/m-710ic-20l" }
+
+[[platform.joint]]
+name = "J1"
+range_deg = 360
+speed_deg_per_s = 175
+grade = "spec"
+src = "p.1"
+
+[[platform.joint]]
+name = "J2"
+range_deg = 225
+speed_deg_per_s = 175
+grade = "spec"
+src = "p.1"
+
+[[platform.joint]]
+name = "J3"
+range_deg = 432
+speed_deg_per_s = 180
+grade = "spec"
+src = "p.1"
+
+[[platform.joint]]
+name = "J4"
+range_deg = 400
+speed_deg_per_s = 350
+grade = "spec"
+src = "p.1"
+
+[[platform.joint]]
+name = "J5"
+range_deg = 280
+speed_deg_per_s = 360
+grade = "spec"
+src = "p.1"
+
+[[platform.joint]]
+name = "J6"
+range_deg = 900
+speed_deg_per_s = 600
+grade = "spec"
+src = "p.1"
+
+[platform.price]
+point_usd = 42500
+basis = "secondhand"
+src = "https://surplusrecord.com/listing/fanuc-m-710ic-20l-6-axis-robot-r-30ib-plus-control-20-kg-3110mm-reach-2022-2022-1071601/"
+date = "2026-12-16"
+note = "SurplusRecord (Aucto) listing: 2022 unit with R-30iB Plus, arm A05B-1125-B205, Imlay City MI, Make Offer. Listing does not state condition, teach pendant or cables. A second 2022 'new, never used' R-30iB Plus unit is listed price-on-request: https://surplusrecord.com/listing/fanuc-m-710ic-20l-6-axis-robot-r-30ib-plus-control-20-kg-3110mm-reach-new-never-used-1045738/"
+
+[[platform]]
+id = "gudel-trackmotion-tmf-2"
+make = "Güdel"
+model = "TrackMotion Floor TMF-2 (7th-axis robot track)"
+kind = "track"
+status = "candidate"
+why = "Floor robot track up to 100 m stroke, +/-0.02 mm repeatability, to carry an industrial arm along the fuselage"
+product_url = "https://www.gudel.com/products/linear-tracks-for-robots/tmf"
+notes = "TMF-2 is our size pick for a 540 kg arm plus payload (assumption: static load about 5.5 kN against the TMF-2 9000 N / 25000 N Fmax cases; check dynamic moments with Güdel). Vendor table, all sizes, two load cases each: Fmax N 12000/25000/40000/52000/116800 for TMF-1..5; speed m/min TMF-1 180/120, TMF-2 150/90, TMF-3 150/120, TMF-4 120/90, TMF-5 60/60; accel m/s2 TMF-1 8/3, TMF-2 4/1.5, TMF-3 3/2, TMF-4 3/2, TMF-5 1/0.5; repeatability +/-0.02 mm (TMF-5 +/-0.05 mm); stroke up to 100 m (TMF-5 98 m). No per-size factsheet for TMF-1..4 on the page. Also offered: TrackMotion Precision TMP (robot up to 4500 kg, 1 m/s, +/-0.005 mm, stroke 1.5 to 48.5 m) at https://www.gudel.com/products/linear-tracks-for-robots/tmp. Gaps: base height, rail mass per metre, CAD/3D model availability not checked. Mains powered."
+
+speed_max_mps = { v = 2.5, grade = "vendor", src = "https://www.gudel.com/products/linear-tracks-for-robots/tmf", cond = "150 m/min, TMF-2 load case Fmax 9000 N; 90 m/min (1.5 m/s) at 25000 N" }
+repeatability_mm = { v = 0.02, grade = "vendor", src = "https://www.gudel.com/products/linear-tracks-for-robots/tmf", cond = "+/-" }
+mass_kg = { v = 148, grade = "vendor", src = "https://www.gudel.com/products/linear-tracks-for-robots/tmf", cond = "carriage only, without motor, cabinet, cables; angle gearbox (160 kg planetary)" }
+
+[platform.price]
+basis = "quote-required"
+src = "https://www.gudel.com/products/linear-tracks-for-robots/tmf"
+date = "2026-12-16"
+note = "No public Güdel price. No per-metre price could be verified on ballardintl.com: the Ballard product URLs found return 404 and the linear-rail category page renders by JavaScript. A search snippet mentioned a used FANUC RTU Gen VI 9 m rail at $56,000 (about $6,200/m) on ballardintl.com; the page could not be opened, so it is not a source. The Vention 2.3 m track (separate entry) is $22,280.18 and is not rated for a 540 kg arm."
+
+[[platform]]
+id = "vention-7th-axis-ballscrew-2295"
+make = "Vention"
+model = "Robot 7th axis - Enclosed Ball Screw Actuator 2295 mm (design 165016)"
+kind = "track"
+status = "candidate"
+why = "Configurable list-priced linear axis; price reference for a short cobot-class rail only"
+product_url = "https://vention.com/designs/165016"
+notes = "Design was earlier titled '2m Large Cobot Range Extender - Track Only' (URL slug). No payload, speed or repeatability published on the design page, so it is not a valid track or price proxy for the 540 kg FANUC M-710iC/20L. BOM includes MachineMotion AI controller, Robot Safety Module AI, NEMA 34 servo motor; robot arm not included. Overall dimensions listed as 659 x 2728 x 841 mm (axis order not labelled). An earlier listed price of about $16,028 for the same design is stale. Gap: 3D model/CAD download not checked. Mains powered."
+
+mass_kg = { v = 137.11, grade = "vendor", src = "https://vention.com/designs/165016" }
+
+[platform.price]
+point_usd = 22280.18
+basis = "list"
+src = "https://vention.com/designs/165016"
+date = "2026-12-16"
+note = "Vention online design price, robot not included."
+
+[[platform]]
+id = "slip-robotics-slipbot"
+make = "Slip Robotics"
+model = "SlipBot"
+kind = "amr"
+status = "candidate"
+gaps = ["battery_h", "charge_h", "speed_max_mps", "interface", "model_3d"]   # not published; see notes. Must be closed before selection.
+why = "12,000 lb autonomous trailer-loading platform; large deck could carry a heavy arm or mast"
+product_url = "https://sliprobotics.com/slipbot"
+datasheet = { url = "https://sliprobotics.com/downloads/slipbot-datasheet.pdf", title = "SlipBot - Product Datasheet", version = "v2.4", retrieved = "2026-12-16" }
+notes = "Fails Rule 3 as published: no speed, battery runtime, charge time or robot mass in the datasheet or on the product page. Built for closed-loop dock-to-trailer shuttling ('zero Wi-Fi or IT integration required'), so no published control interface or API for external autonomy; integration would need Slip's cooperation. Navigation components named: LiDAR, omnidirectional wheels. Width varies 89-98 in by variant. Sold largely as a service (sets of three per dock, per trade press). No public URDF or 3D model found. Deck size not published separately from overall dimensions."
+
+payload_kg = { v = 5443, grade = "derived", src = "12,000 lb (datasheet p.1) x 0.45359 kg/lb" }
+footprint_l_m = { v = 5.18, grade = "derived", src = "204 in (datasheet p.1) x 0.0254" }
+footprint_w_m = { v = 2.49, grade = "derived", src = "98 in (datasheet p.1) x 0.0254", cond = "wide variant; 89 in = 2.26 m" }
+footprint_h_m = { v = 0.356, grade = "derived", src = "14 in (datasheet p.1) x 0.0254" }
+interface = { v = "IT integration: none required; Wi-Fi required: no", grade = "spec", src = "p.1" }
+
+[platform.price]
+basis = "quote-required"
+src = "https://sliprobotics.com/slipbot"
+date = "2026-12-16"
+note = "No public price found on 2026-12-16; quote-only. Any BOM figure must be an estimate with its basis stated."
+
+[[platform]]
+id = "mir-mir600"
+make = "Mobile Industrial Robots (MiR)"
+model = "MiR600"
+kind = "amr"
+status = "candidate"
+why = "Mainstream ISO 3691-4 AMR, 600 kg payload, fast opportunity charging, mm-level marker docking"
+product_url = "https://mobile-industrial-robots.com/products/robots/mir600"
+datasheet = { url = "https://www.hartfiel.com/wp-content/uploads/2024/04/MiR600-Specs.pdf", title = "MiR600 Specifications (MiR, (c) 2023, PDF created 2023-06-28; hosted by distributor Hartfiel)", retrieved = "2026-12-16" }
+notes = "Current MiR spec page (https://mobile-industrial-robots.com/products/robots/mir600/specifications) differs from the 2023 PDF: mass 240 kg vs 243 kg; runtime at max payload 8 h 30 min vs 8 h 20 min; no-payload runtime 11 h vs 10 h 45 min. Web page also says '10 min charging gives 2 h runtime with maximum payload', conflicting with the PDF's 15 min = 2 h 45 min. Free positioning accuracy is only +/-100 mm X, +/-83 mm Y, +/-3.4 deg; the +/-2 mm figure needs a VL docking marker. Load surface 1304 x 864 mm. Max lifting capacity with MiR EU/US lift top module 500 kg. Rule 16 gap: no public MiR600 URDF found; DFKI-NI/mir_robot (BSD-3-Clause) covers MiR100/MiR250 only. REST API exists for MiR robots in general but was not verified on the spec sheet."
+
+payload_kg = { v = 600, grade = "spec", src = "p.1" }
+speed_max_mps = { v = 2.0, grade = "spec", src = "p.2", cond = "with maximum payload on a flat surface" }
+mass_kg = { v = 243, grade = "spec", src = "p.1", cond = "2023 PDF; current web page 240 kg" }
+footprint_l_m = { v = 1.35, grade = "spec", src = "p.1" }
+footprint_w_m = { v = 0.91, grade = "spec", src = "p.1" }
+footprint_h_m = { v = 0.322, grade = "spec", src = "p.1" }
+nav_accuracy_mm = { v = 2, grade = "spec", src = "p.3", cond = "docking to VL-marker: +/-2 mm X, +/-3 mm Y, +/-0.25 deg yaw, controlled conditions, no payload; moving to position +/-100 mm X, +/-83 mm Y" }
+battery_h = { v = 8.33, grade = "spec", src = "p.4", cond = "active operation at maximum payload (8 h 20 min); 10 h 45 min no payload; standby 16 h 45 min" }
+charge_h = { v = 0.75, grade = "spec", src = "p.4", cond = "10%-90% with MiR Charge 48V at 22 C; 1 h 10 min with cable charger" }
+battery_wh = { v = 1630, grade = "spec", src = "p.5", cond = "Li-ion, 34.2 Ah at 47.7 V nominal" }
+ip_rating = { v = "IP52", grade = "spec", src = "p.5" }
+interface = { v = "Wi-Fi 2.4/5 GHz; 6 digital inputs, 6 digital outputs", grade = "vendor", src = "https://mobile-industrial-robots.com/products/robots/mir600/specifications" }
+max_accel_mps2 = { v = 0.37, grade = "spec", src = "p.2", cond = "acceleration limit with maximum payload (MiR600 Specs PDF 2023)" }
+
+[platform.price]
+basis = "quote-required"
+src = "https://mobile-industrial-robots.com/products/robots/mir600"
+date = "2026-12-16"
+note = "MiR page offers Contact Sales / leasing only. Aggregator figures seen in search results (about $50k RFQ; $72k for the pallet-lift variant) were not opened and are not sources."
+
+[[platform]]
+id = "clearpath-husky-a300"
+make = "Clearpath Robotics (Rockwell Automation / OTTO)"
+model = "Husky A300"
+kind = "amr"
+status = "candidate"
+gaps = ["charge_h"]   # not published; see notes. Must be closed before selection.
+why = "ROS 2 research UGV with an official open URDF and meshes; 100 kg payload sensor carrier"
+product_url = "https://clearpathrobotics.com/husky-a300-unmanned-ground-vehicle-robot/"
+datasheet = { url = "https://gomarketing.ottomotors.com/l/92812/2024-10-14/95nk19/92812/1728925412aC5a34ww/Husky_A300_DataSheet_Oct24.pdf", title = "Husky A300 DataSheet Oct24", version = "Oct 2024", retrieved = "2026-12-16" }
+model_3d = { url = "https://github.com/clearpathrobotics/clearpath_common/tree/jazzy/clearpath_platform_description", license = "BSD-3-Clause (repo)", note = "Official A300 xacro and meshes (meshes/a300) used by Clearpath's ROS 2 stack" }
+notes = "Chosen over OTTO 1500/600: the OTTO product page URL returned 404 and OTTO URDF availability was not checked. Datasheet PDF (via bit.ly from the product page) returned no text when fetched; values are from the product page. Rule 3 gap: charge time and battery capacity/chemistry are not published on the product page. Runtimes are 'typical use' without load or duty stated. Dimensions listed as 990 x 698 x 381 mm without axis labels; L/W/H order inferred. User power: 12 V at 10 A, 24 V at 5 A, VBAT at 5 A, optional VBAT at 40 A. Max climb grade 30 deg. Drive options: casters, mecanum, rugged wheels. OutdoorNav autonomy offered with Husky AMP."
+
+payload_kg = { v = 100, grade = "vendor", src = "https://clearpathrobotics.com/husky-a300-unmanned-ground-vehicle-robot/" }
+speed_max_mps = { v = 2.0, grade = "vendor", src = "https://clearpathrobotics.com/husky-a300-unmanned-ground-vehicle-robot/" }
+mass_kg = { v = 80, grade = "vendor", src = "https://clearpathrobotics.com/husky-a300-unmanned-ground-vehicle-robot/" }
+footprint_l_m = { v = 0.99, grade = "vendor", src = "https://clearpathrobotics.com/husky-a300-unmanned-ground-vehicle-robot/", cond = "axis order inferred" }
+footprint_w_m = { v = 0.698, grade = "vendor", src = "https://clearpathrobotics.com/husky-a300-unmanned-ground-vehicle-robot/", cond = "axis order inferred" }
+footprint_h_m = { v = 0.381, grade = "vendor", src = "https://clearpathrobotics.com/husky-a300-unmanned-ground-vehicle-robot/", cond = "axis order inferred" }
+battery_h = { v = 8, grade = "vendor", src = "https://clearpathrobotics.com/husky-a300-unmanned-ground-vehicle-robot/", cond = "standard battery, typical use; upgraded 16 h, extended 24 h" }
+ip_rating = { v = "IP54", grade = "vendor", src = "https://clearpathrobotics.com/husky-a300-unmanned-ground-vehicle-robot/" }
+interface = { v = "ROS 2 Jazzy installed and configured", grade = "vendor", src = "https://clearpathrobotics.com/husky-a300-unmanned-ground-vehicle-robot/" }
+
+[platform.price]
+basis = "quote-required"
+src = "https://clearpathrobotics.com/husky-request-quote"
+date = "2026-12-16"
+note = "Product page directs to a quote request; no public price found."
+
+[[platform]]
+id = "boston-dynamics-spot"
+make = "Boston Dynamics"
+model = "Spot"
+kind = "legged"
+status = "selected"
+why = "Legged autonomous carrier with dock, mission autonomy, Python SDK and payload rails; 20 kg payload"
+product_url = "https://bostondynamics.com/products/spot/"
+datasheet = { url = "https://bostondynamics.com/wp-content/uploads/2020/10/spot-specifications.pdf", title = "Spot specifications", version = "Rev: 11/10/2026", retrieved = "2026-12-16" }
+model_3d = { url = "https://github.com/rai-opensource/spot_description", license = "MIT (RAI Institute LICENSE file; GitHub reports NOASSERTION); meshes depict Boston Dynamics' product, so BD rights in the geometry are not cleared by the MIT text", note = "ROS 2 URDF/xacro with meshes: spot, spot_simple, standalone_arm" }
+notes = "Mass: 32.7 kg on spec sheet p.2 vs 33.8 kg on the web page (both with battery). Payload: 20.43 kg (45 lb) in the p.1 features and p.2 table; p.1 body text says 20.3 kg. Charge: battery section says 'Recharge Time = 60 mins' (p.2, charger); Spot Dock table says 50 min to 80% and 2 h to 100% at 25 C, 2.5 h / 3.5 h at 35 C (p.2). For autonomous operation the dock figure applies. Battery 564 Wh, 5.2 kg. Standby 180 min. Payload mounting area 850 x 240 x 270 mm, M5 T-slot rails, 2 x DB25, unregulated 35-58.8 V DC, 150 W per port. Max slope +/-30 deg, max step 300 mm. Terrain sensing range 4 m, needs > 2 lux. Spot Dock: 22.9 kg, 0-35 C. Robot operating temperature -20 to 55 C."
+
+payload_kg = { v = 20.43, grade = "spec", src = "p.2" }
+speed_max_mps = { v = 1.6, grade = "spec", src = "p.2" }
+mass_kg = { v = 32.7, grade = "spec", src = "p.2", cond = "with battery; web page says 33.8 kg" }
+footprint_l_m = { v = 1.1, grade = "spec", src = "p.2" }
+footprint_w_m = { v = 0.5, grade = "spec", src = "p.2" }
+footprint_h_m = { v = 0.61, grade = "spec", src = "p.2", cond = "default walking height; 0.52-0.70 m walking, 0.191 m sitting" }
+battery_h = { v = 1.5, grade = "spec", src = "p.2", cond = "average runtime; varies with payload and environment" }
+charge_h = { v = 2.0, grade = "spec", src = "p.2", cond = "Spot Dock to 100% at 25 C (50 min to 80%); 3.5 h at 35 C; battery charger 60 min" }
+battery_wh = { v = 564, grade = "spec", src = "p.2" }
+ip_rating = { v = "IP54", grade = "spec", src = "p.2" }
+interface = { v = "Python SDK and software API; hardware interface control document; Wi-Fi 2.4/5 GHz, Ethernet", grade = "spec", src = "p.1-p.2" }
+
+[platform.price]
+point_usd = 74500
+basis = "list"
+src = "https://techcrunch.com/2020/06/16/now-any-us-business-can-buy-boston-dynamics-spot-robot-for-74500"
+date = "2020-06-16"
+note = "June 2020 launch list price for the Spot Explorer kit (robot, two batteries, charger, tablet controller, cases, Python packages, warranty), reported by TechCrunch. Current price not verified: BD product page says Contact Sales. Excludes Spot Dock, arm and sensor payloads."
+
+[[platform]]
+id = "genie-gs-4655"
+make = "Genie (Terex)"
+model = "GS-4655 E-Drive electric slab scissor lift"
+kind = "lift"
+status = "candidate"
+gaps = ["battery_h", "charge_h", "model_3d", "price"]   # not published; see notes. Must be closed before selection.
+why = "Battery slab scissor to 13.95 m platform height, drivable at full height indoors"
+product_url = "https://genielift.com/en/aerial-lifts/Slab-scissor-lifts/gs-4655"
+datasheet = { url = "https://www.genielift.com/docs/default-source/product-specifications/slab-scissor-lifts-(ansi)-or-electric-and-bi-energy-lifts-(ce)/en/2026/gs-4655-product-specifications---2026---en-us.pdf?sfvrsn=18a4df28_1", title = "Genie GS-4655 Specifications (ANSI A92.20, CSA B354.6)", version = "2026 en-US", retrieved = "2026-12-16" }
+notes = "NOT autonomous out of the box: a manned MEWP with platform/ground controls. Any autonomous drive or lift would be a third-party retrofit, which bears directly on the fully-autonomous rule and on MEWP certification. Height: 13.95 m platform covers the 10-14 m part of a 10-18 m sensor band; a mast on the platform adds height but 18 m needs a taller lift or boom. Swapped from GS-4069 DC (12.19 m platform) for height. Outdoor limits: 6.55 m platform, 2 occupants. Drive speed raised 0.8 km/h (0.22 m/s). Lift raise/lower 92/58 s. Tilt cut-out 3 deg front-back / 1.5 deg side-side. Platform 2.84 x 1.35 m (4.10 m with 1.22 m extension deck); extension deck capacity 136 kg. Floor load: max tire load 1670 kg, 1451 kPa contact pressure. Batteries: 24 V DC, 4 x 12 V 300 Ah FLA (AGM 264 or 300 Ah option); drive cut-out while charging. Rule 3 gap: no runtime/duty cycle or charge time published. Rule 16 gap: no public 3D model found. Price not researched (rental is the likely basis)."
+
+height_min_m = { v = 1.64, grade = "spec", src = "p.1", cond = "platform height stowed" }
+height_max_m = { v = 13.95, grade = "spec", src = "p.1", cond = "platform height, indoor; also max platform drive height" }
+payload_kg = { v = 350, grade = "spec", src = "p.1", cond = "lift capacity; 136 kg with extension deck extended" }
+speed_max_mps = { v = 1.11, grade = "derived", src = "4.0 km/h stowed (p.1) / 3.6" }
+mass_kg = { v = 3701, grade = "spec", src = "p.1" }
+footprint_l_m = { v = 3.11, grade = "spec", src = "p.1", cond = "stowed, with ladder" }
+footprint_w_m = { v = 1.40, grade = "spec", src = "p.1" }
+footprint_h_m = { v = 1.98, grade = "spec", src = "p.1", cond = "stowed, rails lowered; 2.77 m rails up" }
+battery_wh = { v = 7200, grade = "derived", src = "24 V x 300 Ah (p.1, 4 x 12 V 300 Ah FLA)" }
+interface = { v = "Proportional drive and lift, SmartLink dual zone control system; Lift Connect telematics option", grade = "spec", src = "p.2" }
+
+# Fixed aiming, local articulation and translation options. Screened 2026-12-16.
+# All require quotations. Positioning repeatability alone cannot establish world pose.
+
+[[platform]]
+id = "flir-ptu-d100ex"
+make = "Teledyne FLIR"
+model = "PTU-D100EX (D100E-SS-SS-000-SS)"
+kind = "pan-tilt"
+status = "candidate"
+why = "Redirect a narrow camera or rangefinder without translating the sensor base."
+product_url = "https://oem.flir.com/products/ptu-d100e/?model=D100E-SS-SS-000-SS&segment=oem&vertical=mcs"
+notes = "No new translational baseline. One command step subtends about 3.93 mm at 30 m (30 m × tan 0.0075 degrees). This describes quantization, not absolute accuracy. Verify loaded slew and acceleration limits, tilt stops, backlash, extrinsics, cable clearance, SDK terms and 3D model. No overhead mounting assumption."
+
+payload_kg = { v = 11.4, grade = "vendor", src = "https://oem.flir.com/en-gb/categories/pan-tilts/", cond = "Side mount, rounded vendor figure for 25 lb. Check bracket and inertia." }
+mass_kg = { v = 9.1, grade = "vendor", src = "https://oem.flir.com/products/ptu-d100e/?model=D100E-SS-SS-000-SS&segment=oem&vertical=mcs" }
+pan_resolution_deg = { v = 0.0075, grade = "vendor", src = "https://oem.flir.com/products/ptu-d100e/?model=D100E-SS-SS-000-SS&segment=oem&vertical=mcs" }
+tilt_resolution_deg = { v = 0.0075, grade = "vendor", src = "https://oem.flir.com/products/ptu-d100e/?model=D100E-SS-SS-000-SS&segment=oem&vertical=mcs" }
+interface = { v = "Ethernet, serial, Pelco D, SDK available", grade = "vendor", src = "https://oem.flir.com/products/ptu-d100e/?model=D100E-SS-SS-000-SS&segment=oem&vertical=mcs" }
+ip_rating = { v = "IP67", grade = "vendor", src = "https://oem.flir.com/products/ptu-d100e/?model=D100E-SS-SS-000-SS&segment=oem&vertical=mcs" }
+
+[platform.price]
+basis = "quote-required"
+src = "https://oem.flir.com/products/ptu-d100e/?model=D100E-SS-SS-000-SS&segment=oem&vertical=mcs"
+date = "2026-12-16"
+
+[[platform]]
+id = "ur-ur10e-125"
+make = "Universal Robots"
+model = "UR10e (12.5 kg variant)"
+kind = "arm"
+status = "candidate"
+why = "Six-axis local reach from a rigid inverted support. Check the load curve with the complete sensor assembly."
+product_url = "https://www.universal-robots.com/media/1807466/ur10e_e-series_datasheets_web.pdf"
+datasheet = { url = "https://www.universal-robots.com/media/1807466/ur10e_e-series_datasheets_web.pdf", title = "UR10e Technical Specification", version = "December 2024", retrieved = "2026-12-16" }
+model_3d = { url = "https://github.com/UniversalRobots/Universal_Robots_ROS2_Description", license = "BSD-3-Clause for UR10e per README exceptions list", note = "Official ROS 2 description. Pin the revision and verify the mesh notices before redistribution." }
+notes = "The UR10e manual covers 10 and 12.5 kg versions. Match the exact serial configuration, tool centre of gravity and external cabling. Verify controller release, acceleration, braking distances, joint limits under installation constraints and carrier stiffness. Arm repeatability excludes carrier drift and tool calibration."
+
+payload_kg = { v = 12.5, grade = "spec", src = "p.1", cond = "Maximum, derate for centre of gravity offset per payload curve" }
+reach_m = { v = 1.3, grade = "spec", src = "p.1" }
+mass_kg = { v = 33.3, grade = "spec", src = "https://www.universal-robots.com/manuals/EN/PDF/SW5_25_1/user-manual-UR10e-PDF_online/711-039-00_UR10e_User_Manual_en_Global.pdf#page=15", cond = "Arm only, section 3.1" }
+speed_max_mps = { v = 4, grade = "spec", src = "p.1", cond = "TCP maximum" }
+repeatability_mm = { v = 0.05, grade = "spec", src = "p.1", cond = "±, ISO 9283 pose repeatability" }
+mounting = { v = "Any orientation", grade = "spec", src = "p.1" }
+interface = { v = "ROS/ROS 2, Modbus TCP, Ethernet/IP, PROFINET", grade = "spec", src = "https://www.universal-robots.com/media/1807466/ur10e_e-series_datasheets_web.pdf", cond = "Control box industrial protocols" }
+ip_rating = { v = "IP54", grade = "spec", src = "p.1", cond = "Robot arm" }
+
+[[platform.joint]]
+name = "Base"
+range_deg = 720
+speed_deg_per_s = 120
+grade = "spec"
+src = "p.1, working range ±360 degrees"
+
+[[platform.joint]]
+name = "Shoulder"
+range_deg = 720
+speed_deg_per_s = 120
+grade = "spec"
+src = "p.1, working range ±360 degrees"
+
+[[platform.joint]]
+name = "Elbow"
+range_deg = 720
+speed_deg_per_s = 180
+grade = "spec"
+src = "p.1, working range ±360 degrees"
+
+[[platform.joint]]
+name = "Wrist 1"
+range_deg = 720
+speed_deg_per_s = 180
+grade = "spec"
+src = "p.1, working range ±360 degrees"
+
+[[platform.joint]]
+name = "Wrist 2"
+range_deg = 720
+speed_deg_per_s = 180
+grade = "spec"
+src = "p.1, working range ±360 degrees"
+
+[[platform.joint]]
+name = "Wrist 3"
+range_deg = 720
+speed_deg_per_s = 180
+grade = "spec"
+src = "p.1, working range ±360 degrees"
+
+[platform.price]
+basis = "quote-required"
+src = "https://www.universal-robots.com/media/1807466/ur10e_e-series_datasheets_web.pdf"
+date = "2026-12-16"
+
+[[platform]]
+id = "ewellix-liftkit-ur-601-e00"
+make = "Ewellix"
+model = "LIFTKIT-UR-601, E00 stroke"
+kind = "mast"
+status = "candidate"
+why = "Raise a UR arm from a stationary base for low and mid-height inspection."
+product_url = "https://medialibrary.ewellix.com/asset/16160"
+datasheet = { url = "https://medialibrary.ewellix.com/asset/16160", title = "Vertical axis for Universal Robots collaborative robots, LIFTKIT-UR", retrieved = "2026-12-16" }
+notes = "Zero allowable pull rules out a suspended load. Observe duty cycle and centre the arm before lifting. Check dynamic moments, base, controller versions, external safety integration and CAD. Column lengths exclude tooling and robot reach."
+
+height_min_m = { v = 0.975, grade = "spec", src = "p.7", cond = "Retracted column E00, 601 version" }
+height_max_m = { v = 2.375, grade = "spec", src = "p.7", cond = "Extended column E00, 601 version" }
+stroke_m = { v = 1.4, grade = "spec", src = "p.7" }
+push_max_n = { v = 1500, grade = "spec", src = "p.4" }
+pull_max_n = { v = 0, grade = "spec", src = "p.4" }
+static_moment_max_nm = { v = 3000, grade = "spec", src = "p.4" }
+speed_max_mps = { v = 0.08, grade = "spec", src = "p.4", cond = "Top of published 55–80 mm/s range" }
+duty_cycle_pct = { v = 10, grade = "spec", src = "p.4", cond = "20% at 500 N for 601" }
+repeatability_mm = { v = 1, grade = "spec", src = "p.4", cond = "±, positioning" }
+interface = { v = "URCaps position commands and feedback, PolyScope 3.6 or higher", grade = "spec", src = "p.4" }
+ip_rating = { v = "IP40", grade = "spec", src = "p.4" }
+
+[platform.price]
+basis = "quote-required"
+src = "https://medialibrary.ewellix.com/asset/16160"
+date = "2026-12-16"
+
+[[platform]]
+id = "igus-dle-rg-0004"
+make = "igus"
+model = "drylin XYZ DLE-RG-0004"
+kind = "gantry"
+status = "candidate"
+why = "Compact local XYZ stage for a dedicated cell or short transverse stroke."
+product_url = "https://www.igus.com/product/dle-rg-0004?artnr=DLE-RG-0004"
+notes = "Base stepper SKU excludes controller. The product summary says 500 mm/s but the variant table pairs 1 ft/s with 0.4 m/s, an inconsistent conversion. Confirm loaded axis speeds, acceleration, controller, CAD, deflection and mounting orientation before use. Workspace covers a small fraction of the building."
+
+payload_kg = { v = 10, grade = "vendor", src = "https://www.igus.com/product/dle-rg-0004?artnr=DLE-RG-0004", cond = "Up to" }
+stroke_x_m = { v = 2, grade = "vendor", src = "https://www.igus.com/product/dle-rg-0004?artnr=DLE-RG-0004" }
+stroke_y_m = { v = 2, grade = "vendor", src = "https://www.igus.com/product/dle-rg-0004?artnr=DLE-RG-0004" }
+stroke_z_m = { v = 1, grade = "vendor", src = "https://www.igus.com/product/dle-rg-0004?artnr=DLE-RG-0004" }
+repeatability_mm = { v = 0.8, grade = "vendor", src = "https://www.igus.com/product/dle-rg-0004?artnr=DLE-RG-0004", cond = "±" }
+interface = { v = "No controller included. Vendor lists igus Robot Control and D1 dryve.", grade = "vendor", src = "https://www.igus.com/product/dle-rg-0004?artnr=DLE-RG-0004" }
+
+[platform.price]
+basis = "quote-required"
+src = "https://www.igus.com/product/dle-rg-0004?artnr=DLE-RG-0004"
+date = "2026-12-16"
+
+[[platform]]
+id = "gudel-fp-4-optimal"
+make = "Güdel"
+model = "FP-4, Optimal drive column"
+kind = "gantry"
+status = "candidate"
+why = "Long Cartesian inspection corridor with independent XYZ motion and published acceleration limits."
+product_url = "https://www.gudel.com/products/linearaxis/fp"
+notes = "FP-4 table, Optimal drive only. Verify whether all stroke limits and the tool loading can coexist, including moment and inertia constraints. Y travel is narrow and Z cannot descend from roof to floor. Resolve supports, controller, braking, CAD, cable routes, clearance and settled world pose. No assumption of crane compatibility."
+
+payload_max_n = { v = 1250, grade = "vendor", src = "https://www.gudel.com/products/linearaxis/fp", cond = "Effective payload force including tooling, FP-4 Optimal" }
+stroke_x_m = { v = 50.08, grade = "vendor", src = "https://www.gudel.com/products/linearaxis/fp", cond = "Maximum" }
+stroke_y_m = { v = 6.192, grade = "vendor", src = "https://www.gudel.com/products/linearaxis/fp", cond = "Maximum" }
+stroke_z_m = { v = 2.1, grade = "vendor", src = "https://www.gudel.com/products/linearaxis/fp", cond = "Maximum" }
+speed_x_mps = { v = 2, grade = "vendor", src = "https://www.gudel.com/products/linearaxis/fp", cond = "120 m/min" }
+speed_y_mps = { v = 2, grade = "vendor", src = "https://www.gudel.com/products/linearaxis/fp", cond = "120 m/min" }
+speed_z_mps = { v = 1.25, grade = "vendor", src = "https://www.gudel.com/products/linearaxis/fp", cond = "75 m/min" }
+accel_x_mps2 = { v = 1.5, grade = "vendor", src = "https://www.gudel.com/products/linearaxis/fp" }
+accel_y_mps2 = { v = 4, grade = "vendor", src = "https://www.gudel.com/products/linearaxis/fp" }
+accel_z_mps2 = { v = 2.5, grade = "vendor", src = "https://www.gudel.com/products/linearaxis/fp" }
+repeatability_mm = { v = 0.02, grade = "vendor", src = "https://www.gudel.com/products/linearaxis/fp", cond = "±, FP-4" }
+
+[platform.price]
+basis = "quote-required"
+src = "https://www.gudel.com/products/linearaxis/fp"
+date = "2026-12-16"
+
+# =============================================================================
+# Section: drones, drone scanners, docks (research pass 2026-12-17)
+# =============================================================================
+
+[[platform]]
+id = "dji-matrice-400"
+make = "DJI"
+model = "Matrice 400"
+kind = "drone"
+status = "candidate"
+why = "Current DJI heavy enterprise airframe (replaces M350): 6 kg payload, 53 min hover with a light payload, rotating-lidar + mmWave obstacle sensing, MSDK 5.21 and E-Port V2/PSDK; carries P1 or L3. Indoor position hold is vision-only (+/-0.3 m)."
+product_url = "https://enterprise.dji.com/matrice-400/specs"
+datasheet = { url = "https://enterprise.dji.com/matrice-400/specs", title = "DJI Matrice 400 specs (web)", version = "web", retrieved = "2026-12-17" }
+model_3d = { url = "https://enterprise.dji.com/matrice-400/downloads", license = "not stated (DJI download centre terms); geometry rights not cleared", note = "Official STP: 'DJI Matrice 400 - 3D Model' (2025-06-12) plus dual- and third-gimbal-connector models (2025-08-29). No URDF found." }
+gaps = ["max_accel_mps2", "payload hover time at 1-2 kg", "min_obstacle_distance_m", "GNSS-free waypoint mission support"]
+notes = """
+Mass: 5.02 kg without battery, 9.74 kg with one TB100 (so one battery per flight). MTOW 15.8 kg.
+Payload: 6 kg is the third gimbal connector with screw lock at sea level (3 kg quick-release). Gimbal ports: single 1.4 kg, dual 0.95 kg each, L3 connector 2.1 kg. E-Port V2 x4 at 120 W each; Manifold 3 companion listed as accessory.
+Endurance: 59 min flight / 53 min hover published only with H30T (10.67 kg takeoff). P1 or L3 will be shorter; no published curve (gap).
+Hover power (derived): 977 Wh / (53/60 h) = about 1.1 kW, so the 900 W (120 V) Elistair Ligh-T 4 cannot carry it; DJI lists no tether on the spec page, but the TB100C tethered battery and ecosystem tethers exist (Elistair SAFE-T 2 M400 Air Module, Volarious V-Line Pro; see components.toml).
+Indoor: hovering accuracy vision +/-0.3 m horizontal, +/-0.1 m vertical; vision needs texture and light. Rotating lidar 0.5-100 m, 360 x 58 deg (obstacle sensing, not mapping output). No published GNSS-denied autonomous mission mode: DJI waypoint missions are GNSS-based; indoor autonomy would need MSDK virtual-stick control from an external pose source (open question).
+SDK: MSDK 5.21.0 (2026-12-01) lists Matrice 400 (developer.dji.com/doc/mobile-sdk-tutorial/en). PSDK via E-Port V2 development kit. Cloud API listed.
+Size: 980 x 760 x 480 mm unfolded with landing gear (props excluded); diagonal wheelbase 1070 mm. Prop span not published.
+Price note: DSLRPros page title says '2 TB100' but its contents list one TB100; treat as one.
+Max speed 25 m/s is irrelevant indoors; assume <= 2 m/s near the aircraft.
+"""
+
+payload_kg = { v = 6, grade = "vendor", src = "https://enterprise.dji.com/matrice-400/specs", cond = "third gimbal connector, screw lock, sea level; 3 kg quick-release; single gimbal 1.4 kg; L3 connector 2.1 kg" }
+mass_kg = { v = 9.74, grade = "vendor", src = "https://enterprise.dji.com/matrice-400/specs", cond = "with propellers and one TB100; 5.02 kg without battery" }
+max_takeoff_kg = { v = 15.8, grade = "vendor", src = "https://enterprise.dji.com/matrice-400/specs" }
+footprint_l_m = { v = 0.98, grade = "vendor", src = "https://enterprise.dji.com/matrice-400/specs", cond = "unfolded, with landing gear, propellers excluded" }
+footprint_w_m = { v = 0.76, grade = "vendor", src = "https://enterprise.dji.com/matrice-400/specs", cond = "unfolded, propellers excluded" }
+footprint_h_m = { v = 0.48, grade = "vendor", src = "https://enterprise.dji.com/matrice-400/specs" }
+speed_max_mps = { v = 25, grade = "vendor", src = "https://enterprise.dji.com/matrice-400/specs", cond = "horizontal; ascent 10, descent 8 m/s" }
+battery_h = { v = 0.883, grade = "vendor", src = "https://enterprise.dji.com/matrice-400/specs", cond = "53 min max hover, no wind, with H30T only (10.67 kg); 59 min forward flight" }
+hover_time_h = { v = 0.883, grade = "vendor", src = "https://enterprise.dji.com/matrice-400/specs", cond = "53 min, H30T only" }
+charge_h = { v = 0.75, grade = "vendor", src = "https://enterprise.dji.com/matrice-400/specs", cond = "TB100 0-100% on BS100 at 220 V fast mode; 70 min at 110 V; 110 min silent" }
+battery_wh = { v = 977, grade = "vendor", src = "https://enterprise.dji.com/matrice-400/specs", cond = "TB100, 4.72 kg, 13S Li-ion, 400 cycles" }
+hover_accuracy_h_m = { v = 0.3, grade = "vendor", src = "https://enterprise.dji.com/matrice-400/specs", cond = "vision positioning, +/-; vertical +/-0.1 m" }
+wind_resistance_mps = { v = 12, grade = "vendor", src = "https://enterprise.dji.com/matrice-400/specs", cond = "takeoff and landing" }
+obstacle_sensing = { v = "omnidirectional fisheye binocular vision; rotating lidar 0.5-100 m 360 x 58 deg; upper 3D ToF 0.5-25 m; downward 3D IR 0.3-8 m; mmWave radar", grade = "vendor", src = "https://enterprise.dji.com/matrice-400/specs" }
+indoor_positioning = { v = "vision positioning only (needs texture and light); no published lidar-SLAM localisation output", grade = "vendor", src = "https://enterprise.dji.com/matrice-400/specs" }
+ip_rating = { v = "IP55", grade = "vendor", src = "https://enterprise.dji.com/matrice-400/specs" }
+interface = { v = "MSDK 5.21 (Matrice 400 supported), PSDK via E-Port V2 x4 (120 W each), Cloud API; Manifold 3 companion", grade = "vendor", src = "https://developer.dji.com/doc/mobile-sdk-tutorial/en" }
+hover_time_1p5kg_h = { v = 0.817, grade = "derived", src = "53 min x (10.67/11.24)^1.5 = 49 min; H30T case 10.67 kg total, +1.5 kg payload on 9.74 kg aircraft; ideal-rotor m^1.5 scaling", cond = "100-0%, no wind; ~46 min at 2.0 kg; plan ~38 min with 20% reserve" }
+gimbal_single_max_kg = { v = 1.4, grade = "vendor", src = "https://enterprise.dji.com/matrice-400/specs", cond = ">0.95 kg cuts damper life 1000 h -> 400 h; dual 0.95 kg each; third connector 3 kg QR / 6 kg screw" }
+wire_detect_range_m = { v = 36, grade = "vendor", src = "https://enterprise.dji.com/matrice-400/specs", cond = "mmWave radar, 12 mm steel-core aluminium stranded wire; 50 m for 21.6 mm; rotating lidar 35 m @ 30 deg @ 10,000 lux for 21.6 mm wire" }
+wire_min_diameter_mm = { v = 12, grade = "vendor", src = "https://enterprise.dji.com/matrice-400/specs", cond = "smallest wire DJI publishes a range for; thinner guy wires and antennas (3-8 mm) have no published figure (gap); D30 requirement" }
+obstacle_env_limits = { v = "vision sensing needs surface texture and adequate light (forward, backward, sides, up); downward needs a textured, lit floor", grade = "vendor", src = "https://enterprise.dji.com/matrice-400/specs" }
+
+[platform.price]
+point_usd = 13388
+basis = "distributor"
+src = "https://dslrpros.com/products/dji-matrice-400-with-bs100-2-tb100-batteries"
+date = "2026-12-17"
+note = "DSLRPros bundle: M400, RC Plus 2, case, BS100 battery station, one TB100 (contents list). Extra TB100 $1,750 (Advexure). Payload not included."
+
+[[platform]]
+id = "flyability-elios-3"
+make = "Flyability"
+model = "Elios 3"
+kind = "drone"
+status = "candidate"
+why = "Caged, collision-tolerant indoor drone that localises by lidar SLAM (no GNSS); optional OS0-128 surveying payload; tether power unit gives unlimited flight on a 50 m tether. Best indoor robustness, weakest accuracy (6 mm 1 sigma)."
+product_url = "https://www.flyability.com/elios-3"
+datasheet = { url = "https://mfe-is.com/wp-content/uploads/2026/11/flyability-elios-3-technical-specifications.pdf", title = "Flyability Elios 3 technical specifications (distributor-hosted)", version = "undated, hosted 2026-11", retrieved = "2026-12-17" }
+gaps = ["model_3d", "payload_kg", "flight time with surveying payload (unlabelled rows)", "SDK/API for autonomous missions", "price"]
+notes = """
+Size 48 x 38 cm (W x H) including cage. Mass 1.96 kg without lidar, 2.45 kg with lidar; MTOW 3.3 kg with heaviest power and payload option.
+Flight time (power-configurations PDF): no payload 12:30 standard / 17:00 high-capacity; Rev 6 lidar 9:10 / 13:30; four unlabelled payload rows 7:20-7:50 / 11:10-11:40; Tether Power Unit 'unlimited'. Which row is the surveying payload is not labelled (gap).
+Batteries: standard 99.2 Wh, 620 g, 1 h charge (150 VA); high-capacity 187 Wh, 1.1 kg, 1 h 15 min on 250 VA charger (about 2 h 30 min on 150 VA).
+Speeds: Assist 1.5 m/s, Assist-Sport 2, Attitude 5, Sport 7 m/s. Max safe collision 2 m/s frontal, 2.4 m/s all directions.
+Localisation: lidar SLAM (stabilisation and mapping); Rev 6 lidar drift 0.5%, surveying payload drift 0.1%. Designed for GNSS-denied interiors. Lighting 16,000 lm on board (helps photogrammetry of a dark underside).
+Camera: 12.3 MP 1/2.3 in, 4K30, 180 deg tilt; thermal Lepton 3.5.
+Control: manual pilot with assistance; Flyability publishes no autonomy SDK (gap). Fully autonomous challenge operation is therefore not established.
+Transmission 500 m line of sight; in a steel hangar 80 m wide it should be fine but is untested.
+Price: robotomated.com lists $25,000 with no source; not used (implausibly low for a surveying kit). Quote required.
+Legacy lab note (git c9d2aa0): about 38% of normal errors within +/-3 mm under a Gaussian assumption with 6 mm sigma.
+"""
+
+mass_kg = { v = 2.45, grade = "vendor", src = "https://mfe-is.com/wp-content/uploads/2026/11/flyability-elios-3-technical-specifications.pdf", cond = "with lidar; 1.96 kg without" }
+max_takeoff_kg = { v = 3.3, grade = "vendor", src = "https://mfe-is.com/wp-content/uploads/2026/11/flyability-elios-3-technical-specifications.pdf", cond = "heaviest power and payload option" }
+footprint_w_m = { v = 0.48, grade = "vendor", src = "https://mfe-is.com/wp-content/uploads/2026/11/flyability-elios-3-technical-specifications.pdf", cond = "cage diameter" }
+footprint_h_m = { v = 0.38, grade = "vendor", src = "https://mfe-is.com/wp-content/uploads/2026/11/flyability-elios-3-technical-specifications.pdf" }
+speed_max_mps = { v = 7, grade = "vendor", src = "https://mfe-is.com/wp-content/uploads/2026/11/flyability-elios-3-technical-specifications.pdf", cond = "Sport mode; Assist 1.5 m/s (the mode for SLAM mapping), Assist-Sport 2 m/s" }
+collision_speed_max_mps = { v = 2.4, grade = "vendor", src = "https://mfe-is.com/wp-content/uploads/2026/11/flyability-elios-3-technical-specifications.pdf", cond = "all directions; 2 m/s frontal" }
+battery_h = { v = 0.153, grade = "vendor", src = "https://mfe-is.com/wp-content/uploads/2026/11/flyability-elios-3-power-configurations.pdf", cond = "9 min 10 s, standard battery with Rev 6 lidar; 13:30 high-capacity; surveying payload row unlabelled (7:20-9:00 standard)" }
+charge_h = { v = 1.0, grade = "vendor", src = "https://mfe-is.com/wp-content/uploads/2026/11/flyability-elios-3-technical-specifications.pdf", cond = "standard battery, 150 VA charger; high-capacity 1 h 15 min on 250 VA" }
+battery_wh = { v = 99.2, grade = "vendor", src = "https://mfe-is.com/wp-content/uploads/2026/11/flyability-elios-3-technical-specifications.pdf", cond = "standard 620 g; high-capacity 187 Wh 1.1 kg" }
+indoor_positioning = { v = "lidar SLAM on board (designed for GNSS-denied confined spaces)", grade = "vendor", src = "https://mfe-is.com/wp-content/uploads/2026/11/flyability-elios-3-technical-specifications.pdf" }
+obstacle_sensing = { v = "collision-tolerant cage instead of avoidance; lidar used for stabilisation", grade = "vendor", src = "https://mfe-is.com/wp-content/uploads/2026/11/flyability-elios-3-technical-specifications.pdf" }
+interface = { v = "Flyability cockpit app and remote controller (500 m LOS); no public autonomy SDK found", grade = "vendor", src = "https://mfe-is.com/wp-content/uploads/2026/11/flyability-elios-3-technical-specifications.pdf" }
+
+[platform.price]
+basis = "quote-required"
+src = "https://www.flyability.com/elios-3"
+date = "2026-12-17"
+note = "No verified price. robotomated.com shows $25,000 with no source (not used). Surveying payload and TPU priced separately by quote."
+
+[[platform]]
+id = "ascent-spirit"
+make = "Ascent AeroSystems"
+model = "Spirit (coaxial)"
+kind = "drone"
+status = "selected"
+why = "Blue UAS cleared (2022) and Blue UAS Framework component (2025); small coaxial airframe (0.65 m rotor span, 6.1 kg MTOW) that carries a 1.1 kg structured-light scanner; two rotors are easy to guard, so a bump is not catastrophic; Pixhawk Cube / MAVLink takes an external position (the nav camera's fix). the project lead 12/17 20:07 PT picked 2+ Spirits over the Matrice 400."
+product_url = "https://shop.frontierprecision.com/Ascent-Spirit-UAV-Core"
+datasheet = { url = "https://www.unmannedsystemstechnology.com/wp-content/uploads/2022/04/2025_Spirit_CompatibilitySpecs.pdf", title = "2025 Spirit Compatibility & Specs", version = "2025", retrieved = "2026-12-17" }
+gaps = ["price", "rotor guard (custom)", "max_accel_mps2", "obstacle_sensing", "model_3d", "battery product id"]
+notes = """
+Payload 3.0 kg (6.5 lb), dual payload: top and bottom quick-connects with power and high-speed data.
+Flight time: 1 battery 38 min empty / 16 min at max payload; 2 batteries 53 min / 32 min (vendor).
+Derived for our ~2.1 kg (MotionCam-L 1.1 + nav camera 0.27 + Orin NX 0.2 + mount and guard 0.5): ~38 min with 2 batteries (linear interpolation).
+Core 1.8 kg (4.1 lb) without battery or payload; core height 305 mm, diameter 106 mm; 648 mm tip-to-tip rotor span.
+Autopilot: Pixhawk Cube (NDAA), MAVLink; other autopilots optional. Blue UAS: dronelife 2025-09-02 (framework), 2022-06-07 (cleared list).
+No vendor rotor guard or obstacle sensing listed: D30 needs an add-on sensor; guard is a custom part.
+"""
+payload_kg = { v = 3.0, grade = "vendor", src = "https://www.unmannedsystemstechnology.com/wp-content/uploads/2022/04/2025_Spirit_CompatibilitySpecs.pdf" }
+mass_kg = { v = 1.8, grade = "vendor", src = "https://www.unmannedsystemstechnology.com/wp-content/uploads/2022/04/2025_Spirit_CompatibilitySpecs.pdf", cond = "core vehicle without battery or payload" }
+max_takeoff_kg = { v = 6.1, grade = "vendor", src = "https://www.unmannedsystemstechnology.com/wp-content/uploads/2022/04/2025_Spirit_CompatibilitySpecs.pdf" }
+prop_span_m = { v = 0.648, grade = "vendor", src = "https://www.unmannedsystemstechnology.com/wp-content/uploads/2022/04/2025_Spirit_CompatibilitySpecs.pdf", cond = "tip-to-tip, rotating" }
+footprint_h_m = { v = 0.305, grade = "vendor", src = "https://www.unmannedsystemstechnology.com/wp-content/uploads/2022/04/2025_Spirit_CompatibilitySpecs.pdf", cond = "core, without batteries or payloads" }
+battery_h = { v = 0.633, grade = "derived", src = "vendor 53 min empty / 32 min at 3 kg with 2 batteries, linear at ~2.1 kg", cond = "38 min, 2 batteries, no reserve" }
+charge_h = { v = 1.5, grade = "assumption", src = "Ascent publishes no charge time or capacity (spec sheets 2023/2025: 12S 44.4 V Li-ion smart battery only, https://ascentaerosystems.com/wp-content/uploads/2023/01/Spirit-Specs_.pdf); assumed 1.5 h per battery pair at ~0.7C on a standard smart charger", cond = "not used by the scan: one sortie per job, no dock (D37/D38); sets job turnaround only. Confirm with Ascent before ordering" }
+interface = { v = "Pixhawk Cube, MAVLink; top/bottom payload quick-connects with power and data", grade = "vendor", src = "https://www.unmannedsystemstechnology.com/wp-content/uploads/2022/04/2025_Spirit_CompatibilitySpecs.pdf" }
+
+[platform.price]
+point_usd = 30000
+low_usd = 20000
+high_usd = 45000
+basis = "estimate"
+src = "https://shop.frontierprecision.com/Ascent-Spirit-UAV-Core"
+date = "2026-12-17"
+note = "Quote-only (reseller lists the core, no price). Engineer estimate for a Blue UAS core with batteries and charger."
+
+[[platform]]
+id = "freefly-astro-max"
+make = "Freefly Systems"
+model = "Astro Max"
+kind = "drone"
+status = "candidate"
+why = "Only current-production airframe Emesent lists for Hovermap ST-X (M350 is discontinued, M400 not supported); PX4/Auterion stack (open autopilot, Gazebo-friendly); 3 kg payload."
+product_url = "https://store.freeflysystems.com/products/astro-max"
+datasheet = { url = "https://freeflysystems.com/astro/specs", title = "Astro Max Specs (web)", version = "web", retrieved = "2026-12-17" }
+gaps = ["hover time with Hovermap ST-X", "max_accel_mps2", "obstacle_sensing", "model_3d"]
+notes = """
+Flies on two SL8-Air batteries (2 x 157 Wh = 314 Wh) per flight; batteries and chargers sold separately (store page).
+Flight time 39 min with no payload (spec page); the Advexure SL8 listing says 'up to 37 minutes per pair'. No published curve for a 1.57 kg Hovermap ST-X (performance charts are images only).
+Empty 3.523 kg, MTOW 8.7 kg (altitude dependent), max payload 3 kg. Diameter 930 mm without props, 1407 mm with props; height 359 mm.
+Speeds (docs): Position mode 15 m/s, Mission default 10 m/s; climb 4, descent 3 m/s.
+Autopilot: Freefly Skynode running Auterion Enterprise PX4; Auterion Mission Control. Hovermap provides GNSS-denied autonomy (Emesent Commander) and 360 deg collision avoidance when fitted.
+Hovermap release notes: Cortex 4.0.2 (2025-07-22) adds Astro Blue/Astro Max Blue; Commander 2.0 (2025-02-10) adds Astro Max.
+IP43 tested; -20 to 50 C. No official CAD/URDF found this session (gap).
+"""
+
+payload_kg = { v = 3.0, grade = "vendor", src = "https://freeflysystems.com/astro/specs" }
+mass_kg = { v = 3.523, grade = "vendor", src = "https://freeflysystems.com/astro/specs", cond = "typical standard empty weight; add 2 x 1.035 kg batteries" }
+max_takeoff_kg = { v = 8.7, grade = "vendor", src = "https://freeflysystems.com/astro/specs", cond = "conditional on altitude" }
+prop_span_m = { v = 1.407, grade = "vendor", src = "https://freeflysystems.com/astro/specs", cond = "unfolded diameter including props; 0.93 m without" }
+footprint_h_m = { v = 0.359, grade = "vendor", src = "https://freeflysystems.com/astro/specs" }
+speed_max_mps = { v = 15, grade = "vendor", src = "https://docs.freeflysystems.com/astro/other-user-manuals/specs-and-interfaces/performance", cond = "Position mode; Mission default 10 m/s" }
+battery_h = { v = 0.65, grade = "vendor", src = "https://freeflysystems.com/astro/specs", cond = "39 min, no payload, two SL8-Air; with Hovermap shorter, unpublished" }
+charge_h = { v = 1.5, grade = "vendor", src = "https://docs.freeflysystems.com/ecosystem/power/superlight-batteries/charging", cond = "SL8-Air from empty on SL8 Fast Charger (one battery per charger)" }
+battery_wh = { v = 314, grade = "derived", src = "2 x 157 Wh SL8-Air per flight (spec page + store page)" }
+indoor_positioning = { v = "none native beyond GNSS; GNSS-denied flight via Hovermap ST-X lidar SLAM autonomy", grade = "vendor", src = "https://knowledge.emesent.com/articles/hovermap-specifications" }
+ip_rating = { v = "IP43", grade = "vendor", src = "https://freeflysystems.com/astro/specs", cond = "tested to" }
+interface = { v = "Auterion Enterprise PX4 on Skynode; MAVLink; Auterion Mission Control and Suite", grade = "vendor", src = "https://freeflysystems.com/astro/specs" }
+
+[platform.price]
+point_usd = 22995
+basis = "list"
+src = "https://store.freeflysystems.com/products/astro-max"
+date = "2026-12-17"
+note = "'Starts at' price: aircraft, Pilot Pro controller, case. Excludes batteries (4 x SL8-Air at $695) and chargers (2 x $225) recommended by Freefly, and the Hovermap ST-X."
+
+[[platform]]
+id = "dji-matrice-350-rtk"
+make = "DJI"
+model = "Matrice 350 RTK"
+kind = "drone"
+status = "rejected"
+why = "Superseded by Matrice 400 (Drone Nerds: 'replaced by the Matrice 400'; out of stock; B&H 'No Longer Available'). Kept because it is the reference Hovermap carrier and the Elistair Ligh-T 4 tether lists it."
+product_url = "https://enterprise.dji.com/matrice-350-rtk/specs"
+datasheet = { url = "https://enterprise.dji.com/matrice-350-rtk/specs", title = "DJI Matrice 350 RTK specs (web)", version = "web", retrieved = "2026-12-17" }
+model_3d = { url = "https://enterprise.dji.com/matrice-350-rtk/downloads", license = "not stated (DJI download centre)", note = "Download centre exists; STP availability not verified this session" }
+gaps = ["hover time with payload", "max_accel_mps2"]
+notes = """
+Dual TB65 (2 x 263.2 Wh, 1.35 kg each), hot-swappable. 6.47 kg with batteries, MTOW 9.2 kg, so about 2.7 kg payload (derived); single gimbal damper 960 g.
+55 min max flight, no payload, about 8 m/s. Vision hover +/-0.3 m horizontal. Vision obstacle sensing 0.7-40 m horizontal, IR 0.1-8 m.
+Emesent sells an M350 + Hovermap ST-X kit (2 TB65 + BS65). Second-hand units likely available (not priced).
+"""
+
+payload_kg = { v = 2.73, grade = "derived", src = "MTOW 9.2 kg - 6.47 kg with two TB65 (vendor spec page)" }
+mass_kg = { v = 6.47, grade = "vendor", src = "https://enterprise.dji.com/matrice-350-rtk/specs", cond = "with two TB65, single downward gimbal" }
+max_takeoff_kg = { v = 9.2, grade = "vendor", src = "https://enterprise.dji.com/matrice-350-rtk/specs" }
+footprint_l_m = { v = 0.81, grade = "vendor", src = "https://enterprise.dji.com/matrice-350-rtk/specs", cond = "unfolded, without propellers" }
+footprint_w_m = { v = 0.67, grade = "vendor", src = "https://enterprise.dji.com/matrice-350-rtk/specs" }
+footprint_h_m = { v = 0.43, grade = "vendor", src = "https://enterprise.dji.com/matrice-350-rtk/specs" }
+speed_max_mps = { v = 23, grade = "vendor", src = "https://enterprise.dji.com/matrice-350-rtk/specs" }
+battery_h = { v = 0.917, grade = "vendor", src = "https://enterprise.dji.com/matrice-350-rtk/specs", cond = "55 min, no payload, about 8 m/s" }
+charge_h = { v = 1.0, grade = "vendor", src = "https://enterprise.dji.com/matrice-350-rtk/specs", cond = "two TB65 on battery station at 220 V; 70 min at 110 V" }
+battery_wh = { v = 526.4, grade = "derived", src = "2 x 263.2 Wh TB65" }
+hover_accuracy_h_m = { v = 0.3, grade = "vendor", src = "https://enterprise.dji.com/matrice-350-rtk/specs", cond = "vision, +/-" }
+ip_rating = { v = "IP55", grade = "vendor", src = "https://enterprise.dji.com/matrice-350-rtk/specs" }
+
+[platform.price]
+point_usd = 11129
+basis = "distributor"
+src = "https://www.dronenerds.com/collections/all/products/dji-matrice-350-rtk-general-drone-only-no-care"
+date = "2026-12-17"
+note = "Drone only, no TB65 batteries; page shows out of stock and 'replaced by the Matrice 400'."
+
+[[platform]]
+id = "leica-blk2fly"
+make = "Leica Geosystems"
+model = "BLK2FLY"
+kind = "drone"
+status = "candidate"
+why = "Integrated flying laser scanner with GNSS-free lidar+visual SLAM, indoor mode and spherical avoidance down to 1.3 m; scanner is the lidar entry leica-blk2fly-lidar. Good for a 100 mm coverage pass, not 3 mm."
+product_url = "https://shop.leica-geosystems.com/leica-blk/blk2fly"
+datasheet = { url = "https://shop.leica-geosystems.com/sites/default/files/2024-05/BLK2FLY_SpecSheet_V4_EN.pdf", title = "BLK2FLY spec sheet V4 EN", version = "V4, (c) 2024", retrieved = "2026-12-17" }
+gaps = ["charge_h", "SDK/API for external autonomy", "model_3d", "max_accel_mps2"]
+notes = """
+Flight time 10 min (hover, sea level). Battery GEB374 LiPo 14.8 V 6.75 Ah 99.9 Wh (manual p.111); charge time not published in spec sheet or manual pages read (gap). GKL352 single charger in box; multi-charger takes up to five batteries (manual p.23).
+Speeds: 1.5 m/s indoor with avoidance, 2 m/s standard; 5 m/s with avoidance off.
+Obstacle avoidance full sphere; minimum distance 1.3 m indoor, 3.5 m standard; cables < 5 mm not detected.
+Operating +5 to +35 C. Hot-swap battery described by reseller (reach.dog), not checked on Leica pages.
+Autonomy: BLK2FLY Live app on iPad plans flights; no public API for external mission control found.
+Rental: reach.dog lists $2,000/month (limited-time offer).
+"""
+
+mass_kg = { v = 2.6, grade = "vendor", src = "https://shop.leica-geosystems.com/sites/default/files/2024-05/BLK2FLY_SpecSheet_V4_EN.pdf", cond = "including battery" }
+footprint_l_m = { v = 0.53, grade = "vendor", src = "https://shop.leica-geosystems.com/sites/default/files/2024-05/BLK2FLY_SpecSheet_V4_EN.pdf", cond = "unfolded 53 x 60 x 19 cm" }
+footprint_w_m = { v = 0.60, grade = "vendor", src = "https://shop.leica-geosystems.com/sites/default/files/2024-05/BLK2FLY_SpecSheet_V4_EN.pdf" }
+footprint_h_m = { v = 0.19, grade = "vendor", src = "https://shop.leica-geosystems.com/sites/default/files/2024-05/BLK2FLY_SpecSheet_V4_EN.pdf" }
+speed_max_mps = { v = 1.5, grade = "vendor", src = "https://shop.leica-geosystems.com/sites/default/files/2024-05/BLK2FLY_SpecSheet_V4_EN.pdf", cond = "indoor mode with avoidance; 5 m/s avoidance off" }
+battery_h = { v = 0.167, grade = "vendor", src = "https://shop.leica-geosystems.com/sites/default/files/2024-05/BLK2FLY_SpecSheet_V4_EN.pdf", cond = "10 min hovering at sea level" }
+battery_wh = { v = 99.9, grade = "vendor", src = "https://shop.leica-geosystems.com/sites/default/files/2024-05/BLK2FLY_SpecSheet_V4_EN.pdf" }
+min_obstacle_distance_m = { v = 1.3, grade = "vendor", src = "https://shop.leica-geosystems.com/sites/default/files/2024-05/BLK2FLY_SpecSheet_V4_EN.pdf", cond = "indoor mode; 3.5 m standard" }
+wind_resistance_mps = { v = 12, grade = "vendor", src = "https://shop.leica-geosystems.com/sites/default/files/2024-05/BLK2FLY_SpecSheet_V4_EN.pdf" }
+indoor_positioning = { v = "GrandSLAM lidar + 5-camera visual SLAM; indoor mode; absolute accuracy stated without GNSS", grade = "vendor", src = "https://shop.leica-geosystems.com/sites/default/files/2024-05/BLK2FLY_SpecSheet_V4_EN.pdf" }
+ip_rating = { v = "IP54", grade = "vendor", src = "https://shop.leica-geosystems.com/sites/default/files/2024-05/BLK2FLY_SpecSheet_V4_EN.pdf" }
+interface = { v = "BLK2FLY Live app (iPad); WLAN 2.4 GHz flight / 5 GHz offload, LTE; Cyclone REGISTER 360 PLUS", grade = "vendor", src = "https://shop.leica-geosystems.com/sites/default/files/2024-05/BLK2FLY_SpecSheet_V4_EN.pdf" }
+
+[platform.price]
+point_usd = 56000
+low_usd = 56000
+high_usd = 70000
+basis = "distributor"
+src = "https://reach.dog/shop/datum-tech-solutions/products/blk2fly"
+date = "2026-12-17"
+note = "Datum Tech Solutions listing on reach.dog $56,000 (package contents not itemised). High end: aniwaa.com 'approx. starting price $70,000' (aggregator estimate). Leica shop shows no price. Price covers drone and scanner together; leica-blk2fly-lidar carries no separate price."
+
+[[platform]]
+id = "skydio-x10"
+make = "Skydio"
+model = "X10 (with Dock for X10)"
+kind = "drone"
+status = "candidate"
+why = "Strongest published close-proximity autonomy: VIO hover +/-10 cm, obstacle clearance modes down to 1 cm, 6 x 32 MP navigation cameras; dock exists. Camera-only (no lidar payload); candidate for close photo passes under wings."
+product_url = "https://www.skydio.com/x10/technical-specs"
+datasheet = { url = "https://www.skydio.com/x10/technical-specs", title = "Skydio X10 technical specs (web)", version = "web", retrieved = "2026-12-17" }
+gaps = ["price", "SDK/API details", "still-image resolution of VT300 sensor packages", "model_3d", "dock charge time"]
+notes = """
+Connect SL configuration 2.11 kg, MTOW 2.75 kg. Unfolded 790 x 650 x 145 mm.
+Max flight 40 min, hover 35 min (payload not stated). Max speed 20 m/s; 16 m/s with standard obstacle avoidance.
+Hover accuracy VIO +/-10 cm vs GNSS +/-1 m: the only airframe here whose vendor publishes a GNSS-free hover figure better than +/-0.3 m.
+Minimum obstacle distance (tip-to-obstacle): standard 60 cm, close 21 cm, minimal 1 cm.
+Battery Rev 1 156.17 Wh / Rev 2 154 Wh. Charging: 230 W dual charger about 1 h 0-100%, 35 min 20-90%; 100 W charger 1 h 47 min.
+Dock for X10: 34.1 x 37.7 x 55.5 in, 229 lb with base, -20 to 50 C; charge time not published; outdoor-rated, indoor use not stated.
+Developer tools and Attachments ICD are linked but not documented on the spec page. Adorama Dock + X10 bundle is discontinued; price quote-only.
+Note: Skydio is under US export and Chinese sanctions; availability to non-US users not checked.
+"""
+
+mass_kg = { v = 2.11, grade = "vendor", src = "https://www.skydio.com/x10/technical-specs", cond = "Connect SL configuration" }
+max_takeoff_kg = { v = 2.75, grade = "vendor", src = "https://www.skydio.com/x10/technical-specs" }
+footprint_l_m = { v = 0.79, grade = "vendor", src = "https://www.skydio.com/x10/technical-specs", cond = "unfolded" }
+footprint_w_m = { v = 0.65, grade = "vendor", src = "https://www.skydio.com/x10/technical-specs" }
+footprint_h_m = { v = 0.145, grade = "vendor", src = "https://www.skydio.com/x10/technical-specs" }
+speed_max_mps = { v = 20, grade = "vendor", src = "https://www.skydio.com/x10/technical-specs", cond = "16 m/s with standard obstacle avoidance" }
+battery_h = { v = 0.583, grade = "vendor", src = "https://www.skydio.com/x10/technical-specs", cond = "35 min max hover; 40 min max flight" }
+charge_h = { v = 1.0, grade = "vendor", src = "https://www.skydio.com/x10/technical-specs", cond = "230 W dual charger 0-100%; 35 min 20-90%" }
+battery_wh = { v = 154, grade = "vendor", src = "https://www.skydio.com/x10/technical-specs", cond = "Rev 2; Rev 1 156.17 Wh" }
+hover_accuracy_h_m = { v = 0.10, grade = "vendor", src = "https://www.skydio.com/x10/technical-specs", cond = "VIO, +/-" }
+min_obstacle_distance_m = { v = 0.01, grade = "vendor", src = "https://www.skydio.com/x10/technical-specs", cond = "'Minimal' mode tip-to-obstacle; close 0.21 m, standard 0.60 m" }
+wind_resistance_mps = { v = 12.8, grade = "vendor", src = "https://www.skydio.com/x10/technical-specs", cond = "max gust handling" }
+indoor_positioning = { v = "visual-inertial odometry from 6 navigation cameras (trinocular top and bottom, 32 MP, 200 deg)", grade = "vendor", src = "https://www.skydio.com/x10/technical-specs" }
+ip_rating = { v = "IP55", grade = "vendor", src = "https://www.skydio.com/x10/technical-specs" }
+
+[platform.price]
+basis = "quote-required"
+src = "https://www.skydio.com/resources/datasheets/dock-for-x10"
+date = "2026-12-17"
+note = "Dock datasheet says contact sales. Adorama Dock + X10 + VT300-L bundle page: 'no longer available', no price."
+
+[[platform]]
+id = "dji-matrice-4d"
+make = "DJI"
+model = "Matrice 4D (for Dock 3)"
+kind = "drone"
+status = "candidate"
+why = "Cheap dockable DJI aircraft: 1.85 kg, 47 min hover, 20 MP 4/3 wide + 48 MP tele cameras; Dock 3 recharges 15-95% in 27 min with no human. Photogrammetry and overview pass, not a lidar carrier."
+product_url = "https://enterprise.dji.com/dock-3/specs"
+datasheet = { url = "https://enterprise.dji.com/dock-3/specs", title = "DJI Dock 3 specs (includes Matrice 4D/4TD aircraft specs)", version = "web", retrieved = "2026-12-17" }
+gaps = ["payload_kg", "camera shutter type", "GNSS-free dock landing", "model_3d"]
+notes = """
+Aircraft 1.85 kg incl. battery. Max flight 54 min, hover 47 min. Normal mode 15 m/s (only mode allowed with Dock).
+Vision hover +/-0.3 m horizontal, +/-0.1 m vertical. Binocular vision + downward 3D IR; optional rotating-lidar + mmWave module.
+Cameras (4D): wide 4/3 in 20 MP 5280 x 3956; medium tele 1/1.3 in 48 MP; tele 1/1.5 in 48 MP. Laser rangefinder 1 m blind zone.
+Battery 149.9 Wh, 640 g, 6S Li-ion.
+Indoor: Dock missions are GNSS/RTK-dependent outdoors; whether Dock 3 precision landing works without GNSS under a roof is an open question (likely not supported). MSDK 5.21 lists Matrice 4D/4TD.
+"""
+
+mass_kg = { v = 1.85, grade = "vendor", src = "https://enterprise.dji.com/dock-3/specs", cond = "including battery, propellers, microSD" }
+speed_max_mps = { v = 15, grade = "vendor", src = "https://enterprise.dji.com/dock-3/specs", cond = "Normal mode, obstacle sensing on; the only mode with Dock" }
+battery_h = { v = 0.783, grade = "vendor", src = "https://enterprise.dji.com/dock-3/specs", cond = "47 min max hover, windless; 54 min forward flight" }
+charge_h = { v = 0.45, grade = "vendor", src = "https://enterprise.dji.com/dock-3/specs", cond = "in Dock 3, 15% to 95% at 25 C (27 min)" }
+battery_wh = { v = 149.9, grade = "vendor", src = "https://enterprise.dji.com/dock-3/specs" }
+hover_accuracy_h_m = { v = 0.3, grade = "vendor", src = "https://enterprise.dji.com/dock-3/specs", cond = "vision, +/-" }
+indoor_positioning = { v = "vision positioning only", grade = "vendor", src = "https://enterprise.dji.com/dock-3/specs" }
+interface = { v = "MSDK 5.21 (Matrice 4D/4TD supported); DJI FlightHub 2 / Cloud API with Dock 3", grade = "vendor", src = "https://developer.dji.com/doc/mobile-sdk-tutorial/en" }
+
+[platform.price]
+point_usd = 5300
+basis = "distributor"
+src = "https://advexure.com/products/dji-matrice-4d-for-dock-3"
+date = "2026-12-17"
+note = "Aircraft only; flight battery sold separately; Dock 3 is component dji-dock-3."
+
+[[platform]]
+id = "modalai-starling-2-max"
+make = "ModalAI"
+model = "Starling 2 Max"
+kind = "drone"
+status = "candidate"
+why = "Low-cost open PX4-class VOXL 2 dev drone (566 g, 500 g payload, about 40-55 min) with STEP CAD: a creative-hardware option for a swarm of small camera drones or a tag-carrying pose beacon, not a 3 mm scanner by itself."
+product_url = "https://www.modalai.com/products/starling-2-max"
+datasheet = { url = "https://docs.modalai.com/starling-2-max-datasheet/", title = "Starling 2 Max Datasheet", version = "web", retrieved = "2026-12-17" }
+model_3d = { url = "https://docs.modalai.com/starling-2-max-datasheet/", license = "not stated", note = "STEP files R2 (Oct 2024 onward) and R1 linked from the datasheet. PX4 docs have a ModalAI Starling page; Gazebo model not verified." }
+gaps = ["charge_h", "battery_wh", "max_accel_mps2"]
+notes = """
+566 g takeoff; diagonal 512 mm. Flight about 55 min with Amprius cells, about 40 min with Li-ion; payload 500 g (about 930 g total takeoff).
+Two 2S 18650 packs in series (4S, 16.8 V max); Wh and charge time not published (gap; generic hobby charger).
+Cameras: dual IMX412 + dual AR0144 tracking (C28); C29 adds ToF. VIO on VOXL 2 (from ModalAI marketing, not the datasheet page).
+Cruise 15 m/s, dash 20 m/s.
+"""
+
+payload_kg = { v = 0.5, grade = "vendor", src = "https://docs.modalai.com/starling-2-max-datasheet/", cond = "reduces flight time" }
+mass_kg = { v = 0.566, grade = "vendor", src = "https://docs.modalai.com/starling-2-max-datasheet/", cond = "takeoff weight; store page elsewhere says 500 g" }
+speed_max_mps = { v = 15, grade = "vendor", src = "https://docs.modalai.com/starling-2-max-datasheet/", cond = "cruise; dash 20 m/s" }
+battery_h = { v = 0.667, grade = "vendor", src = "https://docs.modalai.com/starling-2-max-datasheet/", cond = "about 40 min with Li-ion (55 min Amprius), payload not stated" }
+interface = { v = "VOXL 2 companion/flight computer; PX4 (per PX4 docs page for Starling); ROS", grade = "vendor", src = "https://docs.px4.io/main/en/complete_vehicles_mc/modalai_starling.html" }
+
+[platform.price]
+point_usd = 4399.99
+low_usd = 4199.99
+high_usd = 6799.99
+basis = "list"
+src = "https://www.modalai.com/products/starling-2-max"
+date = "2026-12-17"
+note = "Point: C28 camera, WiFi/ELRS, with battery pack. Low: drone only, no battery. High: top radio/camera option. Charger not included."
+
+# =============================================================================
+# Section: ground mobile platforms (research pass 2026-12-17)
+# =============================================================================
+
+[[platform]]
+id = "anybotics-anymal-d"
+make = "ANYbotics"
+model = "ANYmal (D)"
+kind = "legged"
+status = "candidate"
+why = "IP67 industrial quadruped with autonomous docking/charging, open ROS C++ plugins + gRPC API and a BSD-3 URDF; 10 kg nominal payload carries a BLK360 or one RTC-class TLS only in place of its inspection head"
+product_url = "https://www.anybotics.com/anymal"
+datasheet = { url = "https://www.anybotics.com/anymal-technical-specifications.pdf", title = "ANYmal technical specifications", version = "V.1 May 2022, ANY-TECR-000082-00", retrieved = "2026-12-17" }
+model_3d = { url = "https://github.com/ANYbotics/anymal_d_simple_description", license = "BSD-3-Clause (LICENSE file)", note = "Simplified URDF + meshes (ROS 1 launch files). Full description/simulation is members-only (ANYmal Research)." }
+notes = """
+Page numbers are inferred from the PDF text extraction (fetched via WebFetch; direct curl to anybotics.com was blocked by the session proxy) and may be off by one.
+Mass 50 kg bare, 55.7 kg with the 5.7 kg inspection payload, so a scanner would replace the inspection head or share the 10 kg budget.
+Payload: 10 kg nominal, 15 kg with reduced performance (p.10). An RTC360 (5.35 kg + 2 x 0.34 kg batteries, from leica-rtc360) fits the nominal budget before mount and cabling.
+Mobility: stairs up to 45 deg (rise 230 mm, run 210 mm, width 800 mm), step 250 mm, gap 300 mm, slope +/-30 deg (p.3).
+Localization: onboard 16-channel lidar (300k pts/s, 3 cm typical) and depth cameras; vendor claims absolute location 'with centimeter accuracy' (p.3) - far from the 3 mm scoring tolerance; scanner registration must carry the precision.
+Docking station 1.4 kg, needs 1000 x 800 mm; charger 3.5 kg IP65 (p.8). 932.4 Wh swappable Li-ion, 5.5 kg (p.7).
+Runtime 90-120 min (p.7); 3 h full charge, 100 min to 70 % (p.7). Speed 1.3 m/s max, 0.75 m/s recommended.
+Compute 2 x Intel i7 8th gen, Ubuntu 20.04 (p.7). APIs: open-source ROS C++ plugins on robot, gRPC server API (p.10). ROS 2 support not stated in this 2022 sheet (gap).
+ANYmal X (ATEX/IECEx Zone 1 variant, 60.1 kg, 1.0 m/s, 60-120 min, 'max 2 sensors') is not listed separately: explosion protection buys nothing in a hangar and costs speed and payload flexibility. Source: https://www.anybotics.com/anymal-x-technical-specifications.pdf (V.1 Aug 2022).
+Price: not published; robozaps.com confirms quote-on-request only.
+"""
+
+payload_kg = { v = 10, grade = "spec", src = "p.10", cond = "nominal; up to 15 kg with reduced performance" }
+speed_max_mps = { v = 1.3, grade = "spec", src = "p.7", cond = "0.75 m/s recommended" }
+mass_kg = { v = 50, grade = "spec", src = "p.7", cond = "55.7 kg with inspection payload" }
+footprint_l_m = { v = 0.93, grade = "spec", src = "p.7" }
+footprint_w_m = { v = 0.53, grade = "spec", src = "p.7", cond = "default walking" }
+footprint_h_m = { v = 0.89, grade = "spec", src = "p.7", cond = "standing; 0.47 m lying" }
+step_max_m = { v = 0.25, grade = "spec", src = "p.3" }
+slope_max_deg = { v = 30, grade = "spec", src = "p.3", cond = "+/-; stairs up to 45 deg" }
+battery_wh = { v = 932.4, grade = "spec", src = "p.7", cond = "swappable Li-ion, 5.5 kg" }
+battery_h = { v = 1.5, grade = "spec", src = "p.7", cond = "90-120 min on a full charge; payload/duty not stated" }
+charge_h = { v = 3, grade = "spec", src = "p.7", cond = "full charge; 100 min to 70 %" }
+ip_rating = { v = "IP67", grade = "spec", src = "p.7" }
+interface = { v = "On-robot open-source ROS C++ plugins; gRPC server API; Ubuntu 20.04", grade = "spec", src = "p.7, p.10" }
+
+[platform.price]
+basis = "quote-required"
+src = "https://www.anybotics.com/anymal"
+date = "2026-12-17"
+note = "No public price. https://robozaps.com/products/anymal-d says ANYbotics quotes on request."
+
+[[platform]]
+id = "unitree-b2"
+make = "Unitree Robotics"
+model = "B2 (with Nav Kit, RobotShop SKU)"
+kind = "legged"
+status = "candidate"
+gaps = ["slope_max_deg"]   # vendor '>45 deg' climbing is marketing; not used
+why = "Heaviest-payload commercial quadruped found (>40 kg walking per vendor), 2.27 kWh, 4-6 h; can carry a TLS plus a short mast, at about the price of a bare Spot"
+product_url = "https://www.unitree.com/b2"
+datasheet = { url = "https://www.docs.mybotshop.de/downloads/B2_User_Manual.pdf", title = "Unitree B2 User Manual (hosted by distributor MYBOTSHOP)", retrieved = "2026-12-17" }
+model_3d = { url = "https://github.com/unitreerobotics/unitree_ros/tree/master/robots/b2_description", license = "BSD-3-Clause (repo)", note = "Official Unitree description package; mesh presence assumed from the repo README, not opened" }
+notes = """
+PAYLOAD CONFLICT: unitree.com/b2 says standing >= 120 kg and continuous walking > 40 kg; the user manual p.6 table says 'Maximum Standing Load About 40Kg' and 'Continuous Walking Load About 120Kg' (columns appear swapped). We use 40 kg walking (vendor web) as the planning figure; 120 kg walking is implausible for a 60 kg robot. Confirm with Unitree before selection.
+Speed: web '> 6 m/s' only in special configurations; Weston Robot docs say 3.5 m/s safety-limited. Planning speed for a scanning carrier should be far lower anyway.
+Endurance: web says 4-6 h; unloaded walking > 5 h (> 20 km); with 20 kg load > 4 h (> 15 km).
+Charge: 3 h 20 min per Weston Robot (distributor) docs, charger 58.8 V at 15 A. The user manual lists a 58.8 V 10 A charger and gives no time; 2268 Wh / (58.8 V x 10 A) = 3.9 h lower bound for the 10 A charger. Treat 3.3 h as optimistic.
+Battery 45 Ah (2268 Wh) 12.2 kg quick-change. Step 20-25 cm continuous stairs, 40 cm single step (web). Joint ranges in manual pp.82-83 are in radians; p.6 mislabels them as degrees.
+Autonomous charging: listed as optional; the RobotShop page says the dock is sold separately (no spec found).
+SDK: unitree_sdk2 and unitree_ros2 (Weston Robot docs, https://westonrobot.github.io/docs-legacy/robot_user_guide/unitree/b2.html). Nav Kit: RoboSense Helios 5515 lidar + nav compute (RobotShop).
+Interfaces: 4 x GbE, 4 x USB3, 12 V x4, 24 V x4, BAT x1 (web). IP67, -20 to 55 C.
+Procurement/compliance risk: Chinese-origin robot; check any sponsor or end-user restriction before selection (not researched).
+"""
+
+payload_kg = { v = 40, grade = "vendor", src = "https://www.unitree.com/b2", cond = "continuous walking '> 40 kg'; standing >= 120 kg; manual p.6 swaps the two - see notes" }
+speed_max_mps = { v = 3.5, grade = "third-party", src = "https://westonrobot.github.io/docs-legacy/robot_user_guide/unitree/b2.html", cond = "safety-limited; vendor web '> 6 m/s' in special configurations" }
+mass_kg = { v = 60, grade = "vendor", src = "https://www.unitree.com/b2", cond = "approx., with battery" }
+footprint_l_m = { v = 1.098, grade = "vendor", src = "https://www.unitree.com/b2", cond = "standing" }
+footprint_w_m = { v = 0.45, grade = "vendor", src = "https://www.unitree.com/b2", cond = "standing" }
+footprint_h_m = { v = 0.645, grade = "vendor", src = "https://www.unitree.com/b2", cond = "standing; 0.33 m prone" }
+step_max_m = { v = 0.4, grade = "vendor", src = "https://www.unitree.com/b2", cond = "single 40 cm step; continuous stairs 20-25 cm" }
+battery_wh = { v = 2268, grade = "spec", src = "p.5", cond = "45 Ah; web page says 2250 Wh; 12.2 kg" }
+battery_h = { v = 4, grade = "vendor", src = "https://www.unitree.com/b2", cond = "> 4 h walking with 20 kg load; 4-6 h general; > 5 h unloaded" }
+charge_h = { v = 3.33, grade = "third-party", src = "https://westonrobot.github.io/docs-legacy/robot_user_guide/unitree/b2.html", cond = "3 h 20 min with 15 A charger; manual's 10 A charger implies >= 3.9 h" }
+ip_rating = { v = "IP67", grade = "vendor", src = "https://www.unitree.com/b2" }
+interface = { v = "unitree_sdk2 (C++/Python), unitree_ros2; 4 x GbE, 4 x USB 3.0, 12/24 V and battery power ports", grade = "third-party", src = "https://westonrobot.github.io/docs-legacy/robot_user_guide/unitree/b2.html" }
+
+[platform.price]
+point_usd = 87900
+basis = "distributor"
+src = "https://www.robotshop.com/products/unitree-b2-robotic-dog-w-nav-kit"
+date = "2026-12-17"
+note = "RobotShop US, B2 with Nav Kit (Helios 5515 lidar, nav compute, autonomy stack), battery, charger, remote, case. Dock not included. Spare charger $1,312. Page opened."
+
+[[platform]]
+id = "ghost-robotics-vision-60"
+make = "Ghost Robotics"
+model = "Vision 60"
+kind = "legged"
+status = "candidate"
+gaps = ["battery_wh", "model_3d", "step_max_m"]
+why = "Rugged IP67 quadruped, 3.15 h walking, ROS 2 and wireless charge kit; only 10 kg payload and defence-oriented sales make it a weaker scanner carrier than B2 or Spot"
+product_url = "https://ghostrobotics.io/vision-60"
+notes = """
+Payload 10 kg with payload compensation mode. Speed: 0.9 m/s standard walk, 1.2 m/s fast walk, 2.4 m/s sprint (page also says 'up to 2.5 m/s').
+Runtime 3.15 h continuous walking at 0.9 m/s (~10 km), standby ~21 h. Charge ~3 h standard; slows above 40 C, disabled below 0 C. Wireless charge kit for 24x7 operation (spec not found). Battery capacity not published.
+Dimensions: length 950 mm, width 570 mm (body 250 mm), standing 685 mm, ride height 419 mm.
+APIs: low-level, high-level and Mission Control; C/C++, ROS, ROS 2, MAVLink-compatible, ATAK, JSON missions; Bullet-based simulator.
+No public URDF found (not searched exhaustively). Step height not published.
+Price: US Army contract W50S9422P0022 (2022-09-28) 'Vision 60 Robot & Charging Option' fixed price $213,763, quantity not stated (https://www.highergov.com/contract/W50S9422P0022) - not a unit price.
+"""
+
+payload_kg = { v = 10, grade = "vendor", src = "https://ghostrobotics.io/vision-60" }
+speed_max_mps = { v = 2.4, grade = "vendor", src = "https://ghostrobotics.io/vision-60", cond = "sprint; 0.9 m/s standard walk" }
+mass_kg = { v = 51, grade = "vendor", src = "https://ghostrobotics.io/vision-60", cond = "tare" }
+footprint_l_m = { v = 0.95, grade = "vendor", src = "https://ghostrobotics.io/vision-60" }
+footprint_w_m = { v = 0.57, grade = "vendor", src = "https://ghostrobotics.io/vision-60" }
+footprint_h_m = { v = 0.685, grade = "vendor", src = "https://ghostrobotics.io/vision-60", cond = "standing" }
+battery_h = { v = 3.15, grade = "vendor", src = "https://ghostrobotics.io/vision-60", cond = "continuous walking at 0.9 m/s; standby 21 h" }
+charge_h = { v = 3, grade = "vendor", src = "https://ghostrobotics.io/vision-60", cond = "standard charge, approx." }
+ip_rating = { v = "IP67", grade = "vendor", src = "https://ghostrobotics.io/vision-60" }
+interface = { v = "Low/high-level and Mission Control APIs; C/C++, ROS, ROS 2, MAVLink-compatible, JSON missions", grade = "vendor", src = "https://ghostrobotics.io/vision-60" }
+
+[platform.price]
+basis = "quote-required"
+src = "https://www.ghostrobotics.io/quoting-tool"
+date = "2026-12-17"
+note = "Quote tool only. A 2022 US Army award of $213,763 for 'robot & charging option' (quantity unstated) is context, not a unit price."
+
+[[platform]]
+id = "boston-dynamics-spot-arm"
+make = "Boston Dynamics"
+model = "Spot Arm"
+kind = "arm"
+status = "candidate"
+gaps = ["joint_ranges", "repeatability_mm", "price"]
+why = "6-DoF arm on Spot: 5 kg continuous at 0.5 m extension, 1.8 m max reach height; can hold a ~1 kg structured-light camera (Zivid/Photoneo class) into gear bays from a walking base"
+product_url = "https://bostondynamics.com/products/spot/arm/"
+datasheet = { url = "https://bostondynamics.com/wp-content/uploads/2020/10/spot-arm.pdf", title = "Spot Arm specifications (single page, unpaginated)", retrieved = "2026-12-17" }
+model_3d = { url = "https://github.com/rai-opensource/spot_description", license = "MIT (RAI Institute); BD rights in the geometry not cleared", note = "Includes standalone_arm and spot-with-arm xacro (per existing boston-dynamics-spot entry; not re-opened: GitHub API blocked in this session)" }
+notes = """
+Arm mass 8 kg incl. gripper; Spot + arm total 39.7 kg, so the arm uses 8 kg of Spot's 20.43 kg payload, leaving about 12 kg for other payloads.
+Lift: up to 11 kg peak; 5 kg continuous at 0.5 m extension; drag up to 25 kg on carpet (all at 22 C). Full extension 984 mm; max reach height on robot 1800 mm. Max endpoint speed 10 m/s.
+Gripper: 90 mm depth, 175 mm aperture, 130 N peak clamp; integrated ToF, IMU, 4K RGB (those cameras may count toward the 20-sensor cap - unclear). Accessory port: GbE, 50 W, PPS camera sync - suits a hand-held structured-light camera.
+Joint ranges and speeds are only in diagram images on https://dev.bostondynamics.com/docs/concepts/arm/arm_specification (not machine readable); take from URDF before simulation. No accuracy or repeatability published: a Spot-held camera's pose must come from registration, not kinematics.
+Recommended 3 m safety distance from the robot (BD dev docs).
+Battery: draws from Spot's 564 Wh pack; arm use shortens Spot's 90 min average runtime (amount not published).
+"""
+
+payload_kg = { v = 5, grade = "spec", src = "https://bostondynamics.com/wp-content/uploads/2020/10/spot-arm.pdf", cond = "continuous at 0.5 m extension, 22 C; up to 11 kg peak lift" }
+reach_m = { v = 0.984, grade = "spec", src = "https://bostondynamics.com/wp-content/uploads/2020/10/spot-arm.pdf", cond = "length at full extension" }
+height_max_m = { v = 1.8, grade = "spec", src = "https://bostondynamics.com/wp-content/uploads/2020/10/spot-arm.pdf", cond = "max reach height on robot" }
+speed_max_mps = { v = 10, grade = "spec", src = "https://bostondynamics.com/wp-content/uploads/2020/10/spot-arm.pdf", cond = "max endpoint speed" }
+mass_kg = { v = 8, grade = "spec", src = "https://bostondynamics.com/wp-content/uploads/2020/10/spot-arm.pdf", cond = "including gripper" }
+interface = { v = "Spot SDK arm/manipulation API; gripper accessory port GbE, 50 W, PPS camera sync", grade = "vendor", src = "https://dev.bostondynamics.com/docs/concepts/arm/arm_specification" }
+
+[platform.price]
+basis = "quote-required"
+src = "https://bostondynamics.com/products/spot/arm/"
+date = "2026-12-17"
+note = "No public price found; BD sells via Contact Sales."
+
+[[platform]]
+id = "mir-mir250"
+make = "Mobile Industrial Robots (MiR)"
+model = "MiR250"
+kind = "amr"
+status = "candidate"
+why = "Smaller (0.8 x 0.58 m) MiR with 250 kg payload, 13 h runtime, 52 min fast charge and mm-level marker docking; carrier for a mast + TLS on a flat hangar floor"
+product_url = "https://mobile-industrial-robots.com/products/robots/mir250"
+datasheet = { url = "https://www.hartfiel.com/wp-content/uploads/2024/04/MiR250-Specs.pdf", title = "MiR250 Specifications (MiR, 2023-06-28; hosted by distributor Hartfiel)", retrieved = "2026-12-17" }
+model_3d = { url = "https://github.com/DFKI-NI/mir_robot", license = "BSD-3-Clause", note = "Community (DFKI) description, confirmed for MiR100/200/250/500; ROS 1 noetic branch" }
+notes = """
+Free positioning accuracy only +/-60 mm X, +/-85 mm Y, +/-4 deg yaw (p.4); VL-marker docking +/-3 mm (p.4). Precision must come from the scanner's own registration or an external total station, not the AMR.
+Max slope +/-5 % at 0.5 m/s (p.10) - flat floors only. IP21 (p.12). Ground clearance small: no cables or ramps.
+Runtime 13 h at max payload, 17.5 h without (22 C, no top module) (p.10). Charge 10-90 % in 52 min with MiR Charge 48V; 1 h 10 min cable (p.11). Dock up to 44 s, undock 8 s (p.6).
+Top module: a mast on a 0.58 m wide base has a tipping problem; MiR publishes payload but not a permissible CoG height (gap; ask MiR).
+Interfaces: Wi-Fi, 4 DI/4 DO, 6 safety I/O, Ethernet Modbus (p.12-13). MiR REST API exists generally (not verified on the spec sheet).
+"""
+
+payload_kg = { v = 250, grade = "spec", src = "p.2" }
+speed_max_mps = { v = 2.0, grade = "spec", src = "p.2", cond = "max payload, flat" }
+mass_kg = { v = 97, grade = "spec", src = "p.1" }
+footprint_l_m = { v = 0.80, grade = "spec", src = "p.1" }
+footprint_w_m = { v = 0.58, grade = "spec", src = "p.1" }
+footprint_h_m = { v = 0.30, grade = "spec", src = "p.1" }
+nav_accuracy_mm = { v = 3, grade = "spec", src = "p.4", cond = "VL-marker docking, controlled; free positioning +/-60 mm X, +/-85 mm Y" }
+slope_max_deg = { v = 2.86, grade = "derived", src = "atan(0.05) from +/-5 % at 0.5 m/s (p.10)" }
+battery_wh = { v = 1630, grade = "spec", src = "p.11", cond = "34.2 Ah at 47.7 V" }
+battery_h = { v = 13, grade = "spec", src = "p.10", cond = "max payload, 22 C, no top module; 17.5 h no payload" }
+charge_h = { v = 0.87, grade = "spec", src = "p.11", cond = "10-90 % in 52 min with MiR Charge 48V; 1 h 10 min cable charger" }
+ip_rating = { v = "IP21", grade = "spec", src = "p.12" }
+interface = { v = "Wi-Fi 2.4/5 GHz; 4 DI/4 DO; 6 safety I/O; Ethernet (Modbus)", grade = "spec", src = "p.12-13" }
+
+[platform.price]
+basis = "quote-required"
+src = "https://mobile-industrial-robots.com/products/robots/mir250"
+date = "2026-12-17"
+note = "MiR sells via partners; no list price opened."
+
+[[platform]]
+id = "husarion-panther"
+make = "Husarion"
+model = "Panther (v1.2x)"
+kind = "amr"
+status = "candidate"
+why = "ROS 2-native skid-steer UGV with 120 kg payload, 1.44 kWh option, STEP CAD + Apache-2.0 description, WiBotic dock option; ~1/4 the cost of an MiR"
+product_url = "https://store.husarion.com/products/panther"
+datasheet = { url = "https://husarion.com/manuals/panther", title = "Panther manual (web)", retrieved = "2026-12-17" }
+model_3d = { url = "https://github.com/husarion/panther_ros", license = "Apache-2.0 (repo)", note = "husarion_ugv_description (robot_model:=panther); vendor also publishes STEP/F3D CAD on the manual page" }
+notes = """
+Payload 120 kg; hill table: 44 deg at 0-52 kg, 38 deg at 65 kg, 28 deg at 100 kg. Skid steer: turning scuffs; not omnidirectional.
+Batteries: BAT01 720 Wh (3.5-8 h), BAT02 1440 Wh (7-16 h); standby 40/80 h. Charger: 80 % in 4 h, 100 % in 7 h - slow; the WiBotic wireless dock (WCH01/02) rate not captured (gap).
+Docking server in the autonomy stack (manual); not found as a separate package in panther_ros README.
+Size 809 x 848 x 370 mm, 55 kg, 2 m/s, IP54 (IP66 option).
+"""
+
+payload_kg = { v = 120, grade = "vendor", src = "https://husarion.com/manuals/panther" }
+speed_max_mps = { v = 2.0, grade = "vendor", src = "https://husarion.com/manuals/panther" }
+mass_kg = { v = 55, grade = "vendor", src = "https://husarion.com/manuals/panther" }
+footprint_l_m = { v = 0.809, grade = "vendor", src = "https://husarion.com/manuals/panther" }
+footprint_w_m = { v = 0.848, grade = "vendor", src = "https://husarion.com/manuals/panther" }
+footprint_h_m = { v = 0.37, grade = "vendor", src = "https://husarion.com/manuals/panther" }
+slope_max_deg = { v = 28, grade = "vendor", src = "https://husarion.com/manuals/panther", cond = "at 100 kg load; 44 deg at <= 52 kg" }
+battery_wh = { v = 1440, grade = "vendor", src = "https://husarion.com/manuals/panther", cond = "BAT02 option, 36 V Li-ion; BAT01 720 Wh" }
+battery_h = { v = 7, grade = "vendor", src = "https://husarion.com/manuals/panther", cond = "BAT02, lower bound of 7-16 h; BAT01 3.5-8 h" }
+charge_h = { v = 7, grade = "vendor", src = "https://husarion.com/manuals/panther", cond = "standard charger to 100 %; 4 h to 80 %" }
+ip_rating = { v = "IP54", grade = "vendor", src = "https://husarion.com/manuals/panther", cond = "IP66 option" }
+interface = { v = "ROS 2 (panther_ros / husarion_ugv), Nav2 autonomy stack with docking server", grade = "vendor", src = "https://husarion.com/manuals/panther" }
+
+[platform.price]
+point_usd = 19690
+low_usd = 18795
+high_usd = 21480
+basis = "list"
+src = "https://store.husarion.com/products/panther"
+date = "2026-12-17"
+note = "Husarion store EUR 17,900 (VAT treatment not stated; base config 720 Wh, IP54). USD by assumption 1.05-1.20 USD/EUR, point 1.10. Battery upgrade, IP66 and wireless charger are quote-only."
+
+[[platform]]
+id = "agilex-ranger-mini-3"
+make = "AgileX Robotics"
+model = "Ranger Mini 3.0"
+kind = "amr"
+status = "candidate"
+gaps = ["battery_h"]
+why = "Cheapest omnidirectional (4-wheel steer, spin-in-place, crab) ROS 2 base with ~100 kg payload; fine-positions a tripod-class scanner under a fuselage without skid scuffing"
+product_url = "https://www.trossenrobotics.com/ranger-mini-3-0"
+datasheet = { url = "https://westonrobot.github.io/docs-legacy/robot_user_guide/agilex/ranger_mini_v3.0.html", title = "Ranger Mini V3.0 user guide (Weston Robot, distributor)", retrieved = "2026-12-17" }
+notes = """
+Payload: Weston docs '< 100 kg'; Trossen page 120 kg; RobotShop 100 kg. Use 100 kg.
+Battery 48 V 24 Ah (1152 Wh derived), hot-swappable (RobotShop). Charge 1.5 h (Weston). Runtime NOT found on any opened page (gap; Rule 3).
+Climbing < 15 deg at 25 kg. 720 x 500 x 345 mm, 75 kg, 7.2 km/h.
+Steering description inconsistent in Weston docs ('4-wheel steering' vs 'independent four-wheeled differential'); Trossen says omnidirectional, zero turning radius.
+ROS: ranger_ros (ROS 1), ranger_ros2 (ROS 2). URDF/CAD licence not checked (gap).
+No autonomous dock product found.
+"""
+
+payload_kg = { v = 100, grade = "third-party", src = "https://westonrobot.github.io/docs-legacy/robot_user_guide/agilex/ranger_mini_v3.0.html", cond = "'< 100 kg'; Trossen lists 120 kg" }
+speed_max_mps = { v = 2.0, grade = "derived", src = "7.2 km/h / 3.6 (Weston docs)" }
+mass_kg = { v = 75, grade = "third-party", src = "https://westonrobot.github.io/docs-legacy/robot_user_guide/agilex/ranger_mini_v3.0.html" }
+footprint_l_m = { v = 0.72, grade = "third-party", src = "https://westonrobot.github.io/docs-legacy/robot_user_guide/agilex/ranger_mini_v3.0.html" }
+footprint_w_m = { v = 0.50, grade = "third-party", src = "https://westonrobot.github.io/docs-legacy/robot_user_guide/agilex/ranger_mini_v3.0.html" }
+footprint_h_m = { v = 0.345, grade = "third-party", src = "https://westonrobot.github.io/docs-legacy/robot_user_guide/agilex/ranger_mini_v3.0.html" }
+slope_max_deg = { v = 15, grade = "third-party", src = "https://westonrobot.github.io/docs-legacy/robot_user_guide/agilex/ranger_mini_v3.0.html", cond = "< 15 deg with 25 kg load" }
+battery_wh = { v = 1152, grade = "derived", src = "48 V x 24 Ah (Weston docs)" }
+charge_h = { v = 1.5, grade = "third-party", src = "https://westonrobot.github.io/docs-legacy/robot_user_guide/agilex/ranger_mini_v3.0.html" }
+interface = { v = "CAN; ranger_ros2 ROS 2 driver", grade = "third-party", src = "https://westonrobot.github.io/docs-legacy/robot_user_guide/agilex/ranger_mini_v3.0.html" }
+
+[platform.price]
+point_usd = 13695.95
+low_usd = 13695.95
+high_usd = 16774
+basis = "distributor"
+src = "https://www.trossenrobotics.com/ranger-mini-3-0"
+date = "2026-12-17"
+note = "Trossen Robotics USD price (page opened). RobotShop UK GBP 15,483.60 incl. VAT -> ~GBP 12,903 ex VAT -> ~USD 16,774 at an assumed 1.30 USD/GBP (high bound)."
+
+[[platform]]
+id = "robotnik-rb-kairos-plus"
+make = "Robotnik"
+model = "RB-KAIROS+ (UR e-Series ready)"
+kind = "mobile-manipulator"
+status = "candidate"
+gaps = ["charge_h", "price"]
+why = "UR+ certified omnidirectional (mecanum) mobile manipulator, ROS 2, charging station; base for a UR arm holding structured-light cameras at fuselage/nacelle low zones"
+product_url = "https://robotnik.eu/products/mobile-robots/rb-kairos-2/"
+datasheet = { url = "https://robotnik.eu/wp-content/uploads/2024/09/Robotnik_Datasheet_RB-KAIROS_2024_EN.pdf", title = "Robotnik Datasheet RB-KAIROS 2024 EN", version = "2024", retrieved = "2026-12-17" }
+model_3d = { url = "https://github.com/RobotnikAutomation/robotnik_simulation/tree/ros2-devel", license = "not checked", note = "ROS 2 simulation repo linked from robots.ros.org/rb-kairos-plus; description licence must be checked" }
+notes = """
+Base 978 x 776 x 690 mm, 115 kg, payload up to 250 kg with high-payload wheels (100 kg standard mecanum). 1.5 m/s. 48 V 30 Ah (1440 Wh derived). Autonomy up to 6 h. Charge time not stated (gap). Charging station included in the component list. IP52, 0-50 C, max slope 15 %.
+Arm: UR5e/UR10e/UR16e (arm 25/38/38 kg); overall height 1010-1542 mm with arm. A UR20 is not listed (would need Robotnik confirmation).
+Localization: SLAM (2D), optional 3D localization package; 2 x safety scanners, RGBD camera, IMU.
+Mecanum wheels on smooth hangar concrete: slip degrades odometry; precision has to come from the sensor.
+"""
+
+payload_kg = { v = 250, grade = "spec", src = "https://robotnik.eu/wp-content/uploads/2024/09/Robotnik_Datasheet_RB-KAIROS_2024_EN.pdf", cond = "base, high-payload wheels; 100 kg with standard mecanum; arm payload per UR model" }
+speed_max_mps = { v = 1.5, grade = "spec", src = "https://robotnik.eu/wp-content/uploads/2024/09/Robotnik_Datasheet_RB-KAIROS_2024_EN.pdf" }
+mass_kg = { v = 115, grade = "spec", src = "https://robotnik.eu/wp-content/uploads/2024/09/Robotnik_Datasheet_RB-KAIROS_2024_EN.pdf", cond = "base without arm" }
+footprint_l_m = { v = 0.978, grade = "spec", src = "https://robotnik.eu/wp-content/uploads/2024/09/Robotnik_Datasheet_RB-KAIROS_2024_EN.pdf" }
+footprint_w_m = { v = 0.776, grade = "spec", src = "https://robotnik.eu/wp-content/uploads/2024/09/Robotnik_Datasheet_RB-KAIROS_2024_EN.pdf" }
+footprint_h_m = { v = 0.69, grade = "spec", src = "https://robotnik.eu/wp-content/uploads/2024/09/Robotnik_Datasheet_RB-KAIROS_2024_EN.pdf", cond = "base only" }
+slope_max_deg = { v = 8.5, grade = "derived", src = "atan(0.15) from 15 % (https://robots.ros.org/rb-kairos-plus/)" }
+battery_wh = { v = 1440, grade = "derived", src = "48 V x 30 Ah (datasheet)" }
+battery_h = { v = 6, grade = "spec", src = "https://robotnik.eu/wp-content/uploads/2024/09/Robotnik_Datasheet_RB-KAIROS_2024_EN.pdf", cond = "'up to'" }
+ip_rating = { v = "IP52", grade = "spec", src = "https://robotnik.eu/wp-content/uploads/2024/09/Robotnik_Datasheet_RB-KAIROS_2024_EN.pdf" }
+interface = { v = "ROS architecture; ROS 2 and Noetic listed", grade = "vendor", src = "https://robots.ros.org/rb-kairos-plus/" }
+
+[platform.price]
+basis = "quote-required"
+src = "https://uk.robotshop.com/products/robotnik-rb-kairos-collaborative-mobile-manipulator-industrial"
+date = "2026-12-17"
+note = "RobotShop listing shows no price; arm not included."
+
+[[platform]]
+id = "ur-ur20"
+make = "Universal Robots"
+model = "UR20"
+kind = "arm"
+status = "candidate"
+why = "20 kg / 1.75 m cobot: the lightest arm that can swing an RTC-class TLS (5.5 kg) or a 1 kg structured-light camera on a 1.7 m lever from an AMR or lift deck"
+product_url = "https://www.universal-robots.com/products/ur20/"
+datasheet = { url = "https://www.universal-robots.com/manuals/latest/en/datasheets/ur20/", title = "UR20 datasheet (web)", version = "page states 'Updated December 2026'", retrieved = "2026-12-17" }
+model_3d = { url = "https://github.com/UniversalRobots/Universal_Robots_ROS2_Description", license = "UR20 meshes under UR 'Graphical Documentation' terms (not OSI open source); rest BSD-3-Clause", note = "Check redistribution terms before putting meshes in a public viewer" }
+notes = """
+Payload 20 kg (25 kg with boundary conditions per manual). Reach 1750 mm. Mass 64 kg (moving mass 48.2 kg). Repeatability +/-0.1 mm. Max power 750 W. IP65 arm, control box IP44. Mounting any orientation, base 245 mm.
+Mobile use: 64 kg arm + control box needs a 250 kg-class base (MiR250, RB-KAIROS+ heavy wheels - not offered with UR20 by Robotnik). Arm reaction moments on a wheeled base must be checked against base tipping (gap).
+Battery: none (mains/DC via carrier power; DC-powered control box variant not researched).
+"""
+
+payload_kg = { v = 20, grade = "vendor", src = "https://www.universal-robots.com/manuals/latest/en/datasheets/ur20/", cond = "25 kg with boundary conditions" }
+reach_m = { v = 1.75, grade = "vendor", src = "https://www.universal-robots.com/manuals/latest/en/datasheets/ur20/" }
+mass_kg = { v = 64, grade = "vendor", src = "https://www.universal-robots.com/manuals/latest/en/datasheets/ur20/", cond = "without cable" }
+speed_max_mps = { v = 5, grade = "vendor", src = "https://www.universal-robots.com/manuals/latest/en/datasheets/ur20/", cond = "TCP" }
+repeatability_mm = { v = 0.1, grade = "vendor", src = "https://www.universal-robots.com/manuals/latest/en/datasheets/ur20/", cond = "+/-, ISO 9283" }
+power_w = { v = 750, grade = "vendor", src = "https://www.universal-robots.com/manuals/latest/en/datasheets/ur20/", cond = "maximum" }
+ip_rating = { v = "IP65", grade = "vendor", src = "https://www.universal-robots.com/manuals/latest/en/datasheets/ur20/", cond = "arm; control box IP44" }
+mounting = { v = "Any orientation", grade = "vendor", src = "https://www.universal-robots.com/manuals/latest/en/datasheets/ur20/" }
+interface = { v = "UR controller; ROS 2 driver (Universal_Robots_ROS2_Driver)", grade = "vendor", src = "https://github.com/UniversalRobots/Universal_Robots_ROS2_Description" }
+
+[[platform.joint]]
+name = "Base"
+range_deg = 720
+speed_deg_per_s = 120
+grade = "vendor"
+src = "https://www.universal-robots.com/manuals/latest/en/datasheets/ur20/ (+/-360 deg)"
+
+[[platform.joint]]
+name = "Shoulder"
+range_deg = 720
+speed_deg_per_s = 120
+grade = "vendor"
+src = "https://www.universal-robots.com/manuals/latest/en/datasheets/ur20/ (+/-360 deg)"
+
+[[platform.joint]]
+name = "Elbow"
+range_deg = 720
+speed_deg_per_s = 150
+grade = "vendor"
+src = "https://www.universal-robots.com/manuals/latest/en/datasheets/ur20/ (+/-360 deg)"
+
+[[platform.joint]]
+name = "Wrist 1"
+range_deg = 720
+speed_deg_per_s = 210
+grade = "vendor"
+src = "https://www.universal-robots.com/manuals/latest/en/datasheets/ur20/ (+/-360 deg)"
+
+[[platform.joint]]
+name = "Wrist 2"
+range_deg = 720
+speed_deg_per_s = 210
+grade = "vendor"
+src = "https://www.universal-robots.com/manuals/latest/en/datasheets/ur20/ (+/-360 deg)"
+
+[[platform.joint]]
+name = "Wrist 3"
+range_deg = 720
+speed_deg_per_s = 210
+grade = "vendor"
+src = "https://www.universal-robots.com/manuals/latest/en/datasheets/ur20/ (+/-360 deg)"
+
+[platform.price]
+point_usd = 62990
+basis = "distributor"
+src = "https://vention.com/parts/universal-robots-ur20-polyscope-5-2253"
+date = "2026-12-17"
+note = "Vention listing, PolyScope 5, ships with control box and teach pendant. Page opened (cached copy dated 2026-10-26)."
+
+[[platform]]
+id = "will-burt-6-29-low-profile"
+make = "Will-Burt"
+model = "Pneumatic non-locking low-profile telescoping mast 6-29"
+kind = "mast"
+status = "candidate"
+gaps = ["deflection", "deploy_time_s", "price", "model_3d"]
+why = "8.7 m extended from a 1.8 m nested height with 91 kg head load and 54 kg mass: lifts a TLS to wing/fuselage-top viewpoints from a 250 kg-class AMR"
+product_url = "https://willburt.com/products/telescopic-masts/pneumatic-non-locking-low-profile-telescoping-masts/pneumatic-low-profile-non-locking-specifications/index.html"
+notes = """
+Family table (same page): 7-27 8.2 m/2.0 m/136 kg/53 kg; 6-29 8.7 m/1.8 m/91 kg/54 kg; 5.3-32 9.75 m/1.7 m/91 kg/90 kg; 7-42 12.5 m/2.1 m/136 kg/104 kg; 6.3-42 12.5 m/1.9 m/91 kg/101 kg; 7.3-50 15.3 m/2.3 m/91 kg/117 kg.
+'Capacity will be affected by wind sail area' - indoors wind is negligible but non-locking pneumatic sections twist and sway: TLS levelling and the 3 mm target need a measured top-of-mast stability (gap). The RTC series IMU tilt is 3 arcmin class; a mast that settles slowly costs scan time.
+Needs a compressor (power and mass not captured) and is designed for vehicle mounting with base and collar support; mounting on an 0.58 m wide AMR needs outriggers - no commercial AMR+mast kit found.
+Not battery powered itself; draws from carrier.
+"""
+
+height_min_m = { v = 1.8, grade = "vendor", src = "https://willburt.com/products/telescopic-masts/pneumatic-non-locking-low-profile-telescoping-masts/pneumatic-low-profile-non-locking-specifications/index.html", cond = "nested" }
+height_max_m = { v = 8.7, grade = "vendor", src = "https://willburt.com/products/telescopic-masts/pneumatic-non-locking-low-profile-telescoping-masts/pneumatic-low-profile-non-locking-specifications/index.html", cond = "extended, mast only (excludes vehicle deck)" }
+payload_kg = { v = 91, grade = "vendor", src = "https://willburt.com/products/telescopic-masts/pneumatic-non-locking-low-profile-telescoping-masts/pneumatic-low-profile-non-locking-specifications/index.html", cond = "head load; reduced by sail area" }
+mass_kg = { v = 54, grade = "vendor", src = "https://willburt.com/products/telescopic-masts/pneumatic-non-locking-low-profile-telescoping-masts/pneumatic-low-profile-non-locking-specifications/index.html", cond = "approximate" }
+stroke_m = { v = 6.9, grade = "derived", src = "8.7 m extended - 1.8 m nested" }
+pressure_max_bar = { v = 2.4, grade = "vendor", src = "https://www.willburt.com/products/telescopic-masts/pneumatic-non-locking-low-profile-telescoping-masts/", cond = "maximum operating pressure 35 psig" }
+
+[platform.price]
+basis = "quote-required"
+src = "https://willburt.com/products/telescopic-masts/pneumatic-non-locking-low-profile-telescoping-masts/pneumatic-low-profile-non-locking-specifications/index.html"
+date = "2026-12-17"
+note = "No public price."
+
+[[platform]]
+id = "genie-z-45-dc"
+make = "Genie (Terex)"
+model = "Z-45 DC articulating boom lift"
+kind = "lift"
+status = "candidate"
+gaps = ["battery_h", "charge_h", "model_3d", "price"]
+why = "Battery boom: 13.92 m platform height and 6.94 m outreach with 7.5 m up-and-over - the only ground machine here that reaches over a wing or engine to the fuselage crown; manned controls only"
+product_url = "https://www.genielift.com/en-sg/aerial-lifts/articulated-boom-lifts/z-45-dc"
+datasheet = { url = "https://access-lift.com/wp-content/uploads/2023/11/ZBOOMSPEC_Z45_DC_Z45_FE_EN-US_NA_LR.pdf", title = "Genie Z-45 DC / Z-45 FE specifications (hosted by dealer Access Lift)", version = "05/23", retrieved = "2026-12-17" }
+notes = """
+NOT AUTONOMOUS: proportional joystick controls with drive-enable; any autonomy means a third-party retrofit of a certified MEWP (compliance and the fully-autonomous rule). Listed because it bounds what a ground platform can reach; same caveat as genie-gs-4655.
+Drive raised only 0.50 km/h (0.14 m/s); stowed 7.24 km/h. Turntable 355 deg, jib 135 deg vertical. Gradeability 45 % stowed.
+Mass 6,379 kg: check hangar floor loading (point loads not captured). Stowed 6.11 m long, 2.29 m high.
+Batteries 48 V (8 x 6 V) 390 Ah FLA = 18.7 kWh derived; runtime and charge time not published (gap). FLA charging typically overnight - assumption, not entered.
+Genie S-65 (telescopic) was skipped: diesel/dual-fuel models emit exhaust indoors; an electric S-series equivalent was not researched.
+Price: rental is the realistic basis; Home Depot rental page lists no rate (call store).
+"""
+
+height_max_m = { v = 13.92, grade = "spec", src = "https://access-lift.com/wp-content/uploads/2023/11/ZBOOMSPEC_Z45_DC_Z45_FE_EN-US_NA_LR.pdf", cond = "platform height; working height 15.92 m" }
+reach_m = { v = 6.94, grade = "spec", src = "https://access-lift.com/wp-content/uploads/2023/11/ZBOOMSPEC_Z45_DC_Z45_FE_EN-US_NA_LR.pdf", cond = "horizontal outreach; up-and-over clearance 7.50 m" }
+payload_kg = { v = 300, grade = "spec", src = "https://access-lift.com/wp-content/uploads/2023/11/ZBOOMSPEC_Z45_DC_Z45_FE_EN-US_NA_LR.pdf", cond = "unrestricted" }
+speed_max_mps = { v = 2.01, grade = "derived", src = "7.24 km/h stowed / 3.6 (spec sheet); raised 0.50 km/h" }
+mass_kg = { v = 6379, grade = "spec", src = "https://access-lift.com/wp-content/uploads/2023/11/ZBOOMSPEC_Z45_DC_Z45_FE_EN-US_NA_LR.pdf" }
+footprint_l_m = { v = 6.11, grade = "spec", src = "https://access-lift.com/wp-content/uploads/2023/11/ZBOOMSPEC_Z45_DC_Z45_FE_EN-US_NA_LR.pdf", cond = "stowed" }
+footprint_h_m = { v = 2.29, grade = "spec", src = "https://access-lift.com/wp-content/uploads/2023/11/ZBOOMSPEC_Z45_DC_Z45_FE_EN-US_NA_LR.pdf", cond = "stowed" }
+battery_wh = { v = 18720, grade = "derived", src = "48 V x 390 Ah FLA (spec sheet)" }
+
+[platform.price]
+basis = "quote-required"
+src = "https://www.homedepot.com/p/rental/Genie-45-Articulating-Boom-Lift-DC-Powered-Rental-VT3121/316821584"
+date = "2026-12-17"
+note = "Rental page gives no rate ('call local store'). Purchase price not researched."
+
+# =============================================================================
+# Section: ground follow-up research (2026-12-17): GEROH telescopic masts
+# =============================================================================
+
+[[platform]]
+id = "geroh-kvk-5-170-10"
+make = "Will-Burt (GEROH)"
+model = "KVK 5 170-10 cable-driven telescopic mast (non-locking)"
+kind = "mast"
+roles = ["measure"]
+status = "candidate"
+why = "10 m crank/motor cable mast, 50 kg head load, 83 kg: an electric (not pneumatic) way to lift a ~6 kg TLS above wing height without a compressor"
+datasheet = { url = "https://www.willburt.com/wp-content/Defense%20Elevation%20and%20Integration%20Solutions%20Product%20Brochure.pdf", title = "Will-Burt Defense Elevation and Integration Solutions product brochure (GEROH KVL and KVK masts)", version = "undated, Americas edition", retrieved = "2026-12-17" }
+product_url = "https://www.willburt.com/products/telescopic-masts/kvl-kvr/"
+notes = """
+Actuation: 'Available as a manual crank mast or with optional motor drive and controller' (Defense brochure p.14); galvanised steel cable drive (German brochure p.7). NOT pneumatic: the KVK family has no pneumatic version in either brochure. Will-Burt's page calls KVK a 'heavy-duty ... non-locking mast' for 'shorter, unguyed deployments'.
+Brochure conflict: German Teleskop-Mastsysteme brochure p.7 lists 'KVK 5 10' as 10 m extended / 2.3 m retracted / 50 kg / ~83 kg / 6 stages; the English Defense brochure p.14 lists KVK 5 170-10 as 10.0 m / 2.5 m nested / 50 kg / 83 kg / 5 sections. Values below use the English brochure; confirm with Will-Burt before selection.
+The '170' is the base-stage profile (German brochure: square profiles on 145 mm and 170 mm base stages).
+Not published in either brochure or on the web page: extension time, wind rating, deflection/twist, motor power and voltage. MIL-STD-810 environmental design (810-F German brochure; 810-G Milexia reseller page).
+Non-locking cable masts sway; top-of-mast angular stability vs TLS levelling (RTC 3 arcsec / X7 3 arcsec compensator range +-10 deg) is the deciding unknown (gap). Mast on an AMR needs outriggers: no vendor AMR kit found.
+Not battery powered; draws carrier power when motorised.
+"""
+gaps = ["deploy_time_s", "deflection", "wind_rating", "power_w", "price", "model_3d"]
+height_min_m = { v = 2.5, grade = "vendor", src = "https://www.willburt.com/wp-content/Defense%20Elevation%20and%20Integration%20Solutions%20Product%20Brochure.pdf (p.14)", cond = "nested; German brochure p.7 says 2.3 m" }
+height_max_m = { v = 10.0, grade = "vendor", src = "https://www.willburt.com/wp-content/Defense%20Elevation%20and%20Integration%20Solutions%20Product%20Brochure.pdf (p.14)", cond = "extended, mast only" }
+payload_kg = { v = 50, grade = "vendor", src = "https://www.willburt.com/wp-content/Defense%20Elevation%20and%20Integration%20Solutions%20Product%20Brochure.pdf (p.14)", cond = "head load 110 lb; same in German brochure p.7; wind/sail-area derating not stated" }
+mass_kg = { v = 83, grade = "vendor", src = "https://www.willburt.com/wp-content/Defense%20Elevation%20and%20Integration%20Solutions%20Product%20Brochure.pdf (p.14)", cond = "mast weight 183 lb; German brochure p.7 '~83 kg'" }
+stroke_m = { v = 7.5, grade = "derived", src = "10.0 m extended - 2.5 m nested" }
+interface = { v = "Manual crank or optional motor drive with controller; controller protocol not published", grade = "vendor", src = "https://www.willburt.com/wp-content/Defense%20Elevation%20and%20Integration%20Solutions%20Product%20Brochure.pdf (p.14)" }
+
+[platform.price]
+basis = "quote-required"
+src = "https://milexia.com/products/product/geroh-kvl-and-kvk-telescopic-masts-will-burt-en"
+date = "2026-12-17"
+note = "No public price from Will-Burt or reseller Milexia (quote via 'Contact our experts'). Only price anchor found: a used, unspecified 'Geroh 6 m Kurbelmast' (ex-Bundeswehr, needs repair) at EUR 515 on eBay.de (https://www.ebay.de/itm/335404854848, verified on page) - not a KVK and not motorised, so not used as this entry's price."
+
+[[platform]]
+id = "geroh-kvk-4-145-8"
+make = "Will-Burt (GEROH)"
+model = "KVK 4 145-8 cable-driven telescopic mast (non-locking)"
+kind = "mast"
+roles = ["measure"]
+status = "candidate"
+why = "8 m crank/motor cable mast, 45-70 kg head load, 63 kg, 2.1 m nested: lighter than the KVK 10 for an AMR-mounted TLS"
+datasheet = { url = "https://www.willburt.com/wp-content/Defense%20Elevation%20and%20Integration%20Solutions%20Product%20Brochure.pdf", title = "Will-Burt Defense Elevation and Integration Solutions product brochure (GEROH KVL and KVK masts)", version = "undated, Americas edition", retrieved = "2026-12-17" }
+product_url = "https://www.willburt.com/products/telescopic-masts/kvl-kvr/"
+notes = """
+Actuation: manual crank or optional motor drive and controller, galvanised steel cable drive; not pneumatic (Defense brochure p.14; German brochure p.7).
+Brochure conflict: English Defense brochure p.14 'KVK 4 145-8': 8.0 m / 2.1 m nested / 45 kg (100 lb) / 63 kg (139 lb) / 5 sections. German Teleskop-Mastsysteme brochure p.7 'KVK 5 8': 8 m / 2.1 m / 70 kg / ~63 kg / 5 stages. The head load is the open conflict (45 vs 70 kg); either covers a 6 kg TLS. Values below use the English brochure.
+Not published: extension time, wind rating, deflection, motor power. Same AMR-integration and sway caveats as geroh-kvk-5-170-10.
+"""
+gaps = ["deploy_time_s", "deflection", "wind_rating", "power_w", "price", "model_3d"]
+height_min_m = { v = 2.1, grade = "vendor", src = "https://www.willburt.com/wp-content/Defense%20Elevation%20and%20Integration%20Solutions%20Product%20Brochure.pdf (p.14)", cond = "nested; German brochure p.7 agrees" }
+height_max_m = { v = 8.0, grade = "vendor", src = "https://www.willburt.com/wp-content/Defense%20Elevation%20and%20Integration%20Solutions%20Product%20Brochure.pdf (p.14)", cond = "extended, mast only" }
+payload_kg = { v = 45, grade = "vendor", src = "https://www.willburt.com/wp-content/Defense%20Elevation%20and%20Integration%20Solutions%20Product%20Brochure.pdf (p.14)", cond = "head load 100 lb; German brochure p.7 says 70 kg" }
+mass_kg = { v = 63, grade = "vendor", src = "https://www.willburt.com/wp-content/Defense%20Elevation%20and%20Integration%20Solutions%20Product%20Brochure.pdf (p.14)", cond = "139 lb; German brochure p.7 '~63 kg'" }
+stroke_m = { v = 5.9, grade = "derived", src = "8.0 m extended - 2.1 m nested" }
+interface = { v = "Manual crank or optional motor drive with controller; controller protocol not published", grade = "vendor", src = "https://www.willburt.com/wp-content/Defense%20Elevation%20and%20Integration%20Solutions%20Product%20Brochure.pdf (p.14)" }
+
+[platform.price]
+basis = "quote-required"
+src = "https://milexia.com/products/product/geroh-kvl-and-kvk-telescopic-masts-will-burt-en"
+date = "2026-12-17"
+note = "No public price found (Will-Burt, Milexia, eBay, GSA-style searches). See geroh-kvk-5-170-10 for the only used-Geroh anchor (EUR 515, unspecified 6 m crank mast)."

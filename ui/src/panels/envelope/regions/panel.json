@@ -1,0 +1,1 @@
+{"id":"envelope.regions","title":"Envelope regions","stage":"Envelope","sub_stage":"regions","slot":"results","order":2,"status":"fixed","tooltip":"All connected regions in the handoff. Support is the mean count of supporting cameras per cell."}

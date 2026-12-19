@@ -1,0 +1,69 @@
+# Two Spot robots carrying Trimble X7 scanners, stop-and-scan under the object.
+# Research candidate for the ground-mobile exploration thread; nothing here is selected.
+schema = "hsc.assembly/1"
+extends = "_cameras-best8"
+id = "ground-legged-tls"
+title = "Legged stop-and-scan (2 x Spot + Trimble X7)"
+stage = "research"
+date = "2026-12-17"
+summary = "Eight fixed cameras find the object and bound it. Two Spot robots carry Trimble X7 laser scanners to stations around and under the object, stop, scan and register each station to the surveyed targets."
+
+assumptions = [
+  "Spot's built-in stereo cameras are part of the robot (the FAQ counts one commercial product as one sensor); whether the robot itself counts toward the 20 is unconfirmed, so this BOM counts only the X7s.",
+  "Spot Dock and the X7 Spot integration kit have no public price; their lines are placeholders for the budget.",
+]
+
+[[group]]
+id = "ground"
+title = "Ground system"
+
+[[line]]
+group = "ground"
+item = "Legged robot"
+ref = "boston-dynamics-spot"
+qty = 2
+role = "carrier"
+vehicle = "spot-*"
+justification = "Spot walks through the clutter under a wing and climbs onto catwalk stairs, has a documented SDK and autonomous docking, and is the only legged robot with a vendor-supported laser-scanner integration (Trimble X7 FieldLink). A wheeled AMR is cheaper but cannot step over cables or gear-bay ramps."
+
+[[line]]
+group = "ground"
+item = "Robot dock (autonomous charging)"
+ref = "boston-dynamics-spot-dock"
+qty = 2
+price = { point_usd = 25000, low_usd = 15000, high_usd = 40000, basis = "estimate", src = "https://bostondynamics.com/products/spot/", note = "Placeholder: Boston Dynamics sells the dock on quote only. Range is wide by design; ask for a quote early." }
+justification = "Docking makes Rule 3 recharging autonomous, so a run longer than one 90 min battery needs no operator."
+
+[[line]]
+group = "ground"
+item = "Terrestrial laser scanner"
+ref = "trimble-x7"
+qty = 2
+role = "measure"
+vehicle = "spot-*"
+justification = "The X7 self-levels to under 3 arcsec, so roll and pitch come from the scanner and registration solves only position and heading. Its 2.4 mm range noise at 10 m keeps 3 mm-class coverage at 10-15 m standoff, and Trimble supports it on Spot."
+
+[[line]]
+group = "ground"
+item = "Scanner integration kit for Spot"
+ref = "trimble-x7-spot-fieldlink"
+qty = 2
+price = { point_usd = 15000, low_usd = 8000, high_usd = 30000, basis = "estimate", src = "https://geospatial.trimble.com", note = "Placeholder: Trimble sells the Spot module and FieldLink on quote only." }
+justification = "Vendor mount, power and control link between Spot and the X7; without it the scanner has no documented remote trigger."
+
+[[line]]
+group = "ground"
+item = "Robot compute"
+ref = "nvidia-jetson-agx-orin-64gb-devkit"
+qty = 2
+vehicle = "spot-*"
+
+[[line]]
+group = "ground"
+item = "Mesh radio, one per robot plus ground"
+ref = "doodle-labs-mini-oem-2450"
+qty = 3
+
+[[writeup]]
+heading = "Architecture (draft)"
+body = """Draft for review; the system lead owns the final write-up. Fixed cameras find the object and carve a conservative envelope. A planner picks scan stations around and under it. Two Spots walk to the stations in parallel, stop, scan, and each station is registered to the surveyed spheres and targets before fusion."""

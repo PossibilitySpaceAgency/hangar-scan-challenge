@@ -1,0 +1,5196 @@
+{
+ "schema": "hsc.scan_targets/1",
+ "frame": "hangar map metres, z up, floor z = 0",
+ "installation": "multiview8c03",
+ "envelope": {
+  "grid": {
+   "origin_m": [
+    -39.75,
+    -35.75,
+    0.25
+   ],
+   "pitch_m": 0.5,
+   "shape": [
+    160,
+    144,
+    62
+   ]
+  },
+  "volumes_m3": {
+   "excluded": 20622.375,
+   "ruled_out": 156241.0,
+   "candidate": 34.5,
+   "unresolved": 1662.125
+  },
+  "file": "envelope.npz"
+ },
+ "keep_out": {
+  "classes": [
+   "candidate",
+   "unresolved"
+  ],
+  "margin_m": 0.5
+ },
+ "regions": [
+  {
+   "id": 1,
+   "cells": 276,
+   "volume_m3": 34.5,
+   "bbox_min_m": [
+    -17.5,
+    -19.5,
+    0.0
+   ],
+   "bbox_max_m": [
+    -10.5,
+    -12.0,
+    2.0
+   ],
+   "centroid_m": [
+    -13.882246376811594,
+    -16.01086956521739,
+    0.842391304347826
+   ],
+   "mean_support": 7.344202898550725
+  }
+ ],
+ "patches": [
+  {
+   "centroid_m": [
+    -15.44,
+    -17.19,
+    1.0
+   ],
+   "normal": [
+    -1,
+    0,
+    0
+   ],
+   "area_m2": 2.0,
+   "faces_toward": "unknown",
+   "camera_views": 4,
+   "uncertainty": "high",
+   "access": "ground",
+   "viewpoint_hint_m": [
+    -17.94,
+    -17.19,
+    1.0
+   ],
+   "viewpoint_free": true,
+   "priority": 4.0,
+   "id": 0,
+   "reach": {
+    "ground": [
+     -17.29,
+     -17.96,
+     1.0
+    ],
+    "air": [
+     -16.15,
+     -17.9,
+     1.0
+    ],
+    "ground_coarse": [
+     -38.8,
+     -16.8,
+     7.0
+    ]
+   },
+   "assign": "ground",
+   "value": 3.0
+  },
+  {
+   "centroid_m": [
+    -13.11,
+    -13.43,
+    0.46
+   ],
+   "normal": [
+    0,
+    1,
+    0
+   ],
+   "area_m2": 1.75,
+   "faces_toward": "unknown",
+   "camera_views": 4,
+   "uncertainty": "high",
+   "access": "ground",
+   "viewpoint_hint_m": [
+    -13.11,
+    -10.93,
+    0.46
+   ],
+   "viewpoint_free": false,
+   "priority": 3.5,
+   "id": 1,
+   "reach": {
+    "ground": [
+     -13.11,
+     -9.43,
+     1.0
+    ],
+    "air": [
+     -13.11,
+     -12.72,
+     1.17
+    ],
+    "ground_coarse": [
+     -38.8,
+     -0.8,
+     7.0
+    ]
+   },
+   "assign": "ground",
+   "value": 2.62
+  },
+  {
+   "centroid_m": [
+    -15.25,
+    -17.64,
+    0.82
+   ],
+   "normal": [
+    0,
+    -1,
+    0
+   ],
+   "area_m2": 1.75,
+   "faces_toward": "unknown",
+   "camera_views": 2,
+   "uncertainty": "high",
+   "access": "ground",
+   "viewpoint_hint_m": [
+    -15.25,
+    -20.14,
+    0.82
+   ],
+   "viewpoint_free": true,
+   "priority": 3.5,
+   "id": 2,
+   "reach": {
+    "ground": null,
+    "air": [
+     -15.25,
+     -18.64,
+     0.82
+    ],
+    "ground_coarse": [
+     -16.8,
+     -34.8,
+     7.0
+    ]
+   },
+   "assign": "air",
+   "value": 2.62
+  },
+  {
+   "centroid_m": [
+    -13.13,
+    -16.87,
+    2.0
+   ],
+   "normal": [
+    0,
+    0,
+    1
+   ],
+   "area_m2": 3.25,
+   "faces_toward": "known_empty",
+   "camera_views": 4,
+   "uncertainty": "low",
+   "access": "overhead",
+   "viewpoint_hint_m": [
+    -13.13,
+    -16.87,
+    4.5
+   ],
+   "viewpoint_free": true,
+   "priority": 3.25,
+   "id": 3,
+   "reach": {
+    "ground": null,
+    "air": [
+     -13.13,
+     -16.87,
+     3.0
+    ],
+    "ground_coarse": [
+     -12.8,
+     -34.8,
+     13.0
+    ]
+   },
+   "assign": "air",
+   "value": 3.25
+  },
+  {
+   "centroid_m": [
+    -13.13,
+    -15.13,
+    2.0
+   ],
+   "normal": [
+    0,
+    0,
+    1
+   ],
+   "area_m2": 3.25,
+   "faces_toward": "known_empty",
+   "camera_views": 4,
+   "uncertainty": "low",
+   "access": "overhead",
+   "viewpoint_hint_m": [
+    -13.13,
+    -15.13,
+    4.5
+   ],
+   "viewpoint_free": true,
+   "priority": 3.25,
+   "id": 4,
+   "reach": {
+    "ground": null,
+    "air": [
+     -13.13,
+     -15.13,
+     3.0
+    ],
+    "ground_coarse": [
+     -12.8,
+     -34.8,
+     13.0
+    ]
+   },
+   "assign": "air",
+   "value": 3.25
+  },
+  {
+   "centroid_m": [
+    -11.58,
+    -17.08,
+    0.58
+   ],
+   "normal": [
+    1,
+    0,
+    0
+   ],
+   "area_m2": 1.5,
+   "faces_toward": "unknown",
+   "camera_views": 4,
+   "uncertainty": "high",
+   "access": "ground",
+   "viewpoint_hint_m": [
+    -9.08,
+    -17.08,
+    0.58
+   ],
+   "viewpoint_free": true,
+   "priority": 3.0,
+   "id": 5,
+   "reach": {
+    "ground": [
+     -9.58,
+     -17.08,
+     1.0
+    ],
+    "air": [
+     -10.87,
+     -17.08,
+     1.29
+    ],
+    "ground_coarse": [
+     11.2,
+     -34.8,
+     7.0
+    ]
+   },
+   "assign": "ground",
+   "value": 2.25
+  },
+  {
+   "centroid_m": [
+    -11.42,
+    -15.08,
+    0.58
+   ],
+   "normal": [
+    1,
+    0,
+    0
+   ],
+   "area_m2": 1.5,
+   "faces_toward": "unknown",
+   "camera_views": 4,
+   "uncertainty": "high",
+   "access": "ground",
+   "viewpoint_hint_m": [
+    -8.92,
+    -15.08,
+    0.58
+   ],
+   "viewpoint_free": true,
+   "priority": 3.0,
+   "id": 6,
+   "reach": {
+    "ground": [
+     -9.57,
+     -14.31,
+     1.0
+    ],
+    "air": [
+     -10.71,
+     -15.08,
+     1.29
+    ],
+    "ground_coarse": [
+     7.2,
+     -34.8,
+     7.0
+    ]
+   },
+   "assign": "ground",
+   "value": 2.25
+  },
+  {
+   "centroid_m": [
+    -15.5,
+    -15.0,
+    0.92
+   ],
+   "normal": [
+    -1,
+    0,
+    0
+   ],
+   "area_m2": 1.5,
+   "faces_toward": "unknown",
+   "camera_views": 4,
+   "uncertainty": "high",
+   "access": "ground",
+   "viewpoint_hint_m": [
+    -18.0,
+    -15.0,
+    0.92
+   ],
+   "viewpoint_free": true,
+   "priority": 3.0,
+   "id": 7,
+   "reach": {
+    "ground": [
+     -16.5,
+     -15.0,
+     1.0
+    ],
+    "air": [
+     -16.5,
+     -15.0,
+     0.92
+    ],
+    "ground_coarse": [
+     -38.8,
+     -14.8,
+     7.0
+    ]
+   },
+   "assign": "ground",
+   "value": 2.25
+  },
+  {
+   "centroid_m": [
+    -14.83,
+    -13.83,
+    0.5
+   ],
+   "normal": [
+    0,
+    1,
+    0
+   ],
+   "area_m2": 1.5,
+   "faces_toward": "unknown",
+   "camera_views": 4,
+   "uncertainty": "high",
+   "access": "ground",
+   "viewpoint_hint_m": [
+    -14.83,
+    -11.33,
+    0.5
+   ],
+   "viewpoint_free": false,
+   "priority": 3.0,
+   "id": 8,
+   "reach": {
+    "ground": [
+     -14.83,
+     -9.83,
+     1.0
+    ],
+    "air": [
+     -14.83,
+     -13.12,
+     1.21
+    ],
+    "ground_coarse": [
+     -38.8,
+     1.2,
+     7.0
+    ]
+   },
+   "assign": "ground",
+   "value": 2.25
+  },
+  {
+   "centroid_m": [
+    -16.5,
+    -16.83,
+    0.5
+   ],
+   "normal": [
+    0,
+    -1,
+    0
+   ],
+   "area_m2": 1.5,
+   "faces_toward": "unknown",
+   "camera_views": 2,
+   "uncertainty": "high",
+   "access": "ground",
+   "viewpoint_hint_m": [
+    -16.5,
+    -19.33,
+    0.5
+   ],
+   "viewpoint_free": false,
+   "priority": 3.0,
+   "id": 9,
+   "reach": {
+    "ground": [
+     -16.5,
+     -20.83,
+     1.0
+    ],
+    "air": [
+     -16.5,
+     -17.54,
+     1.21
+    ],
+    "ground_coarse": [
+     -16.8,
+     -34.8,
+     7.0
+    ]
+   },
+   "assign": "ground",
+   "value": 2.25
+  },
+  {
+   "centroid_m": [
+    -14.88,
+    -15.08,
+    2.0
+   ],
+   "normal": [
+    0,
+    0,
+    1
+   ],
+   "area_m2": 3.0,
+   "faces_toward": "known_empty",
+   "camera_views": 4,
+   "uncertainty": "low",
+   "access": "overhead",
+   "viewpoint_hint_m": [
+    -14.88,
+    -15.08,
+    4.5
+   ],
+   "viewpoint_free": true,
+   "priority": 3.0,
+   "id": 10,
+   "reach": {
+    "ground": null,
+    "air": [
+     -14.88,
+     -15.08,
+     3.0
+    ],
+    "ground_coarse": [
+     -16.8,
+     -34.8,
+     13.0
+    ]
+   },
+   "assign": "air",
+   "value": 3.0
+  },
+  {
+   "centroid_m": [
+    -14.89,
+    -16.84,
+    2.0
+   ],
+   "normal": [
+    0,
+    0,
+    1
+   ],
+   "area_m2": 2.75,
+   "faces_toward": "known_empty",
+   "camera_views": 4,
+   "uncertainty": "low",
+   "access": "overhead",
+   "viewpoint_hint_m": [
+    -14.89,
+    -16.84,
+    4.5
+   ],
+   "viewpoint_free": true,
+   "priority": 2.75,
+   "id": 11,
+   "reach": {
+    "ground": null,
+    "air": [
+     -14.89,
+     -16.84,
+     3.0
+    ],
+    "ground_coarse": [
+     -16.8,
+     -34.8,
+     13.0
+    ]
+   },
+   "assign": "air",
+   "value": 2.75
+  },
+  {
+   "centroid_m": [
+    -15.1,
+    -18.55,
+    0.35
+   ],
+   "normal": [
+    -1,
+    0,
+    0
+   ],
+   "area_m2": 1.25,
+   "faces_toward": "unknown",
+   "camera_views": 4,
+   "uncertainty": "high",
+   "access": "ground",
+   "viewpoint_hint_m": [
+    -17.6,
+    -18.55,
+    0.35
+   ],
+   "viewpoint_free": false,
+   "priority": 2.5,
+   "id": 12,
+   "reach": {
+    "ground": [
+     -17.1,
+     -18.55,
+     1.0
+    ],
+    "air": [
+     -15.81,
+     -18.55,
+     1.06
+    ],
+    "ground_coarse": [
+     -38.8,
+     -18.8,
+     7.0
+    ]
+   },
+   "assign": "ground",
+   "value": 1.88
+  },
+  {
+   "centroid_m": [
+    -14.75,
+    -18.8,
+    0.35
+   ],
+   "normal": [
+    0,
+    -1,
+    0
+   ],
+   "area_m2": 1.25,
+   "faces_toward": "unknown",
+   "camera_views": 2,
+   "uncertainty": "high",
+   "access": "ground",
+   "viewpoint_hint_m": [
+    -14.75,
+    -21.3,
+    0.35
+   ],
+   "viewpoint_free": false,
+   "priority": 2.5,
+   "id": 13,
+   "reach": {
+    "ground": [
+     -14.75,
+     -22.8,
+     1.0
+    ],
+    "air": [
+     -14.75,
+     -19.51,
+     1.06
+    ],
+    "ground_coarse": [
+     -12.8,
+     -34.8,
+     7.0
+    ]
+   },
+   "assign": "ground",
+   "value": 1.88
+  },
+  {
+   "centroid_m": [
+    -13.05,
+    -17.7,
+    0.85
+   ],
+   "normal": [
+    0,
+    -1,
+    0
+   ],
+   "area_m2": 1.25,
+   "faces_toward": "unknown",
+   "camera_views": 2,
+   "uncertainty": "high",
+   "access": "ground",
+   "viewpoint_hint_m": [
+    -13.05,
+    -20.2,
+    0.85
+   ],
+   "viewpoint_free": true,
+   "priority": 2.5,
+   "id": 14,
+   "reach": {
+    "ground": [
+     -13.05,
+     -18.7,
+     1.0
+    ],
+    "air": [
+     -13.05,
+     -18.7,
+     0.85
+    ],
+    "ground_coarse": [
+     -12.8,
+     -34.8,
+     7.0
+    ]
+   },
+   "assign": "ground",
+   "value": 1.88
+  },
+  {
+   "centroid_m": [
+    -12.97,
+    -17.72,
+    1.25
+   ],
+   "normal": [
+    0,
+    -1,
+    0
+   ],
+   "area_m2": 2.25,
+   "faces_toward": "known_empty",
+   "camera_views": 2,
+   "uncertainty": "low",
+   "access": "ground",
+   "viewpoint_hint_m": [
+    -12.97,
+    -20.22,
+    1.25
+   ],
+   "viewpoint_free": true,
+   "priority": 2.25,
+   "id": 15,
+   "reach": {
+    "ground": [
+     -12.97,
+     -19.72,
+     1.0
+    ],
+    "air": [
+     -12.97,
+     -18.72,
+     1.25
+    ],
+    "ground_coarse": [
+     -12.8,
+     -34.8,
+     7.0
+    ]
+   },
+   "assign": "ground",
+   "value": 2.25
+  },
+  {
+   "centroid_m": [
+    -13.25,
+    -14.88,
+    0.38
+   ],
+   "normal": [
+    1,
+    0,
+    0
+   ],
+   "area_m2": 1.0,
+   "faces_toward": "unknown",
+   "camera_views": 4,
+   "uncertainty": "high",
+   "access": "ground",
+   "viewpoint_hint_m": [
+    -10.75,
+    -14.88,
+    0.38
+   ],
+   "viewpoint_free": false,
+   "priority": 2.0,
+   "id": 16,
+   "reach": {
+    "ground": null,
+    "air": null,
+    "ground_coarse": null
+   },
+   "assign": "explore",
+   "value": 1.5
+  },
+  {
+   "centroid_m": [
+    -16.62,
+    -16.75,
+    0.62
+   ],
+   "normal": [
+    -1,
+    0,
+    0
+   ],
+   "area_m2": 1.0,
+   "faces_toward": "unknown",
+   "camera_views": 4,
+   "uncertainty": "high",
+   "access": "ground",
+   "viewpoint_hint_m": [
+    -19.12,
+    -16.75,
+    0.62
+   ],
+   "viewpoint_free": true,
+   "priority": 2.0,
+   "id": 17,
+   "reach": {
+    "ground": [
+     -18.62,
+     -16.75,
+     1.0
+    ],
+    "air": [
+     -17.33,
+     -16.75,
+     1.33
+    ],
+    "ground_coarse": [
+     -38.8,
+     -16.8,
+     7.0
+    ]
+   },
+   "assign": "ground",
+   "value": 1.5
+  },
+  {
+   "centroid_m": [
+    -13.62,
+    -15.62,
+    0.62
+   ],
+   "normal": [
+    -1,
+    0,
+    0
+   ],
+   "area_m2": 1.0,
+   "faces_toward": "unknown",
+   "camera_views": 4,
+   "uncertainty": "high",
+   "access": "ground",
+   "viewpoint_hint_m": [
+    -16.12,
+    -15.62,
+    0.62
+   ],
+   "viewpoint_free": false,
+   "priority": 2.0,
+   "id": 18,
+   "reach": {
+    "ground": null,
+    "air": null,
+    "ground_coarse": null
+   },
+   "assign": "explore",
+   "value": 1.5
+  },
+  {
+   "centroid_m": [
+    -11.38,
+    -15.12,
+    0.62
+   ],
+   "normal": [
+    0,
+    1,
+    0
+   ],
+   "area_m2": 1.0,
+   "faces_toward": "unknown",
+   "camera_views": 4,
+   "uncertainty": "high",
+   "access": "ground",
+   "viewpoint_hint_m": [
+    -11.38,
+    -12.62,
+    0.62
+   ],
+   "viewpoint_free": true,
+   "priority": 2.0,
+   "id": 19,
+   "reach": {
+    "ground": [
+     -11.38,
+     -13.12,
+     1.0
+    ],
+    "air": [
+     -11.38,
+     -14.41,
+     1.33
+    ],
+    "ground_coarse": null
+   },
+   "assign": "ground",
+   "value": 1.5
+  },
+  {
+   "centroid_m": [
+    -11.62,
+    -17.12,
+    0.62
+   ],
+   "normal": [
+    0,
+    -1,
+    0
+   ],
+   "area_m2": 1.0,
+   "faces_toward": "unknown",
+   "camera_views": 2,
+   "uncertainty": "high",
+   "access": "ground",
+   "viewpoint_hint_m": [
+    -11.62,
+    -19.62,
+    0.62
+   ],
+   "viewpoint_free": true,
+   "priority": 2.0,
+   "id": 20,
+   "reach": {
+    "ground": [
+     -11.62,
+     -19.12,
+     1.0
+    ],
+    "air": [
+     -11.62,
+     -17.83,
+     1.33
+    ],
+    "ground_coarse": [
+     -10.8,
+     -34.8,
+     7.0
+    ]
+   },
+   "assign": "ground",
+   "value": 1.5
+  },
+  {
+   "centroid_m": [
+    -15.0,
+    -18.62,
+    0.5
+   ],
+   "normal": [
+    0,
+    0,
+    1
+   ],
+   "area_m2": 1.0,
+   "faces_toward": "unknown",
+   "camera_views": 4,
+   "uncertainty": "high",
+   "access": "overhead",
+   "viewpoint_hint_m": [
+    -15.0,
+    -18.62,
+    3.0
+   ],
+   "viewpoint_free": true,
+   "priority": 2.0,
+   "id": 21,
+   "reach": {
+    "ground": null,
+    "air": [
+     -15.0,
+     -18.62,
+     1.5
+    ],
+    "ground_coarse": [
+     -16.8,
+     -34.8,
+     13.0
+    ]
+   },
+   "assign": "air",
+   "value": 1.5
+  },
+  {
+   "centroid_m": [
+    -14.88,
+    -16.88,
+    1.25
+   ],
+   "normal": [
+    0,
+    0,
+    1
+   ],
+   "area_m2": 1.0,
+   "faces_toward": "unknown",
+   "camera_views": 4,
+   "uncertainty": "high",
+   "access": "overhead",
+   "viewpoint_hint_m": [
+    -14.88,
+    -16.88,
+    3.75
+   ],
+   "viewpoint_free": true,
+   "priority": 2.0,
+   "id": 22,
+   "reach": {
+    "ground": null,
+    "air": [
+     -14.88,
+     -16.88,
+     2.25
+    ],
+    "ground_coarse": [
+     -16.8,
+     -34.8,
+     13.0
+    ]
+   },
+   "assign": "air",
+   "value": 1.5
+  },
+  {
+   "centroid_m": [
+    -15.0,
+    -15.12,
+    1.0
+   ],
+   "normal": [
+    0,
+    0,
+    1
+   ],
+   "area_m2": 1.0,
+   "faces_toward": "unknown",
+   "camera_views": 4,
+   "uncertainty": "high",
+   "access": "overhead",
+   "viewpoint_hint_m": [
+    -15.0,
+    -15.12,
+    3.5
+   ],
+   "viewpoint_free": true,
+   "priority": 2.0,
+   "id": 23,
+   "reach": {
+    "ground": null,
+    "air": [
+     -15.0,
+     -15.12,
+     2.0
+    ],
+    "ground_coarse": [
+     -38.8,
+     -14.8,
+     13.0
+    ]
+   },
+   "assign": "air",
+   "value": 1.5
+  },
+  {
+   "centroid_m": [
+    -11.71,
+    -15.18,
+    1.11
+   ],
+   "normal": [
+    1,
+    0,
+    0
+   ],
+   "area_m2": 1.75,
+   "faces_toward": "known_empty",
+   "camera_views": 4,
+   "uncertainty": "low",
+   "access": "ground",
+   "viewpoint_hint_m": [
+    -9.21,
+    -15.18,
+    1.11
+   ],
+   "viewpoint_free": true,
+   "priority": 1.75,
+   "id": 24,
+   "reach": {
+    "ground": [
+     -10.71,
+     -15.18,
+     1.0
+    ],
+    "air": [
+     -10.71,
+     -15.18,
+     1.11
+    ],
+    "ground_coarse": [
+     7.2,
+     -34.8,
+     7.0
+    ]
+   },
+   "assign": "ground",
+   "value": 1.75
+  },
+  {
+   "centroid_m": [
+    -15.71,
+    -14.89,
+    1.39
+   ],
+   "normal": [
+    -1,
+    0,
+    0
+   ],
+   "area_m2": 1.75,
+   "faces_toward": "known_empty",
+   "camera_views": 4,
+   "uncertainty": "low",
+   "access": "ground",
+   "viewpoint_hint_m": [
+    -18.21,
+    -14.89,
+    1.39
+   ],
+   "viewpoint_free": true,
+   "priority": 1.75,
+   "id": 25,
+   "reach": {
+    "ground": [
+     -17.71,
+     -14.89,
+     1.0
+    ],
+    "air": [
+     -16.71,
+     -14.89,
+     1.39
+    ],
+    "ground_coarse": [
+     -38.8,
+     -14.8,
+     7.0
+    ]
+   },
+   "assign": "ground",
+   "value": 1.75
+  },
+  {
+   "centroid_m": [
+    -11.58,
+    -16.58,
+    1.0
+   ],
+   "normal": [
+    1,
+    0,
+    0
+   ],
+   "area_m2": 1.5,
+   "faces_toward": "known_empty",
+   "camera_views": 4,
+   "uncertainty": "low",
+   "access": "ground",
+   "viewpoint_hint_m": [
+    -9.08,
+    -16.58,
+    1.0
+   ],
+   "viewpoint_free": true,
+   "priority": 1.5,
+   "id": 26,
+   "reach": {
+    "ground": [
+     -10.58,
+     -16.58,
+     1.0
+    ],
+    "air": [
+     -10.58,
+     -16.58,
+     1.0
+    ],
+    "ground_coarse": [
+     11.2,
+     -34.8,
+     7.0
+    ]
+   },
+   "assign": "ground",
+   "value": 1.5
+  },
+  {
+   "centroid_m": [
+    -14.67,
+    -15.75,
+    1.25
+   ],
+   "normal": [
+    1,
+    0,
+    0
+   ],
+   "area_m2": 0.75,
+   "faces_toward": "unknown",
+   "camera_views": 4,
+   "uncertainty": "high",
+   "access": "ground",
+   "viewpoint_hint_m": [
+    -12.17,
+    -15.75,
+    1.25
+   ],
+   "viewpoint_free": false,
+   "priority": 1.5,
+   "id": 27,
+   "reach": {
+    "ground": null,
+    "air": null,
+    "ground_coarse": [
+     -6.8,
+     -34.8,
+     13.0
+    ]
+   },
+   "assign": "explore",
+   "value": 1.12
+  },
+  {
+   "centroid_m": [
+    -13.17,
+    -17.08,
+    0.92
+   ],
+   "normal": [
+    1,
+    0,
+    0
+   ],
+   "area_m2": 0.75,
+   "faces_toward": "unknown",
+   "camera_views": 4,
+   "uncertainty": "high",
+   "access": "ground",
+   "viewpoint_hint_m": [
+    -10.67,
+    -17.08,
+    0.92
+   ],
+   "viewpoint_free": true,
+   "priority": 1.5,
+   "id": 28,
+   "reach": {
+    "ground": null,
+    "air": [
+     -12.46,
+     -17.79,
+     0.92
+    ],
+    "ground_coarse": [
+     9.2,
+     -34.8,
+     7.0
+    ]
+   },
+   "assign": "air",
+   "value": 1.12
+  },
+  {
+   "centroid_m": [
+    -13.33,
+    -13.25,
+    0.42
+   ],
+   "normal": [
+    1,
+    0,
+    0
+   ],
+   "area_m2": 0.75,
+   "faces_toward": "unknown",
+   "camera_views": 4,
+   "uncertainty": "high",
+   "access": "ground",
+   "viewpoint_hint_m": [
+    -10.83,
+    -13.25,
+    0.42
+   ],
+   "viewpoint_free": false,
+   "priority": 1.5,
+   "id": 29,
+   "reach": {
+    "ground": [
+     -9.33,
+     -13.25,
+     1.0
+    ],
+    "air": [
+     -12.62,
+     -13.25,
+     1.13
+    ],
+    "ground_coarse": null
+   },
+   "assign": "ground",
+   "value": 1.12
+  },
+  {
+   "centroid_m": [
+    -13.42,
+    -13.92,
+    1.25
+   ],
+   "normal": [
+    0,
+    1,
+    0
+   ],
+   "area_m2": 1.5,
+   "faces_toward": "known_empty",
+   "camera_views": 4,
+   "uncertainty": "low",
+   "access": "ground",
+   "viewpoint_hint_m": [
+    -13.42,
+    -11.42,
+    1.25
+   ],
+   "viewpoint_free": true,
+   "priority": 1.5,
+   "id": 30,
+   "reach": {
+    "ground": [
+     -13.42,
+     -11.92,
+     1.0
+    ],
+    "air": [
+     -13.42,
+     -12.92,
+     1.25
+    ],
+    "ground_coarse": [
+     -38.8,
+     -0.8,
+     7.0
+    ]
+   },
+   "assign": "ground",
+   "value": 1.5
+  },
+  {
+   "centroid_m": [
+    -14.92,
+    -17.0,
+    1.08
+   ],
+   "normal": [
+    0,
+    1,
+    0
+   ],
+   "area_m2": 0.75,
+   "faces_toward": "unknown",
+   "camera_views": 4,
+   "uncertainty": "high",
+   "access": "ground",
+   "viewpoint_hint_m": [
+    -14.92,
+    -14.5,
+    1.08
+   ],
+   "viewpoint_free": false,
+   "priority": 1.5,
+   "id": 31,
+   "reach": {
+    "ground": null,
+    "air": null,
+    "ground_coarse": [
+     -38.8,
+     -4.8,
+     13.0
+    ]
+   },
+   "assign": "explore",
+   "value": 1.12
+  },
+  {
+   "centroid_m": [
+    -15.08,
+    -15.17,
+    1.08
+   ],
+   "normal": [
+    0,
+    1,
+    0
+   ],
+   "area_m2": 0.75,
+   "faces_toward": "unknown",
+   "camera_views": 4,
+   "uncertainty": "high",
+   "access": "ground",
+   "viewpoint_hint_m": [
+    -15.08,
+    -12.67,
+    1.08
+   ],
+   "viewpoint_free": true,
+   "priority": 1.5,
+   "id": 32,
+   "reach": {
+    "ground": null,
+    "air": [
+     -16.49,
+     -13.76,
+     1.08
+    ],
+    "ground_coarse": [
+     -38.8,
+     1.2,
+     7.0
+    ]
+   },
+   "assign": "air",
+   "value": 1.12
+  },
+  {
+   "centroid_m": [
+    -12.75,
+    -15.0,
+    0.42
+   ],
+   "normal": [
+    0,
+    1,
+    0
+   ],
+   "area_m2": 0.75,
+   "faces_toward": "unknown",
+   "camera_views": 4,
+   "uncertainty": "high",
+   "access": "ground",
+   "viewpoint_hint_m": [
+    -12.75,
+    -12.5,
+    0.42
+   ],
+   "viewpoint_free": false,
+   "priority": 1.5,
+   "id": 33,
+   "reach": {
+    "ground": null,
+    "air": null,
+    "ground_coarse": null
+   },
+   "assign": "explore",
+   "value": 1.12
+  },
+  {
+   "centroid_m": [
+    -14.92,
+    -17.75,
+    1.5
+   ],
+   "normal": [
+    0,
+    -1,
+    0
+   ],
+   "area_m2": 1.5,
+   "faces_toward": "known_empty",
+   "camera_views": 2,
+   "uncertainty": "low",
+   "access": "ground",
+   "viewpoint_hint_m": [
+    -14.92,
+    -20.25,
+    1.5
+   ],
+   "viewpoint_free": true,
+   "priority": 1.5,
+   "id": 34,
+   "reach": {
+    "ground": [
+     -14.92,
+     -21.75,
+     1.0
+    ],
+    "air": [
+     -14.92,
+     -18.75,
+     1.5
+    ],
+    "ground_coarse": [
+     -16.8,
+     -34.8,
+     7.0
+    ]
+   },
+   "assign": "ground",
+   "value": 1.5
+  },
+  {
+   "centroid_m": [
+    -14.42,
+    -15.5,
+    1.25
+   ],
+   "normal": [
+    0,
+    -1,
+    0
+   ],
+   "area_m2": 0.75,
+   "faces_toward": "unknown",
+   "camera_views": 2,
+   "uncertainty": "high",
+   "access": "ground",
+   "viewpoint_hint_m": [
+    -14.42,
+    -18.0,
+    1.25
+   ],
+   "viewpoint_free": false,
+   "priority": 1.5,
+   "id": 35,
+   "reach": {
+    "ground": null,
+    "air": null,
+    "ground_coarse": [
+     -12.8,
+     -34.8,
+     13.0
+    ]
+   },
+   "assign": "explore",
+   "value": 1.12
+  },
+  {
+   "centroid_m": [
+    -16.42,
+    -16.92,
+    0.67
+   ],
+   "normal": [
+    0,
+    0,
+    1
+   ],
+   "area_m2": 0.75,
+   "faces_toward": "unknown",
+   "camera_views": 4,
+   "uncertainty": "high",
+   "access": "overhead",
+   "viewpoint_hint_m": [
+    -16.42,
+    -16.92,
+    3.17
+   ],
+   "viewpoint_free": true,
+   "priority": 1.5,
+   "id": 36,
+   "reach": {
+    "ground": null,
+    "air": [
+     -16.42,
+     -16.92,
+     1.67
+    ],
+    "ground_coarse": [
+     -16.8,
+     -34.8,
+     13.0
+    ]
+   },
+   "assign": "air",
+   "value": 1.12
+  },
+  {
+   "centroid_m": [
+    -12.92,
+    -17.08,
+    0.67
+   ],
+   "normal": [
+    0,
+    0,
+    1
+   ],
+   "area_m2": 0.75,
+   "faces_toward": "unknown",
+   "camera_views": 4,
+   "uncertainty": "high",
+   "access": "overhead",
+   "viewpoint_hint_m": [
+    -12.92,
+    -17.08,
+    3.17
+   ],
+   "viewpoint_free": true,
+   "priority": 1.5,
+   "id": 37,
+   "reach": {
+    "ground": null,
+    "air": [
+     -12.92,
+     -17.79,
+     1.38
+    ],
+    "ground_coarse": [
+     -12.8,
+     -34.8,
+     13.0
+    ]
+   },
+   "assign": "air",
+   "value": 1.12
+  },
+  {
+   "centroid_m": [
+    -13.08,
+    -13.58,
+    0.5
+   ],
+   "normal": [
+    0,
+    0,
+    1
+   ],
+   "area_m2": 0.75,
+   "faces_toward": "unknown",
+   "camera_views": 4,
+   "uncertainty": "high",
+   "access": "overhead",
+   "viewpoint_hint_m": [
+    -13.08,
+    -13.58,
+    3.0
+   ],
+   "viewpoint_free": true,
+   "priority": 1.5,
+   "id": 38,
+   "reach": {
+    "ground": null,
+    "air": [
+     -13.08,
+     -13.58,
+     1.5
+    ],
+    "ground_coarse": [
+     -38.8,
+     -12.8,
+     13.0
+    ]
+   },
+   "assign": "air",
+   "value": 1.12
+  },
+  {
+   "centroid_m": [
+    -11.25,
+    -15.25,
+    0.5
+   ],
+   "normal": [
+    0,
+    0,
+    1
+   ],
+   "area_m2": 0.75,
+   "faces_toward": "unknown",
+   "camera_views": 4,
+   "uncertainty": "high",
+   "access": "overhead",
+   "viewpoint_hint_m": [
+    -11.25,
+    -15.25,
+    3.0
+   ],
+   "viewpoint_free": true,
+   "priority": 1.5,
+   "id": 39,
+   "reach": {
+    "ground": null,
+    "air": [
+     -11.25,
+     -15.25,
+     1.5
+    ],
+    "ground_coarse": [
+     -10.8,
+     -34.8,
+     13.0
+    ]
+   },
+   "assign": "air",
+   "value": 1.12
+  },
+  {
+   "centroid_m": [
+    -14.65,
+    -13.9,
+    1.25
+   ],
+   "normal": [
+    0,
+    1,
+    0
+   ],
+   "area_m2": 1.25,
+   "faces_toward": "known_empty",
+   "camera_views": 4,
+   "uncertainty": "low",
+   "access": "ground",
+   "viewpoint_hint_m": [
+    -14.65,
+    -11.4,
+    1.25
+   ],
+   "viewpoint_free": true,
+   "priority": 1.25,
+   "id": 40,
+   "reach": {
+    "ground": [
+     -14.65,
+     -11.9,
+     1.0
+    ],
+    "air": [
+     -14.65,
+     -12.9,
+     1.25
+    ],
+    "ground_coarse": [
+     -38.8,
+     1.2,
+     7.0
+    ]
+   },
+   "assign": "ground",
+   "value": 1.25
+  },
+  {
+   "centroid_m": [
+    -11.45,
+    -17.05,
+    0.7
+   ],
+   "normal": [
+    0,
+    0,
+    1
+   ],
+   "area_m2": 1.25,
+   "faces_toward": "known_empty",
+   "camera_views": 4,
+   "uncertainty": "low",
+   "access": "overhead",
+   "viewpoint_hint_m": [
+    -11.45,
+    -17.05,
+    3.2
+   ],
+   "viewpoint_free": true,
+   "priority": 1.25,
+   "id": 41,
+   "reach": {
+    "ground": null,
+    "air": [
+     -11.45,
+     -17.05,
+     1.7
+    ],
+    "ground_coarse": [
+     -10.8,
+     -34.8,
+     13.0
+    ]
+   },
+   "assign": "air",
+   "value": 1.25
+  },
+  {
+   "centroid_m": [
+    -14.75,
+    -18.5,
+    0.25
+   ],
+   "normal": [
+    1,
+    0,
+    0
+   ],
+   "area_m2": 0.5,
+   "faces_toward": "unknown",
+   "camera_views": 4,
+   "uncertainty": "high",
+   "access": "ground",
+   "viewpoint_hint_m": [
+    -12.25,
+    -18.5,
+    0.25
+   ],
+   "viewpoint_free": false,
+   "priority": 1.0,
+   "id": 42,
+   "reach": {
+    "ground": [
+     -12.9,
+     -19.27,
+     1.0
+    ],
+    "air": null,
+    "ground_coarse": [
+     9.2,
+     -34.8,
+     7.0
+    ]
+   },
+   "assign": "ground",
+   "value": 0.75
+  },
+  {
+   "centroid_m": [
+    -14.75,
+    -16.25,
+    1.5
+   ],
+   "normal": [
+    1,
+    0,
+    0
+   ],
+   "area_m2": 0.5,
+   "faces_toward": "unknown",
+   "camera_views": 4,
+   "uncertainty": "high",
+   "access": "ground",
+   "viewpoint_hint_m": [
+    -12.25,
+    -16.25,
+    1.5
+   ],
+   "viewpoint_free": false,
+   "priority": 1.0,
+   "id": 43,
+   "reach": {
+    "ground": null,
+    "air": [
+     -14.04,
+     -16.25,
+     2.21
+    ],
+    "ground_coarse": [
+     5.2,
+     -34.8,
+     13.0
+    ]
+   },
+   "assign": "air",
+   "value": 0.75
+  },
+  {
+   "centroid_m": [
+    -13.75,
+    -18.5,
+    0.5
+   ],
+   "normal": [
+    1,
+    0,
+    0
+   ],
+   "area_m2": 0.5,
+   "faces_toward": "unknown",
+   "camera_views": 4,
+   "uncertainty": "high",
+   "access": "ground",
+   "viewpoint_hint_m": [
+    -11.25,
+    -18.5,
+    0.5
+   ],
+   "viewpoint_free": false,
+   "priority": 1.0,
+   "id": 44,
+   "reach": {
+    "ground": [
+     -9.75,
+     -18.5,
+     1.0
+    ],
+    "air": [
+     -13.04,
+     -18.5,
+     1.21
+    ],
+    "ground_coarse": [
+     9.2,
+     -34.8,
+     7.0
+    ]
+   },
+   "assign": "ground",
+   "value": 0.75
+  },
+  {
+   "centroid_m": [
+    -15.75,
+    -17.0,
+    1.62
+   ],
+   "normal": [
+    -1,
+    0,
+    0
+   ],
+   "area_m2": 1.0,
+   "faces_toward": "known_empty",
+   "camera_views": 4,
+   "uncertainty": "low",
+   "access": "ground",
+   "viewpoint_hint_m": [
+    -18.25,
+    -17.0,
+    1.62
+   ],
+   "viewpoint_free": true,
+   "priority": 1.0,
+   "id": 45,
+   "reach": {
+    "ground": [
+     -21.75,
+     -17.0,
+     1.0
+    ],
+    "air": [
+     -16.75,
+     -17.0,
+     1.62
+    ],
+    "ground_coarse": [
+     -38.8,
+     -16.8,
+     7.0
+    ]
+   },
+   "assign": "ground",
+   "value": 1.0
+  },
+  {
+   "centroid_m": [
+    -16.5,
+    -15.0,
+    0.25
+   ],
+   "normal": [
+    -1,
+    0,
+    0
+   ],
+   "area_m2": 0.5,
+   "faces_toward": "unknown",
+   "camera_views": 4,
+   "uncertainty": "high",
+   "access": "ground",
+   "viewpoint_hint_m": [
+    -19.0,
+    -15.0,
+    0.25
+   ],
+   "viewpoint_free": false,
+   "priority": 1.0,
+   "id": 46,
+   "reach": {
+    "ground": [
+     -18.5,
+     -15.0,
+     1.0
+    ],
+    "air": [
+     -17.21,
+     -15.0,
+     0.96
+    ],
+    "ground_coarse": [
+     -38.8,
+     -14.8,
+     7.0
+    ]
+   },
+   "assign": "ground",
+   "value": 0.75
+  },
+  {
+   "centroid_m": [
+    -14.75,
+    -13.75,
+    0.5
+   ],
+   "normal": [
+    -1,
+    0,
+    0
+   ],
+   "area_m2": 0.5,
+   "faces_toward": "unknown",
+   "camera_views": 4,
+   "uncertainty": "high",
+   "access": "ground",
+   "viewpoint_hint_m": [
+    -17.25,
+    -13.75,
+    0.5
+   ],
+   "viewpoint_free": false,
+   "priority": 1.0,
+   "id": 47,
+   "reach": {
+    "ground": [
+     -18.75,
+     -13.75,
+     1.0
+    ],
+    "air": [
+     -15.46,
+     -13.75,
+     1.21
+    ],
+    "ground_coarse": [
+     -38.8,
+     -12.8,
+     7.0
+    ]
+   },
+   "assign": "ground",
+   "value": 0.75
+  },
+  {
+   "centroid_m": [
+    -13.25,
+    -18.5,
+    0.25
+   ],
+   "normal": [
+    -1,
+    0,
+    0
+   ],
+   "area_m2": 0.5,
+   "faces_toward": "unknown",
+   "camera_views": 4,
+   "uncertainty": "high",
+   "access": "ground",
+   "viewpoint_hint_m": [
+    -15.75,
+    -18.5,
+    0.25
+   ],
+   "viewpoint_free": false,
+   "priority": 1.0,
+   "id": 48,
+   "reach": {
+    "ground": [
+     -14.17,
+     -18.88,
+     1.0
+    ],
+    "air": [
+     -13.83,
+     -19.08,
+     0.83
+    ],
+    "ground_coarse": [
+     -38.8,
+     -26.8,
+     7.0
+    ]
+   },
+   "assign": "ground",
+   "value": 0.75
+  },
+  {
+   "centroid_m": [
+    -13.75,
+    -16.25,
+    1.0
+   ],
+   "normal": [
+    -1,
+    0,
+    0
+   ],
+   "area_m2": 0.5,
+   "faces_toward": "unknown",
+   "camera_views": 4,
+   "uncertainty": "high",
+   "access": "ground",
+   "viewpoint_hint_m": [
+    -16.25,
+    -16.25,
+    1.0
+   ],
+   "viewpoint_free": false,
+   "priority": 1.0,
+   "id": 49,
+   "reach": {
+    "ground": null,
+    "air": null,
+    "ground_coarse": null
+   },
+   "assign": "explore",
+   "value": 0.75
+  },
+  {
+   "centroid_m": [
+    -12.0,
+    -14.25,
+    0.5
+   ],
+   "normal": [
+    -1,
+    0,
+    0
+   ],
+   "area_m2": 0.5,
+   "faces_toward": "unknown",
+   "camera_views": 4,
+   "uncertainty": "high",
+   "access": "ground",
+   "viewpoint_hint_m": [
+    -14.5,
+    -14.25,
+    0.5
+   ],
+   "viewpoint_free": false,
+   "priority": 1.0,
+   "id": 50,
+   "reach": {
+    "ground": null,
+    "air": [
+     -12.58,
+     -13.67,
+     1.08
+    ],
+    "ground_coarse": null
+   },
+   "assign": "air",
+   "value": 0.75
+  },
+  {
+   "centroid_m": [
+    -16.25,
+    -15.5,
+    0.5
+   ],
+   "normal": [
+    0,
+    1,
+    0
+   ],
+   "area_m2": 0.5,
+   "faces_toward": "unknown",
+   "camera_views": 4,
+   "uncertainty": "high",
+   "access": "ground",
+   "viewpoint_hint_m": [
+    -16.25,
+    -13.0,
+    0.5
+   ],
+   "viewpoint_free": false,
+   "priority": 1.0,
+   "id": 51,
+   "reach": {
+    "ground": [
+     -16.25,
+     -11.5,
+     1.0
+    ],
+    "air": [
+     -16.25,
+     -14.79,
+     1.21
+    ],
+    "ground_coarse": [
+     -38.8,
+     1.2,
+     7.0
+    ]
+   },
+   "assign": "ground",
+   "value": 0.75
+  },
+  {
+   "centroid_m": [
+    -14.5,
+    -18.75,
+    0.25
+   ],
+   "normal": [
+    0,
+    1,
+    0
+   ],
+   "area_m2": 0.5,
+   "faces_toward": "unknown",
+   "camera_views": 4,
+   "uncertainty": "high",
+   "access": "ground",
+   "viewpoint_hint_m": [
+    -14.5,
+    -16.25,
+    0.25
+   ],
+   "viewpoint_free": false,
+   "priority": 1.0,
+   "id": 52,
+   "reach": {
+    "ground": null,
+    "air": null,
+    "ground_coarse": [
+     -38.8,
+     -12.8,
+     13.0
+    ]
+   },
+   "assign": "explore",
+   "value": 0.75
+  },
+  {
+   "centroid_m": [
+    -13.75,
+    -15.25,
+    0.5
+   ],
+   "normal": [
+    0,
+    -1,
+    0
+   ],
+   "area_m2": 0.5,
+   "faces_toward": "unknown",
+   "camera_views": 2,
+   "uncertainty": "high",
+   "access": "ground",
+   "viewpoint_hint_m": [
+    -13.75,
+    -17.75,
+    0.5
+   ],
+   "viewpoint_free": false,
+   "priority": 1.0,
+   "id": 53,
+   "reach": {
+    "ground": null,
+    "air": null,
+    "ground_coarse": null
+   },
+   "assign": "explore",
+   "value": 0.75
+  },
+  {
+   "centroid_m": [
+    -12.75,
+    -13.25,
+    0.25
+   ],
+   "normal": [
+    0,
+    -1,
+    0
+   ],
+   "area_m2": 0.5,
+   "faces_toward": "unknown",
+   "camera_views": 3,
+   "uncertainty": "high",
+   "access": "ground",
+   "viewpoint_hint_m": [
+    -12.75,
+    -15.75,
+    0.25
+   ],
+   "viewpoint_free": false,
+   "priority": 1.0,
+   "id": 54,
+   "reach": {
+    "ground": [
+     -12.37,
+     -14.17,
+     1.0
+    ],
+    "air": [
+     -12.17,
+     -13.83,
+     0.83
+    ],
+    "ground_coarse": [
+     -0.8,
+     -34.8,
+     13.0
+    ]
+   },
+   "assign": "ground",
+   "value": 0.75
+  },
+  {
+   "centroid_m": [
+    -11.25,
+    -15.25,
+    0.5
+   ],
+   "normal": [
+    0,
+    -1,
+    0
+   ],
+   "area_m2": 0.5,
+   "faces_toward": "unknown",
+   "camera_views": 2,
+   "uncertainty": "high",
+   "access": "ground",
+   "viewpoint_hint_m": [
+    -11.25,
+    -17.75,
+    0.5
+   ],
+   "viewpoint_free": false,
+   "priority": 1.0,
+   "id": 55,
+   "reach": {
+    "ground": [
+     -9.72,
+     -18.95,
+     1.0
+    ],
+    "air": [
+     -11.25,
+     -15.96,
+     1.21
+    ],
+    "ground_coarse": [
+     -10.8,
+     -34.8,
+     7.0
+    ]
+   },
+   "assign": "ground",
+   "value": 0.75
+  },
+  {
+   "centroid_m": [
+    -13.25,
+    -13.12,
+    0.62
+   ],
+   "normal": [
+    0,
+    0,
+    1
+   ],
+   "area_m2": 1.0,
+   "faces_toward": "known_empty",
+   "camera_views": 4,
+   "uncertainty": "low",
+   "access": "overhead",
+   "viewpoint_hint_m": [
+    -13.25,
+    -13.12,
+    3.12
+   ],
+   "viewpoint_free": true,
+   "priority": 1.0,
+   "id": 56,
+   "reach": {
+    "ground": null,
+    "air": [
+     -13.25,
+     -13.12,
+     1.62
+    ],
+    "ground_coarse": [
+     -38.8,
+     -12.8,
+     13.0
+    ]
+   },
+   "assign": "air",
+   "value": 1.0
+  },
+  {
+   "centroid_m": [
+    -11.62,
+    -14.88,
+    1.0
+   ],
+   "normal": [
+    0,
+    0,
+    1
+   ],
+   "area_m2": 1.0,
+   "faces_toward": "known_empty",
+   "camera_views": 4,
+   "uncertainty": "low",
+   "access": "overhead",
+   "viewpoint_hint_m": [
+    -11.62,
+    -14.88,
+    3.5
+   ],
+   "viewpoint_free": true,
+   "priority": 1.0,
+   "id": 57,
+   "reach": {
+    "ground": null,
+    "air": [
+     -11.62,
+     -14.88,
+     2.0
+    ],
+    "ground_coarse": [
+     -10.8,
+     -34.8,
+     13.0
+    ]
+   },
+   "assign": "air",
+   "value": 1.0
+  },
+  {
+   "centroid_m": [
+    -14.5,
+    -13.75,
+    0.75
+   ],
+   "normal": [
+    0,
+    0,
+    1
+   ],
+   "area_m2": 0.5,
+   "faces_toward": "unknown",
+   "camera_views": 4,
+   "uncertainty": "high",
+   "access": "overhead",
+   "viewpoint_hint_m": [
+    -14.5,
+    -13.75,
+    3.25
+   ],
+   "viewpoint_free": true,
+   "priority": 1.0,
+   "id": 58,
+   "reach": {
+    "ground": null,
+    "air": [
+     -14.5,
+     -13.75,
+     1.75
+    ],
+    "ground_coarse": [
+     -38.8,
+     -12.8,
+     13.0
+    ]
+   },
+   "assign": "air",
+   "value": 0.75
+  },
+  {
+   "centroid_m": [
+    -11.5,
+    -16.5,
+    0.5
+   ],
+   "normal": [
+    0,
+    0,
+    1
+   ],
+   "area_m2": 0.5,
+   "faces_toward": "unknown",
+   "camera_views": 4,
+   "uncertainty": "high",
+   "access": "overhead",
+   "viewpoint_hint_m": [
+    -11.5,
+    -16.5,
+    3.0
+   ],
+   "viewpoint_free": true,
+   "priority": 1.0,
+   "id": 59,
+   "reach": {
+    "ground": null,
+    "air": [
+     -11.5,
+     -16.5,
+     1.5
+    ],
+    "ground_coarse": [
+     -10.8,
+     -34.8,
+     13.0
+    ]
+   },
+   "assign": "air",
+   "value": 0.75
+  },
+  {
+   "centroid_m": [
+    -13.75,
+    -15.5,
+    0.75
+   ],
+   "normal": [
+    0,
+    0,
+    -1
+   ],
+   "area_m2": 0.5,
+   "faces_toward": "unknown",
+   "camera_views": 0,
+   "uncertainty": "high",
+   "access": "under",
+   "viewpoint_hint_m": [
+    -13.75,
+    -15.5,
+    -1.75
+   ],
+   "viewpoint_free": false,
+   "priority": 1.0,
+   "id": 60,
+   "reach": {
+    "ground": null,
+    "air": null,
+    "ground_coarse": null
+   },
+   "assign": "explore",
+   "value": 0.75
+  },
+  {
+   "centroid_m": [
+    -12.83,
+    -17.58,
+    1.58
+   ],
+   "normal": [
+    1,
+    0,
+    0
+   ],
+   "area_m2": 0.75,
+   "faces_toward": "known_empty",
+   "camera_views": 4,
+   "uncertainty": "low",
+   "access": "ground",
+   "viewpoint_hint_m": [
+    -10.33,
+    -17.58,
+    1.58
+   ],
+   "viewpoint_free": true,
+   "priority": 0.75,
+   "id": 61,
+   "reach": {
+    "ground": [
+     -8.83,
+     -17.58,
+     1.0
+    ],
+    "air": [
+     -11.83,
+     -17.58,
+     1.58
+    ],
+    "ground_coarse": [
+     9.2,
+     -34.8,
+     7.0
+    ]
+   },
+   "assign": "ground",
+   "value": 0.75
+  },
+  {
+   "centroid_m": [
+    -12.67,
+    -14.42,
+    1.58
+   ],
+   "normal": [
+    1,
+    0,
+    0
+   ],
+   "area_m2": 0.75,
+   "faces_toward": "known_empty",
+   "camera_views": 4,
+   "uncertainty": "low",
+   "access": "ground",
+   "viewpoint_hint_m": [
+    -10.17,
+    -14.42,
+    1.58
+   ],
+   "viewpoint_free": true,
+   "priority": 0.75,
+   "id": 62,
+   "reach": {
+    "ground": [
+     -8.67,
+     -14.42,
+     1.0
+    ],
+    "air": [
+     -11.67,
+     -14.42,
+     1.58
+    ],
+    "ground_coarse": [
+     5.2,
+     -34.8,
+     7.0
+    ]
+   },
+   "assign": "ground",
+   "value": 0.75
+  },
+  {
+   "centroid_m": [
+    -16.83,
+    -16.25,
+    0.42
+   ],
+   "normal": [
+    -1,
+    0,
+    0
+   ],
+   "area_m2": 0.75,
+   "faces_toward": "known_empty",
+   "camera_views": 4,
+   "uncertainty": "low",
+   "access": "ground",
+   "viewpoint_hint_m": [
+    -19.33,
+    -16.25,
+    0.42
+   ],
+   "viewpoint_free": false,
+   "priority": 0.75,
+   "id": 63,
+   "reach": {
+    "ground": [
+     -20.83,
+     -16.25,
+     1.0
+    ],
+    "air": [
+     -17.54,
+     -16.25,
+     1.13
+    ],
+    "ground_coarse": [
+     -38.8,
+     -16.8,
+     7.0
+    ]
+   },
+   "assign": "ground",
+   "value": 0.75
+  },
+  {
+   "centroid_m": [
+    -15.58,
+    -14.67,
+    1.42
+   ],
+   "normal": [
+    0,
+    1,
+    0
+   ],
+   "area_m2": 0.75,
+   "faces_toward": "known_empty",
+   "camera_views": 4,
+   "uncertainty": "low",
+   "access": "ground",
+   "viewpoint_hint_m": [
+    -15.58,
+    -12.17,
+    1.42
+   ],
+   "viewpoint_free": true,
+   "priority": 0.75,
+   "id": 64,
+   "reach": {
+    "ground": [
+     -15.58,
+     -12.67,
+     1.0
+    ],
+    "air": [
+     -15.58,
+     -13.67,
+     1.42
+    ],
+    "ground_coarse": [
+     -38.8,
+     1.2,
+     7.0
+    ]
+   },
+   "assign": "ground",
+   "value": 0.75
+  },
+  {
+   "centroid_m": [
+    -12.42,
+    -14.67,
+    1.58
+   ],
+   "normal": [
+    0,
+    1,
+    0
+   ],
+   "area_m2": 0.75,
+   "faces_toward": "known_empty",
+   "camera_views": 4,
+   "uncertainty": "low",
+   "access": "ground",
+   "viewpoint_hint_m": [
+    -12.42,
+    -12.17,
+    1.58
+   ],
+   "viewpoint_free": true,
+   "priority": 0.75,
+   "id": 65,
+   "reach": {
+    "ground": [
+     -12.42,
+     -10.67,
+     1.0
+    ],
+    "air": [
+     -12.42,
+     -13.67,
+     1.58
+    ],
+    "ground_coarse": [
+     -38.8,
+     -8.8,
+     13.0
+    ]
+   },
+   "assign": "ground",
+   "value": 0.75
+  },
+  {
+   "centroid_m": [
+    -14.75,
+    -18.75,
+    0.67
+   ],
+   "normal": [
+    0,
+    0,
+    1
+   ],
+   "area_m2": 0.75,
+   "faces_toward": "known_empty",
+   "camera_views": 4,
+   "uncertainty": "low",
+   "access": "overhead",
+   "viewpoint_hint_m": [
+    -14.75,
+    -18.75,
+    3.17
+   ],
+   "viewpoint_free": true,
+   "priority": 0.75,
+   "id": 66,
+   "reach": {
+    "ground": null,
+    "air": [
+     -14.75,
+     -18.75,
+     1.67
+    ],
+    "ground_coarse": [
+     -12.8,
+     -34.8,
+     13.0
+    ]
+   },
+   "assign": "air",
+   "value": 0.75
+  },
+  {
+   "centroid_m": [
+    -12.75,
+    -18.58,
+    0.5
+   ],
+   "normal": [
+    0,
+    0,
+    1
+   ],
+   "area_m2": 0.75,
+   "faces_toward": "known_empty",
+   "camera_views": 4,
+   "uncertainty": "low",
+   "access": "overhead",
+   "viewpoint_hint_m": [
+    -12.75,
+    -18.58,
+    3.0
+   ],
+   "viewpoint_free": true,
+   "priority": 0.75,
+   "id": 67,
+   "reach": {
+    "ground": null,
+    "air": [
+     -12.75,
+     -18.58,
+     1.5
+    ],
+    "ground_coarse": [
+     -12.8,
+     -34.8,
+     13.0
+    ]
+   },
+   "assign": "air",
+   "value": 0.75
+  },
+  {
+   "centroid_m": [
+    -11.58,
+    -18.58,
+    0.5
+   ],
+   "normal": [
+    0,
+    0,
+    1
+   ],
+   "area_m2": 0.75,
+   "faces_toward": "known_empty",
+   "camera_views": 4,
+   "uncertainty": "low",
+   "access": "overhead",
+   "viewpoint_hint_m": [
+    -11.58,
+    -18.58,
+    3.0
+   ],
+   "viewpoint_free": true,
+   "priority": 0.75,
+   "id": 68,
+   "reach": {
+    "ground": null,
+    "air": [
+     -11.58,
+     -18.58,
+     1.5
+    ],
+    "ground_coarse": [
+     -10.8,
+     -34.8,
+     13.0
+    ]
+   },
+   "assign": "air",
+   "value": 0.75
+  },
+  {
+   "centroid_m": [
+    -13.75,
+    -18.75,
+    0.25
+   ],
+   "normal": [
+    1,
+    0,
+    0
+   ],
+   "area_m2": 0.5,
+   "faces_toward": "known_empty",
+   "camera_views": 4,
+   "uncertainty": "low",
+   "access": "ground",
+   "viewpoint_hint_m": [
+    -11.25,
+    -18.75,
+    0.25
+   ],
+   "viewpoint_free": false,
+   "priority": 0.5,
+   "id": 69,
+   "reach": {
+    "ground": [
+     -11.75,
+     -18.75,
+     1.0
+    ],
+    "air": [
+     -13.04,
+     -18.75,
+     0.96
+    ],
+    "ground_coarse": [
+     7.2,
+     -34.8,
+     7.0
+    ]
+   },
+   "assign": "ground",
+   "value": 0.5
+  },
+  {
+   "centroid_m": [
+    -16.5,
+    -16.75,
+    0.25
+   ],
+   "normal": [
+    1,
+    0,
+    0
+   ],
+   "area_m2": 0.25,
+   "faces_toward": "unknown",
+   "camera_views": 4,
+   "uncertainty": "high",
+   "access": "ground",
+   "viewpoint_hint_m": [
+    -14.0,
+    -16.75,
+    0.25
+   ],
+   "viewpoint_free": false,
+   "priority": 0.5,
+   "id": 70,
+   "reach": {
+    "ground": null,
+    "air": null,
+    "ground_coarse": [
+     -6.8,
+     -34.8,
+     13.0
+    ]
+   },
+   "assign": "explore",
+   "value": 0.38
+  },
+  {
+   "centroid_m": [
+    -16.0,
+    -13.75,
+    0.25
+   ],
+   "normal": [
+    1,
+    0,
+    0
+   ],
+   "area_m2": 0.25,
+   "faces_toward": "unknown",
+   "camera_views": 4,
+   "uncertainty": "high",
+   "access": "ground",
+   "viewpoint_hint_m": [
+    -13.5,
+    -13.75,
+    0.25
+   ],
+   "viewpoint_free": false,
+   "priority": 0.5,
+   "id": 71,
+   "reach": {
+    "ground": [
+     -14.15,
+     -12.98,
+     1.0
+    ],
+    "air": [
+     -15.29,
+     -13.75,
+     0.96
+    ],
+    "ground_coarse": null
+   },
+   "assign": "ground",
+   "value": 0.38
+  },
+  {
+   "centroid_m": [
+    -11.5,
+    -18.25,
+    0.25
+   ],
+   "normal": [
+    1,
+    0,
+    0
+   ],
+   "area_m2": 0.25,
+   "faces_toward": "unknown",
+   "camera_views": 4,
+   "uncertainty": "high",
+   "access": "ground",
+   "viewpoint_hint_m": [
+    -9.0,
+    -18.25,
+    0.25
+   ],
+   "viewpoint_free": false,
+   "priority": 0.5,
+   "id": 72,
+   "reach": {
+    "ground": [
+     -9.5,
+     -18.25,
+     1.0
+    ],
+    "air": [
+     -10.79,
+     -18.25,
+     0.96
+    ],
+    "ground_coarse": [
+     11.2,
+     -34.8,
+     7.0
+    ]
+   },
+   "assign": "ground",
+   "value": 0.38
+  },
+  {
+   "centroid_m": [
+    -12.0,
+    -13.75,
+    0.25
+   ],
+   "normal": [
+    1,
+    0,
+    0
+   ],
+   "area_m2": 0.25,
+   "faces_toward": "unknown",
+   "camera_views": 4,
+   "uncertainty": "high",
+   "access": "ground",
+   "viewpoint_hint_m": [
+    -9.5,
+    -13.75,
+    0.25
+   ],
+   "viewpoint_free": false,
+   "priority": 0.5,
+   "id": 73,
+   "reach": {
+    "ground": [
+     -8.0,
+     -13.75,
+     1.0
+    ],
+    "air": [
+     -11.29,
+     -13.75,
+     0.96
+    ],
+    "ground_coarse": null
+   },
+   "assign": "ground",
+   "value": 0.38
+  },
+  {
+   "centroid_m": [
+    -16.5,
+    -15.75,
+    1.0
+   ],
+   "normal": [
+    -1,
+    0,
+    0
+   ],
+   "area_m2": 0.5,
+   "faces_toward": "known_empty",
+   "camera_views": 4,
+   "uncertainty": "low",
+   "access": "ground",
+   "viewpoint_hint_m": [
+    -19.0,
+    -15.75,
+    1.0
+   ],
+   "viewpoint_free": true,
+   "priority": 0.5,
+   "id": 74,
+   "reach": {
+    "ground": [
+     -17.5,
+     -15.75,
+     1.0
+    ],
+    "air": [
+     -17.5,
+     -15.75,
+     1.0
+    ],
+    "ground_coarse": [
+     -38.8,
+     -14.8,
+     7.0
+    ]
+   },
+   "assign": "ground",
+   "value": 0.5
+  },
+  {
+   "centroid_m": [
+    -13.75,
+    -13.0,
+    0.25
+   ],
+   "normal": [
+    -1,
+    0,
+    0
+   ],
+   "area_m2": 0.5,
+   "faces_toward": "known_empty",
+   "camera_views": 4,
+   "uncertainty": "low",
+   "access": "ground",
+   "viewpoint_hint_m": [
+    -16.25,
+    -13.0,
+    0.25
+   ],
+   "viewpoint_free": false,
+   "priority": 0.5,
+   "id": 75,
+   "reach": {
+    "ground": [
+     -15.75,
+     -13.0,
+     1.0
+    ],
+    "air": [
+     -14.46,
+     -13.0,
+     0.96
+    ],
+    "ground_coarse": [
+     -38.8,
+     -12.8,
+     7.0
+    ]
+   },
+   "assign": "ground",
+   "value": 0.5
+  },
+  {
+   "centroid_m": [
+    -16.5,
+    -13.75,
+    0.25
+   ],
+   "normal": [
+    -1,
+    0,
+    0
+   ],
+   "area_m2": 0.25,
+   "faces_toward": "unknown",
+   "camera_views": 4,
+   "uncertainty": "high",
+   "access": "ground",
+   "viewpoint_hint_m": [
+    -19.0,
+    -13.75,
+    0.25
+   ],
+   "viewpoint_free": false,
+   "priority": 0.5,
+   "id": 76,
+   "reach": {
+    "ground": [
+     -20.5,
+     -13.75,
+     1.0
+    ],
+    "air": [
+     -17.21,
+     -13.75,
+     0.96
+    ],
+    "ground_coarse": [
+     -38.8,
+     -12.8,
+     7.0
+    ]
+   },
+   "assign": "ground",
+   "value": 0.38
+  },
+  {
+   "centroid_m": [
+    -13.5,
+    -12.25,
+    0.25
+   ],
+   "normal": [
+    -1,
+    0,
+    0
+   ],
+   "area_m2": 0.25,
+   "faces_toward": "unknown",
+   "camera_views": 4,
+   "uncertainty": "high",
+   "access": "ground",
+   "viewpoint_hint_m": [
+    -16.0,
+    -12.25,
+    0.25
+   ],
+   "viewpoint_free": false,
+   "priority": 0.5,
+   "id": 77,
+   "reach": {
+    "ground": [
+     -15.5,
+     -12.25,
+     1.0
+    ],
+    "air": [
+     -14.21,
+     -12.25,
+     0.96
+    ],
+    "ground_coarse": [
+     -38.8,
+     -12.8,
+     7.0
+    ]
+   },
+   "assign": "ground",
+   "value": 0.38
+  },
+  {
+   "centroid_m": [
+    -11.5,
+    -17.75,
+    0.25
+   ],
+   "normal": [
+    -1,
+    0,
+    0
+   ],
+   "area_m2": 0.25,
+   "faces_toward": "unknown",
+   "camera_views": 4,
+   "uncertainty": "high",
+   "access": "ground",
+   "viewpoint_hint_m": [
+    -14.0,
+    -17.75,
+    0.25
+   ],
+   "viewpoint_free": false,
+   "priority": 0.5,
+   "id": 78,
+   "reach": {
+    "ground": [
+     -13.35,
+     -18.52,
+     1.0
+    ],
+    "air": [
+     -12.21,
+     -17.75,
+     0.96
+    ],
+    "ground_coarse": [
+     -38.8,
+     -26.8,
+     7.0
+    ]
+   },
+   "assign": "ground",
+   "value": 0.38
+  },
+  {
+   "centroid_m": [
+    -16.75,
+    -15.75,
+    0.75
+   ],
+   "normal": [
+    0,
+    1,
+    0
+   ],
+   "area_m2": 0.5,
+   "faces_toward": "known_empty",
+   "camera_views": 4,
+   "uncertainty": "low",
+   "access": "ground",
+   "viewpoint_hint_m": [
+    -16.75,
+    -13.25,
+    0.75
+   ],
+   "viewpoint_free": true,
+   "priority": 0.5,
+   "id": 79,
+   "reach": {
+    "ground": [
+     -16.75,
+     -13.75,
+     1.0
+    ],
+    "air": [
+     -16.75,
+     -15.04,
+     1.46
+    ],
+    "ground_coarse": [
+     -38.8,
+     3.2,
+     7.0
+    ]
+   },
+   "assign": "ground",
+   "value": 0.5
+  },
+  {
+   "centroid_m": [
+    -16.25,
+    -17.0,
+    0.25
+   ],
+   "normal": [
+    0,
+    1,
+    0
+   ],
+   "area_m2": 0.25,
+   "faces_toward": "unknown",
+   "camera_views": 4,
+   "uncertainty": "high",
+   "access": "ground",
+   "viewpoint_hint_m": [
+    -16.25,
+    -14.5,
+    0.25
+   ],
+   "viewpoint_free": false,
+   "priority": 0.5,
+   "id": 80,
+   "reach": {
+    "ground": [
+     -17.02,
+     -15.15,
+     1.0
+    ],
+    "air": null,
+    "ground_coarse": [
+     -38.8,
+     -0.8,
+     7.0
+    ]
+   },
+   "assign": "ground",
+   "value": 0.38
+  },
+  {
+   "centroid_m": [
+    -13.75,
+    -16.5,
+    0.75
+   ],
+   "normal": [
+    0,
+    1,
+    0
+   ],
+   "area_m2": 0.25,
+   "faces_toward": "unknown",
+   "camera_views": 4,
+   "uncertainty": "high",
+   "access": "ground",
+   "viewpoint_hint_m": [
+    -13.75,
+    -14.0,
+    0.75
+   ],
+   "viewpoint_free": false,
+   "priority": 0.5,
+   "id": 81,
+   "reach": {
+    "ground": null,
+    "air": null,
+    "ground_coarse": null
+   },
+   "assign": "explore",
+   "value": 0.38
+  },
+  {
+   "centroid_m": [
+    -11.25,
+    -18.5,
+    0.25
+   ],
+   "normal": [
+    0,
+    1,
+    0
+   ],
+   "area_m2": 0.25,
+   "faces_toward": "unknown",
+   "camera_views": 4,
+   "uncertainty": "high",
+   "access": "ground",
+   "viewpoint_hint_m": [
+    -11.25,
+    -16.0,
+    0.25
+   ],
+   "viewpoint_free": false,
+   "priority": 0.5,
+   "id": 82,
+   "reach": {
+    "ground": [
+     -11.25,
+     -16.5,
+     1.0
+    ],
+    "air": [
+     -11.25,
+     -17.79,
+     0.96
+    ],
+    "ground_coarse": null
+   },
+   "assign": "ground",
+   "value": 0.38
+  },
+  {
+   "centroid_m": [
+    -11.75,
+    -18.0,
+    0.25
+   ],
+   "normal": [
+    0,
+    1,
+    0
+   ],
+   "area_m2": 0.25,
+   "faces_toward": "unknown",
+   "camera_views": 4,
+   "uncertainty": "high",
+   "access": "ground",
+   "viewpoint_hint_m": [
+    -11.75,
+    -15.5,
+    0.25
+   ],
+   "viewpoint_free": false,
+   "priority": 0.5,
+   "id": 83,
+   "reach": {
+    "ground": [
+     -11.37,
+     -17.08,
+     1.0
+    ],
+    "air": [
+     -11.75,
+     -17.29,
+     0.96
+    ],
+    "ground_coarse": null
+   },
+   "assign": "ground",
+   "value": 0.38
+  },
+  {
+   "centroid_m": [
+    -11.75,
+    -14.0,
+    0.25
+   ],
+   "normal": [
+    0,
+    1,
+    0
+   ],
+   "area_m2": 0.25,
+   "faces_toward": "unknown",
+   "camera_views": 4,
+   "uncertainty": "high",
+   "access": "ground",
+   "viewpoint_hint_m": [
+    -11.75,
+    -11.5,
+    0.25
+   ],
+   "viewpoint_free": false,
+   "priority": 0.5,
+   "id": 84,
+   "reach": {
+    "ground": [
+     -11.75,
+     -10.0,
+     1.0
+    ],
+    "air": [
+     -11.75,
+     -13.29,
+     0.96
+    ],
+    "ground_coarse": null
+   },
+   "assign": "ground",
+   "value": 0.38
+  },
+  {
+   "centroid_m": [
+    -13.0,
+    -19.0,
+    0.25
+   ],
+   "normal": [
+    0,
+    -1,
+    0
+   ],
+   "area_m2": 0.5,
+   "faces_toward": "known_empty",
+   "camera_views": 2,
+   "uncertainty": "low",
+   "access": "ground",
+   "viewpoint_hint_m": [
+    -13.0,
+    -21.5,
+    0.25
+   ],
+   "viewpoint_free": false,
+   "priority": 0.5,
+   "id": 85,
+   "reach": {
+    "ground": [
+     -13.0,
+     -23.0,
+     1.0
+    ],
+    "air": [
+     -13.0,
+     -19.71,
+     0.96
+    ],
+    "ground_coarse": [
+     -12.8,
+     -34.8,
+     7.0
+    ]
+   },
+   "assign": "ground",
+   "value": 0.5
+  },
+  {
+   "centroid_m": [
+    -16.25,
+    -14.5,
+    0.25
+   ],
+   "normal": [
+    0,
+    -1,
+    0
+   ],
+   "area_m2": 0.25,
+   "faces_toward": "unknown",
+   "camera_views": 2,
+   "uncertainty": "high",
+   "access": "ground",
+   "viewpoint_hint_m": [
+    -16.25,
+    -17.0,
+    0.25
+   ],
+   "viewpoint_free": false,
+   "priority": 0.5,
+   "id": 86,
+   "reach": {
+    "ground": [
+     -17.02,
+     -16.35,
+     1.0
+    ],
+    "air": [
+     -16.83,
+     -15.08,
+     0.83
+    ],
+    "ground_coarse": [
+     -24.8,
+     -34.8,
+     7.0
+    ]
+   },
+   "assign": "ground",
+   "value": 0.38
+  },
+  {
+   "centroid_m": [
+    -11.25,
+    -19.0,
+    0.25
+   ],
+   "normal": [
+    0,
+    -1,
+    0
+   ],
+   "area_m2": 0.25,
+   "faces_toward": "unknown",
+   "camera_views": 2,
+   "uncertainty": "high",
+   "access": "ground",
+   "viewpoint_hint_m": [
+    -11.25,
+    -21.5,
+    0.25
+   ],
+   "viewpoint_free": false,
+   "priority": 0.5,
+   "id": 87,
+   "reach": {
+    "ground": [
+     -11.25,
+     -21.0,
+     1.0
+    ],
+    "air": [
+     -11.25,
+     -19.71,
+     0.96
+    ],
+    "ground_coarse": [
+     -10.8,
+     -34.8,
+     7.0
+    ]
+   },
+   "assign": "ground",
+   "value": 0.38
+  },
+  {
+   "centroid_m": [
+    -16.75,
+    -16.25,
+    1.0
+   ],
+   "normal": [
+    0,
+    0,
+    1
+   ],
+   "area_m2": 0.5,
+   "faces_toward": "known_empty",
+   "camera_views": 4,
+   "uncertainty": "low",
+   "access": "overhead",
+   "viewpoint_hint_m": [
+    -16.75,
+    -16.25,
+    3.5
+   ],
+   "viewpoint_free": true,
+   "priority": 0.5,
+   "id": 88,
+   "reach": {
+    "ground": null,
+    "air": [
+     -16.75,
+     -16.25,
+     2.0
+    ],
+    "ground_coarse": [
+     -16.8,
+     -34.8,
+     13.0
+    ]
+   },
+   "assign": "air",
+   "value": 0.5
+  },
+  {
+   "centroid_m": [
+    -16.25,
+    -15.0,
+    1.0
+   ],
+   "normal": [
+    0,
+    0,
+    1
+   ],
+   "area_m2": 0.5,
+   "faces_toward": "known_empty",
+   "camera_views": 4,
+   "uncertainty": "low",
+   "access": "overhead",
+   "viewpoint_hint_m": [
+    -16.25,
+    -15.0,
+    3.5
+   ],
+   "viewpoint_free": true,
+   "priority": 0.5,
+   "id": 89,
+   "reach": {
+    "ground": null,
+    "air": [
+     -16.25,
+     -15.0,
+     2.0
+    ],
+    "ground_coarse": [
+     -16.8,
+     -34.8,
+     13.0
+    ]
+   },
+   "assign": "air",
+   "value": 0.5
+  },
+  {
+   "centroid_m": [
+    -12.5,
+    -14.5,
+    1.5
+   ],
+   "normal": [
+    0,
+    0,
+    1
+   ],
+   "area_m2": 0.5,
+   "faces_toward": "known_empty",
+   "camera_views": 4,
+   "uncertainty": "low",
+   "access": "overhead",
+   "viewpoint_hint_m": [
+    -12.5,
+    -14.5,
+    4.0
+   ],
+   "viewpoint_free": true,
+   "priority": 0.5,
+   "id": 90,
+   "reach": {
+    "ground": null,
+    "air": [
+     -12.5,
+     -14.5,
+     2.5
+    ],
+    "ground_coarse": [
+     -12.8,
+     -34.8,
+     13.0
+    ]
+   },
+   "assign": "air",
+   "value": 0.5
+  },
+  {
+   "centroid_m": [
+    -13.75,
+    -18.25,
+    0.5
+   ],
+   "normal": [
+    0,
+    0,
+    1
+   ],
+   "area_m2": 0.25,
+   "faces_toward": "unknown",
+   "camera_views": 4,
+   "uncertainty": "high",
+   "access": "overhead",
+   "viewpoint_hint_m": [
+    -13.75,
+    -18.25,
+    3.0
+   ],
+   "viewpoint_free": true,
+   "priority": 0.5,
+   "id": 91,
+   "reach": {
+    "ground": null,
+    "air": [
+     -13.75,
+     -18.25,
+     1.5
+    ],
+    "ground_coarse": [
+     -12.8,
+     -34.8,
+     13.0
+    ]
+   },
+   "assign": "air",
+   "value": 0.38
+  },
+  {
+   "centroid_m": [
+    -16.25,
+    -16.75,
+    0.5
+   ],
+   "normal": [
+    0,
+    0,
+    -1
+   ],
+   "area_m2": 0.25,
+   "faces_toward": "unknown",
+   "camera_views": 0,
+   "uncertainty": "high",
+   "access": "under",
+   "viewpoint_hint_m": [
+    -16.25,
+    -16.75,
+    -2.0
+   ],
+   "viewpoint_free": false,
+   "priority": 0.5,
+   "id": 92,
+   "reach": {
+    "ground": null,
+    "air": null,
+    "ground_coarse": null
+   },
+   "assign": "explore",
+   "value": 0.38
+  },
+  {
+   "centroid_m": [
+    -14.25,
+    -16.25,
+    1.5
+   ],
+   "normal": [
+    0,
+    0,
+    -1
+   ],
+   "area_m2": 0.25,
+   "faces_toward": "unknown",
+   "camera_views": 0,
+   "uncertainty": "high",
+   "access": "under",
+   "viewpoint_hint_m": [
+    -14.25,
+    -16.25,
+    -1.0
+   ],
+   "viewpoint_free": false,
+   "priority": 0.5,
+   "id": 93,
+   "reach": {
+    "ground": null,
+    "air": null,
+    "ground_coarse": null
+   },
+   "assign": "explore",
+   "value": 0.38
+  },
+  {
+   "centroid_m": [
+    -14.25,
+    -15.75,
+    1.5
+   ],
+   "normal": [
+    0,
+    0,
+    -1
+   ],
+   "area_m2": 0.25,
+   "faces_toward": "unknown",
+   "camera_views": 0,
+   "uncertainty": "high",
+   "access": "under",
+   "viewpoint_hint_m": [
+    -14.25,
+    -15.75,
+    -1.0
+   ],
+   "viewpoint_free": false,
+   "priority": 0.5,
+   "id": 94,
+   "reach": {
+    "ground": null,
+    "air": null,
+    "ground_coarse": null
+   },
+   "assign": "explore",
+   "value": 0.38
+  },
+  {
+   "centroid_m": [
+    -13.75,
+    -16.25,
+    1.0
+   ],
+   "normal": [
+    0,
+    0,
+    -1
+   ],
+   "area_m2": 0.25,
+   "faces_toward": "unknown",
+   "camera_views": 0,
+   "uncertainty": "high",
+   "access": "under",
+   "viewpoint_hint_m": [
+    -13.75,
+    -16.25,
+    -1.5
+   ],
+   "viewpoint_free": false,
+   "priority": 0.5,
+   "id": 95,
+   "reach": {
+    "ground": null,
+    "air": null,
+    "ground_coarse": null
+   },
+   "assign": "explore",
+   "value": 0.38
+  },
+  {
+   "centroid_m": [
+    -17.0,
+    -16.25,
+    0.25
+   ],
+   "normal": [
+    1,
+    0,
+    0
+   ],
+   "area_m2": 0.25,
+   "faces_toward": "known_empty",
+   "camera_views": 4,
+   "uncertainty": "low",
+   "access": "ground",
+   "viewpoint_hint_m": [
+    -14.5,
+    -16.25,
+    0.25
+   ],
+   "viewpoint_free": false,
+   "priority": 0.25,
+   "id": 96,
+   "reach": {
+    "ground": null,
+    "air": null,
+    "ground_coarse": [
+     -6.8,
+     -34.8,
+     13.0
+    ]
+   },
+   "assign": "explore",
+   "value": 0.25
+  },
+  {
+   "centroid_m": [
+    -13.0,
+    -12.25,
+    0.25
+   ],
+   "normal": [
+    1,
+    0,
+    0
+   ],
+   "area_m2": 0.25,
+   "faces_toward": "known_empty",
+   "camera_views": 4,
+   "uncertainty": "low",
+   "access": "ground",
+   "viewpoint_hint_m": [
+    -10.5,
+    -12.25,
+    0.25
+   ],
+   "viewpoint_free": false,
+   "priority": 0.25,
+   "id": 97,
+   "reach": {
+    "ground": [
+     -11.0,
+     -12.25,
+     1.0
+    ],
+    "air": [
+     -12.29,
+     -12.25,
+     0.96
+    ],
+    "ground_coarse": [
+     1.2,
+     -34.8,
+     13.0
+    ]
+   },
+   "assign": "ground",
+   "value": 0.25
+  },
+  {
+   "centroid_m": [
+    -11.0,
+    -18.75,
+    0.25
+   ],
+   "normal": [
+    1,
+    0,
+    0
+   ],
+   "area_m2": 0.25,
+   "faces_toward": "known_empty",
+   "camera_views": 4,
+   "uncertainty": "low",
+   "access": "ground",
+   "viewpoint_hint_m": [
+    -8.5,
+    -18.75,
+    0.25
+   ],
+   "viewpoint_free": false,
+   "priority": 0.25,
+   "id": 98,
+   "reach": {
+    "ground": [
+     -9.0,
+     -18.75,
+     1.0
+    ],
+    "air": [
+     -10.29,
+     -18.75,
+     0.96
+    ],
+    "ground_coarse": [
+     11.2,
+     -34.8,
+     7.0
+    ]
+   },
+   "assign": "ground",
+   "value": 0.25
+  },
+  {
+   "centroid_m": [
+    -12.5,
+    -18.75,
+    0.25
+   ],
+   "normal": [
+    -1,
+    0,
+    0
+   ],
+   "area_m2": 0.25,
+   "faces_toward": "known_empty",
+   "camera_views": 4,
+   "uncertainty": "low",
+   "access": "ground",
+   "viewpoint_hint_m": [
+    -15.0,
+    -18.75,
+    0.25
+   ],
+   "viewpoint_free": false,
+   "priority": 0.25,
+   "id": 99,
+   "reach": {
+    "ground": [
+     -13.5,
+     -18.75,
+     1.0
+    ],
+    "air": [
+     -13.21,
+     -18.75,
+     0.96
+    ],
+    "ground_coarse": [
+     -38.8,
+     -22.8,
+     7.0
+    ]
+   },
+   "assign": "ground",
+   "value": 0.25
+  },
+  {
+   "centroid_m": [
+    -16.75,
+    -16.5,
+    0.25
+   ],
+   "normal": [
+    0,
+    1,
+    0
+   ],
+   "area_m2": 0.25,
+   "faces_toward": "known_empty",
+   "camera_views": 4,
+   "uncertainty": "low",
+   "access": "ground",
+   "viewpoint_hint_m": [
+    -16.75,
+    -14.0,
+    0.25
+   ],
+   "viewpoint_free": false,
+   "priority": 0.25,
+   "id": 100,
+   "reach": {
+    "ground": [
+     -16.75,
+     -14.5,
+     1.0
+    ],
+    "air": [
+     -16.75,
+     -15.79,
+     0.96
+    ],
+    "ground_coarse": [
+     -38.8,
+     -0.8,
+     7.0
+    ]
+   },
+   "assign": "ground",
+   "value": 0.25
+  },
+  {
+   "centroid_m": [
+    -16.25,
+    -13.5,
+    0.25
+   ],
+   "normal": [
+    0,
+    1,
+    0
+   ],
+   "area_m2": 0.25,
+   "faces_toward": "known_empty",
+   "camera_views": 4,
+   "uncertainty": "low",
+   "access": "ground",
+   "viewpoint_hint_m": [
+    -16.25,
+    -11.0,
+    0.25
+   ],
+   "viewpoint_free": false,
+   "priority": 0.25,
+   "id": 101,
+   "reach": {
+    "ground": [
+     -16.25,
+     -11.5,
+     1.0
+    ],
+    "air": [
+     -16.25,
+     -12.79,
+     0.96
+    ],
+    "ground_coarse": [
+     -38.8,
+     1.2,
+     13.0
+    ]
+   },
+   "assign": "ground",
+   "value": 0.25
+  },
+  {
+   "centroid_m": [
+    -13.25,
+    -12.0,
+    0.25
+   ],
+   "normal": [
+    0,
+    1,
+    0
+   ],
+   "area_m2": 0.25,
+   "faces_toward": "known_empty",
+   "camera_views": 4,
+   "uncertainty": "low",
+   "access": "ground",
+   "viewpoint_hint_m": [
+    -13.25,
+    -9.5,
+    0.25
+   ],
+   "viewpoint_free": false,
+   "priority": 0.25,
+   "id": 102,
+   "reach": {
+    "ground": [
+     -13.25,
+     -8.0,
+     1.0
+    ],
+    "air": [
+     -13.25,
+     -11.29,
+     0.96
+    ],
+    "ground_coarse": [
+     -38.8,
+     1.2,
+     7.0
+    ]
+   },
+   "assign": "ground",
+   "value": 0.25
+  },
+  {
+   "centroid_m": [
+    -11.25,
+    -16.0,
+    0.25
+   ],
+   "normal": [
+    0,
+    1,
+    0
+   ],
+   "area_m2": 0.25,
+   "faces_toward": "known_empty",
+   "camera_views": 4,
+   "uncertainty": "low",
+   "access": "ground",
+   "viewpoint_hint_m": [
+    -11.25,
+    -13.5,
+    0.25
+   ],
+   "viewpoint_free": false,
+   "priority": 0.25,
+   "id": 103,
+   "reach": {
+    "ground": null,
+    "air": null,
+    "ground_coarse": null
+   },
+   "assign": "explore",
+   "value": 0.25
+  },
+  {
+   "centroid_m": [
+    -11.75,
+    -14.0,
+    0.75
+   ],
+   "normal": [
+    0,
+    1,
+    0
+   ],
+   "area_m2": 0.25,
+   "faces_toward": "known_empty",
+   "camera_views": 4,
+   "uncertainty": "low",
+   "access": "ground",
+   "viewpoint_hint_m": [
+    -11.75,
+    -11.5,
+    0.75
+   ],
+   "viewpoint_free": true,
+   "priority": 0.25,
+   "id": 104,
+   "reach": {
+    "ground": [
+     -11.75,
+     -12.0,
+     1.0
+    ],
+    "air": [
+     -11.75,
+     -13.29,
+     1.46
+    ],
+    "ground_coarse": [
+     -38.8,
+     -4.8,
+     7.0
+    ]
+   },
+   "assign": "ground",
+   "value": 0.25
+  },
+  {
+   "centroid_m": [
+    -14.75,
+    -19.5,
+    0.25
+   ],
+   "normal": [
+    0,
+    -1,
+    0
+   ],
+   "area_m2": 0.25,
+   "faces_toward": "known_empty",
+   "camera_views": 2,
+   "uncertainty": "low",
+   "access": "ground",
+   "viewpoint_hint_m": [
+    -14.75,
+    -22.0,
+    0.25
+   ],
+   "viewpoint_free": false,
+   "priority": 0.25,
+   "id": 105,
+   "reach": {
+    "ground": [
+     -14.75,
+     -23.5,
+     1.0
+    ],
+    "air": [
+     -14.75,
+     -20.21,
+     0.96
+    ],
+    "ground_coarse": [
+     -12.8,
+     -34.8,
+     7.0
+    ]
+   },
+   "assign": "ground",
+   "value": 0.25
+  },
+  {
+   "centroid_m": [
+    -13.75,
+    -13.0,
+    0.25
+   ],
+   "normal": [
+    0,
+    -1,
+    0
+   ],
+   "area_m2": 0.25,
+   "faces_toward": "known_empty",
+   "camera_views": 3,
+   "uncertainty": "low",
+   "access": "ground",
+   "viewpoint_hint_m": [
+    -13.75,
+    -15.5,
+    0.25
+   ],
+   "viewpoint_free": false,
+   "priority": 0.25,
+   "id": 106,
+   "reach": {
+    "ground": null,
+    "air": null,
+    "ground_coarse": [
+     -38.8,
+     -24.8,
+     7.0
+    ]
+   },
+   "assign": "explore",
+   "value": 0.25
+  },
+  {
+   "centroid_m": [
+    -11.75,
+    -19.0,
+    0.25
+   ],
+   "normal": [
+    0,
+    -1,
+    0
+   ],
+   "area_m2": 0.25,
+   "faces_toward": "known_empty",
+   "camera_views": 2,
+   "uncertainty": "low",
+   "access": "ground",
+   "viewpoint_hint_m": [
+    -11.75,
+    -21.5,
+    0.25
+   ],
+   "viewpoint_free": false,
+   "priority": 0.25,
+   "id": 107,
+   "reach": {
+    "ground": [
+     -11.75,
+     -21.0,
+     1.0
+    ],
+    "air": [
+     -11.75,
+     -19.71,
+     0.96
+    ],
+    "ground_coarse": [
+     -10.8,
+     -34.8,
+     7.0
+    ]
+   },
+   "assign": "ground",
+   "value": 0.25
+  },
+  {
+   "centroid_m": [
+    -11.25,
+    -15.5,
+    0.25
+   ],
+   "normal": [
+    0,
+    -1,
+    0
+   ],
+   "area_m2": 0.25,
+   "faces_toward": "known_empty",
+   "camera_views": 2,
+   "uncertainty": "low",
+   "access": "ground",
+   "viewpoint_hint_m": [
+    -11.25,
+    -18.0,
+    0.25
+   ],
+   "viewpoint_free": false,
+   "priority": 0.25,
+   "id": 108,
+   "reach": {
+    "ground": [
+     -9.72,
+     -19.2,
+     1.0
+    ],
+    "air": [
+     -10.67,
+     -16.08,
+     0.83
+    ],
+    "ground_coarse": [
+     -10.8,
+     -34.8,
+     7.0
+    ]
+   },
+   "assign": "ground",
+   "value": 0.25
+  },
+  {
+   "centroid_m": [
+    -16.25,
+    -13.75,
+    0.5
+   ],
+   "normal": [
+    0,
+    0,
+    1
+   ],
+   "area_m2": 0.25,
+   "faces_toward": "known_empty",
+   "camera_views": 4,
+   "uncertainty": "low",
+   "access": "overhead",
+   "viewpoint_hint_m": [
+    -16.25,
+    -13.75,
+    3.0
+   ],
+   "viewpoint_free": true,
+   "priority": 0.25,
+   "id": 109,
+   "reach": {
+    "ground": null,
+    "air": [
+     -16.25,
+     -13.75,
+     1.5
+    ],
+    "ground_coarse": [
+     -16.8,
+     -34.8,
+     13.0
+    ]
+   },
+   "assign": "air",
+   "value": 0.25
+  },
+  {
+   "centroid_m": [
+    -15.25,
+    -17.75,
+    1.5
+   ],
+   "normal": [
+    0,
+    0,
+    1
+   ],
+   "area_m2": 0.25,
+   "faces_toward": "known_empty",
+   "camera_views": 4,
+   "uncertainty": "low",
+   "access": "overhead",
+   "viewpoint_hint_m": [
+    -15.25,
+    -17.75,
+    4.0
+   ],
+   "viewpoint_free": true,
+   "priority": 0.25,
+   "id": 110,
+   "reach": {
+    "ground": null,
+    "air": [
+     -15.25,
+     -17.75,
+     2.5
+    ],
+    "ground_coarse": [
+     -16.8,
+     -34.8,
+     13.0
+    ]
+   },
+   "assign": "air",
+   "value": 0.25
+  },
+  {
+   "centroid_m": [
+    -15.75,
+    -14.25,
+    0.5
+   ],
+   "normal": [
+    0,
+    0,
+    1
+   ],
+   "area_m2": 0.25,
+   "faces_toward": "known_empty",
+   "camera_views": 4,
+   "uncertainty": "low",
+   "access": "overhead",
+   "viewpoint_hint_m": [
+    -15.75,
+    -14.25,
+    3.0
+   ],
+   "viewpoint_free": true,
+   "priority": 0.25,
+   "id": 111,
+   "reach": {
+    "ground": null,
+    "air": [
+     -15.75,
+     -14.25,
+     1.5
+    ],
+    "ground_coarse": [
+     -22.8,
+     -34.8,
+     13.0
+    ]
+   },
+   "assign": "air",
+   "value": 0.25
+  },
+  {
+   "centroid_m": [
+    -12.25,
+    -17.75,
+    0.5
+   ],
+   "normal": [
+    0,
+    0,
+    1
+   ],
+   "area_m2": 0.25,
+   "faces_toward": "known_empty",
+   "camera_views": 4,
+   "uncertainty": "low",
+   "access": "overhead",
+   "viewpoint_hint_m": [
+    -12.25,
+    -17.75,
+    3.0
+   ],
+   "viewpoint_free": true,
+   "priority": 0.25,
+   "id": 112,
+   "reach": {
+    "ground": null,
+    "air": [
+     -12.25,
+     -17.75,
+     1.5
+    ],
+    "ground_coarse": [
+     -12.8,
+     -34.8,
+     13.0
+    ]
+   },
+   "assign": "air",
+   "value": 0.25
+  }
+ ],
+ "gaps": [
+  {
+   "volume_m3": 15.0,
+   "contact_m2": 14.75,
+   "centroid_m": [
+    -11.53,
+    -19.97,
+    0.33
+   ],
+   "bbox_min_m": [
+    -16.0,
+    -24.0,
+    0.0
+   ],
+   "bbox_max_m": [
+    -8.0,
+    -16.0,
+    1.5
+   ],
+   "access": "ground",
+   "rank": 0
+  },
+  {
+   "volume_m3": 10.5,
+   "contact_m2": 10.5,
+   "centroid_m": [
+    -11.2,
+    -12.8,
+    0.34
+   ],
+   "bbox_min_m": [
+    -16.0,
+    -16.0,
+    0.0
+   ],
+   "bbox_max_m": [
+    -8.0,
+    -9.5,
+    1.5
+   ],
+   "access": "ground",
+   "rank": 1
+  },
+  {
+   "volume_m3": 0.75,
+   "contact_m2": 5.5,
+   "centroid_m": [
+    -14.08,
+    -15.67,
+    0.83
+   ],
+   "bbox_min_m": [
+    -15.0,
+    -16.0,
+    0.0
+   ],
+   "bbox_max_m": [
+    -13.5,
+    -15.0,
+    2.0
+   ],
+   "access": "ground",
+   "rank": 2
+  },
+  {
+   "volume_m3": 6.12,
+   "contact_m2": 5.0,
+   "centroid_m": [
+    -17.21,
+    -18.34,
+    0.39
+   ],
+   "bbox_min_m": [
+    -19.0,
+    -20.5,
+    0.0
+   ],
+   "bbox_max_m": [
+    -16.0,
+    -16.0,
+    1.5
+   ],
+   "access": "ground",
+   "rank": 3
+  },
+  {
+   "volume_m3": 1.12,
+   "contact_m2": 3.5,
+   "centroid_m": [
+    -15.31,
+    -13.53,
+    0.53
+   ],
+   "bbox_min_m": [
+    -16.0,
+    -15.0,
+    0.0
+   ],
+   "bbox_max_m": [
+    -14.5,
+    -12.0,
+    1.5
+   ],
+   "access": "ground",
+   "rank": 4
+  },
+  {
+   "volume_m3": 0.38,
+   "contact_m2": 3.5,
+   "centroid_m": [
+    -14.25,
+    -16.25,
+    1.25
+   ],
+   "bbox_min_m": [
+    -15.0,
+    -16.5,
+    0.5
+   ],
+   "bbox_max_m": [
+    -13.5,
+    -16.0,
+    2.0
+   ],
+   "access": "ground",
+   "rank": 5
+  },
+  {
+   "volume_m3": 1.12,
+   "contact_m2": 2.25,
+   "centroid_m": [
+    -16.64,
+    -14.86,
+    0.31
+   ],
+   "bbox_min_m": [
+    -17.5,
+    -16.0,
+    0.0
+   ],
+   "bbox_max_m": [
+    -16.0,
+    -13.5,
+    1.0
+   ],
+   "access": "ground",
+   "rank": 6
+  },
+  {
+   "volume_m3": 0.12,
+   "contact_m2": 0.75,
+   "centroid_m": [
+    -14.75,
+    -17.75,
+    1.75
+   ],
+   "bbox_min_m": [
+    -15.0,
+    -18.0,
+    1.5
+   ],
+   "bbox_max_m": [
+    -14.5,
+    -17.5,
+    2.0
+   ],
+   "access": "ground",
+   "rank": 7
+  },
+  {
+   "volume_m3": 13.0,
+   "contact_m2": 0.0,
+   "centroid_m": [
+    -10.09,
+    -27.63,
+    0.25
+   ],
+   "bbox_min_m": [
+    -13.5,
+    -32.0,
+    0.0
+   ],
+   "bbox_max_m": [
+    -8.0,
+    -24.0,
+    0.5
+   ],
+   "access": "ground",
+   "rank": 8
+  },
+  {
+   "volume_m3": 13.0,
+   "contact_m2": 0.0,
+   "centroid_m": [
+    -3.97,
+    -19.83,
+    0.25
+   ],
+   "bbox_min_m": [
+    -8.0,
+    -23.0,
+    0.0
+   ],
+   "bbox_max_m": [
+    0.0,
+    -16.5,
+    0.5
+   ],
+   "access": "ground",
+   "rank": 9
+  },
+  {
+   "volume_m3": 7.75,
+   "contact_m2": 0.0,
+   "centroid_m": [
+    -6.02,
+    -34.2,
+    0.26
+   ],
+   "bbox_min_m": [
+    -8.0,
+    -36.0,
+    0.0
+   ],
+   "bbox_max_m": [
+    -3.5,
+    -32.0,
+    1.0
+   ],
+   "access": "ground",
+   "rank": 10
+  },
+  {
+   "volume_m3": 7.62,
+   "contact_m2": 0.0,
+   "centroid_m": [
+    3.33,
+    -22.45,
+    0.25
+   ],
+   "bbox_min_m": [
+    0.0,
+    -24.0,
+    0.0
+   ],
+   "bbox_max_m": [
+    8.0,
+    -20.0,
+    0.5
+   ],
+   "access": "ground",
+   "rank": 11
+  },
+  {
+   "volume_m3": 6.75,
+   "contact_m2": 0.0,
+   "centroid_m": [
+    -5.4,
+    -10.34,
+    0.26
+   ],
+   "bbox_min_m": [
+    -8.0,
+    -14.0,
+    0.0
+   ],
+   "bbox_max_m": [
+    -0.5,
+    -8.0,
+    1.0
+   ],
+   "access": "ground",
+   "rank": 12
+  },
+  {
+   "volume_m3": 6.75,
+   "contact_m2": 0.0,
+   "centroid_m": [
+    3.52,
+    -3.69,
+    0.27
+   ],
+   "bbox_min_m": [
+    0.0,
+    -7.5,
+    0.0
+   ],
+   "bbox_max_m": [
+    8.0,
+    -0.5,
+    1.0
+   ],
+   "access": "ground",
+   "rank": 13
+  },
+  {
+   "volume_m3": 5.88,
+   "contact_m2": 0.0,
+   "centroid_m": [
+    11.41,
+    -25.76,
+    0.25
+   ],
+   "bbox_min_m": [
+    8.0,
+    -28.0,
+    0.0
+   ],
+   "bbox_max_m": [
+    15.0,
+    -24.0,
+    0.5
+   ],
+   "access": "ground",
+   "rank": 14
+  },
+  {
+   "volume_m3": 4.88,
+   "contact_m2": 0.0,
+   "centroid_m": [
+    -6.89,
+    -29.69,
+    0.25
+   ],
+   "bbox_min_m": [
+    -8.0,
+    -32.0,
+    0.0
+   ],
+   "bbox_max_m": [
+    -5.0,
+    -25.5,
+    0.5
+   ],
+   "access": "ground",
+   "rank": 15
+  },
+  {
+   "volume_m3": 3.75,
+   "contact_m2": 0.0,
+   "centroid_m": [
+    -9.0,
+    -33.83,
+    0.25
+   ],
+   "bbox_min_m": [
+    -10.5,
+    -36.0,
+    0.0
+   ],
+   "bbox_max_m": [
+    -8.0,
+    -32.0,
+    0.5
+   ],
+   "access": "ground",
+   "rank": 16
+  },
+  {
+   "volume_m3": 3.62,
+   "contact_m2": 0.0,
+   "centroid_m": [
+    -2.87,
+    -6.82,
+    0.27
+   ],
+   "bbox_min_m": [
+    -6.5,
+    -8.0,
+    0.0
+   ],
+   "bbox_max_m": [
+    0.0,
+    -5.0,
+    1.0
+   ],
+   "access": "ground",
+   "rank": 17
+  },
+  {
+   "volume_m3": 2.0,
+   "contact_m2": 0.0,
+   "centroid_m": [
+    6.44,
+    -24.69,
+    0.25
+   ],
+   "bbox_min_m": [
+    3.5,
+    -26.0,
+    0.0
+   ],
+   "bbox_max_m": [
+    8.0,
+    -24.0,
+    0.5
+   ],
+   "access": "ground",
+   "rank": 18
+  },
+  {
+   "volume_m3": 1.0,
+   "contact_m2": 0.0,
+   "centroid_m": [
+    -18.75,
+    -7.12,
+    0.25
+   ],
+   "bbox_min_m": [
+    -20.0,
+    -8.0,
+    0.0
+   ],
+   "bbox_max_m": [
+    -17.5,
+    -6.0,
+    0.5
+   ],
+   "access": "ground",
+   "rank": 19
+  },
+  {
+   "volume_m3": 0.75,
+   "contact_m2": 0.0,
+   "centroid_m": [
+    -17.0,
+    -8.83,
+    0.25
+   ],
+   "bbox_min_m": [
+    -18.0,
+    -10.0,
+    0.0
+   ],
+   "bbox_max_m": [
+    -16.0,
+    -8.0,
+    0.5
+   ],
+   "access": "ground",
+   "rank": 20
+  },
+  {
+   "volume_m3": 0.75,
+   "contact_m2": 0.0,
+   "centroid_m": [
+    -17.08,
+    -11.0,
+    0.25
+   ],
+   "bbox_min_m": [
+    -18.5,
+    -12.5,
+    0.0
+   ],
+   "bbox_max_m": [
+    -16.0,
+    -9.5,
+    0.5
+   ],
+   "access": "ground",
+   "rank": 21
+  },
+  {
+   "volume_m3": 0.5,
+   "contact_m2": 0.0,
+   "centroid_m": [
+    8.75,
+    -23.62,
+    0.25
+   ],
+   "bbox_min_m": [
+    8.0,
+    -24.0,
+    0.0
+   ],
+   "bbox_max_m": [
+    10.0,
+    -23.0,
+    0.5
+   ],
+   "access": "ground",
+   "rank": 22
+  }
+ ],
+ "value_by_assign": {
+  "ground": 59.94,
+  "air": 37.47,
+  "explore": 13.51
+ },
+ "params": {
+  "ground_range_m": [
+   1.0,
+   2.0,
+   4.0,
+   6.0,
+   8.0,
+   10.0
+  ],
+  "air_range_m": [
+   1.0,
+   2.0,
+   3.0
+  ],
+  "reach_max_incidence_deg": 60.0,
+  "ground_sensor_z_m": [
+   [
+    0.85,
+    1.15
+   ],
+   [
+    6.85,
+    7.15
+   ],
+   [
+    12.85,
+    13.15
+   ]
+  ],
+  "deck_depth_m": 1.95,
+  "air_min_z_m": 0.8,
+  "clearance_m": 0.5,
+  "ground_coarse": {
+   "max_m": 30.0,
+   "max_incidence_deg": 80.0,
+   "stations": "decks at (7.0, 13.0) m, every 2.0 m, 1.2 m from the wall"
+  },
+  "value": "area_m2 x 1.5 if uncertainty is high, else area_m2",
+  "gap_tile_m": 8.0,
+  "patch_bin_m": 2.0,
+  "standoff_m": 2.5,
+  "ground_reach_z_m": 2.5
+ }
+}

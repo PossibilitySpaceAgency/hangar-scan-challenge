@@ -1,0 +1,296 @@
+# GMR Hangar Scan Challenge — site digest
+
+Read from the logged-in site at about 19:00 PT on 2026-12-16. Claude restructured and paraphrased it for LLM use, so this is not GMR's wording. Where exact wording matters, open the source URL given for each section. The site is gated: keep this out of the public repo and the hosted demo.
+
+## Brief — https://gmr-hack-26.vercel.app/
+
+**Task.** Design an autonomous system that gets maximum scan coverage of one object in a large hangar. Any hardware type is allowed: drones, humanoids, quadrupeds, arms on rails, gantries or fixed cameras. Every component must be a real commercial product.
+
+**Coverage.** The required coverage explicitly includes small gaps, undersides and surfaces hidden by hangar structure. The object, its position and its orientation are unknown before each test, so the system must search the volume to find it.
+
+**Workspace.**
+- Clear floor 80 × 72 m. Height 24 m at the eaves and 31 m at the ridge.
+- The hangar STL is the map.
+- Nothing may move through the hangar geometry.
+- Cameras or structures may be installed at any feasible location.
+
+**Contents.**
+- Each test has one object, anywhere from a small part to a large structure. Its position and orientation vary between tests.
+- All surfaces are plain and matte.
+- Fiducials, pillars and support structures may be added, and each goes in the BOM.
+
+**Out of scope.** Sanding and other surface processes. Manipulation may only move sensors, for example to see into a blind spot. The object must not be moved or flipped.
+
+**Inputs and outputs.**
+- The simulator builds the scene from two inputs: the hangar STL and one object STL.
+- At test time the system may read only the hangar STL.
+- The output is one stitched PLY of the object in the hangar, in a single world frame.
+
+**Instant disqualification.** Reading the object STL at test time, or making points from it.
+
+**Judging.**
+- 10 objects, one per test: 5 run through the shareable link and 5 locally from the GitHub repo.
+- Top submissions also get their simulation rebuilt from the repo.
+- The two STLs provided are the hangar (Environment page) and a Boeing 787-10 (Sample Submission page). They are free to use in development. Test objects are not published.
+
+### Rules, condensed
+
+1. **Real hardware only.** Every robot, platform and sensor must be a commercial product. Examples: FANUC, ABB or Yaskawa arms; commercial drones, quadrupeds and humanoids; off-the-shelf depth cameras, lidars and structured-light scanners.
+2. **Real specifications.** Model each sensor's actual FoV, range, resolution and noise, not an ideal version. Model each robot's and drone's actual reach, payload, joint limits, speeds and accelerations. Submit a sensor config file with these values and a datasheet link for each sensor.
+3. **Real batteries.** Model the actual battery life and charge time of every battery-powered robot, drone and sensor.
+4. **At most 20 perception sensors,** fixed and mobile combined. One commercial product counts as one sensor, even if it contains several cameras.
+5. **Any combination of platforms** may be used.
+6. **Any simulator:** MuJoCo, Isaac Sim, Gazebo or another. It must run behind the shareable link, and the repo must also run the full simulation locally.
+7. **No STL shortcuts.** At test time only the hangar STL may be read. Every point must come from a simulated sensor measurement. Breaking this disqualifies immediately.
+8. **No ground-truth positions.** Estimate every robot and sensor position with realistic sensors (SLAM, fiducials, odometry with noise) and stitch with those estimates.
+9. **You stitch the cloud.** Registering and merging the scans is part of the work.
+10. **Fully autonomous,** from STL upload to PLY. No manual control and no per-object settings.
+11. **Don't touch the object.** Never move or flip it; manipulation is for sensors only. A collision with the object is penalised.
+12. **Code review.** Judges review the full codebase. If STL geometry replaced the search, the entry is disqualified immediately. Don't share code with other participants; submissions are compared for duplicate code.
+13. **Priced BOM.** Include every robot, platform, sensor and added structure (gantries, rails, pillars, mounts). Structures may have tentative estimates. Each premium item needs a justification weighing cost against benefit.
+14. **AI tools are permitted,** but not supplied or paid for.
+15. **Open services are permitted:** open-source libraries, public APIs, web hosts, serverless and edge platforms, cloud GPU and compute, managed databases and object storage.
+16. **Show the real system.** Use real product models (URDF or equivalent), not spheres or boxes. Show robot joint movement, drone flight, mobile-robot paths, each sensor's FoV and each fiducial's position. A low frame rate is acceptable.
+17. **Collision detection.** Detect every collision between the system and the object, the hangar or another robot. Show it in the simulation and log it. Passing through the object or a wall with no result is not acceptable.
+
+### Score
+
+| Criterion | Weight |
+|---|---:|
+| Point cloud coverage | 30% |
+| Creative hardware and sensor use | 25% |
+| Time to full scan | 20% |
+| Output quality | 10% |
+| Solution presentation | 15% |
+
+Cost-effectiveness of the hardware is also considered.
+
+**Coverage rule as stated in the brief:**
+- A surface point is covered when some cloud point lies within 3 mm of it.
+- Points more than 100 mm from the ground-truth surface are not used.
+- Points 3–100 mm away do not cover anything, but they are included in the RMS point error.
+
+The brief also lists these judge checks:
+- Use realistic sensor tolerances, not datasheet best-case values.
+- Clouds from different platforms must align, for example a drone and a ground robot in one scene.
+- Plan paths through geometry the system has not seen, as SLAM does in an unmapped space.
+- The system must work with unseen test objects and changing layouts.
+- BOM prices may be reasonable estimates, including secondhand, but each needs a source.
+
+### Submission at hour 48
+
+1. **BOM PDF.** Make, model, price estimate and price source for every robot, platform and sensor, plus tentative estimates for added structures.
+2. **Premium-hardware cost justifications** in the BOM's Notes column, not in a separate file.
+3. **Sensor config file in the repo:** FoV, range, resolution and noise, with a datasheet link, for each sensor.
+4. **GitHub repo** with the full codebase and instructions to run the full simulation locally. The local run must produce the stitched PLY.
+5. **Functional simulation at a shareable link:**
+   - Judges upload an STL and download the resulting PLY.
+   - The link stays live for 120 hours after submission.
+   - It runs in one of two modes: background (sends a report by email or as a download when complete) or live (with a fast-forward control).
+   - It shows real product models with joint movement, paths, FoVs and fiducials (Rule 16).
+   - It detects, shows and logs collisions (Rule 17).
+6. **Short system write-up** at the end of the BOM PDF: architecture, scan strategy, position estimation method, and registration and merge method.
+7. **Optional:** a demo video or recorded run.
+
+## Environment — https://gmr-hack-26.vercel.app/environment
+
+The page title calls it an aircraft hangar sized for a Boeing 787. Units are metres with z up. The interior floor is at z = 0. The hangar is centred on the origin, with its length along x and width along y.
+
+| Element | Geometry |
+|---|---|
+| Shell | Clear floor 80 × 72 m; 24 m to the eaves, 31 m to the ridge. Walls, floor and roof are 0.5 m thick. Fully closed, with no door |
+| Roof | Gable with the ridge along x; 7 m rise (about 11°) draining to both long sides |
+| Catwalks | Two levels around the full inner perimeter, deck tops at 6 m and 12 m. Decks 1.5 m wide and 0.15 m thick. Guardrails 1.1 m tall with posts at most 1.5 m apart, each with a top rail, mid rail and toe board |
+| Crane runways | Two I-beams, one along each long wall: 0.9 m deep with 0.4 m flanges, underside at 20 m. Wall brackets about every 8 m |
+| Crane bridge | Double girder (two 1.2 m I-beams) on end trucks, parked at x = −12 m. Trolley at y = 6 m. Hook block hangs down to 19.5 m |
+| Aircraft fit | A 787-10 (68.3 m long, 60.1 m span, 17.0 m tall) has at least 1 m clearance to all structures. Catwalk edges are about 4.3 m past the nose and tail and 4.4 m past the wingtips. The crane hook is 2.5 m above the tail |
+| Mesh | The page says 35,794 triangles in one watertight, hollow solid, with no hidden internal faces |
+
+The page viewer draws the 787 envelope as a 68.3 × 60.1 × 17.0 m box centred at the origin on the floor; this comes from the inline script.
+
+**Downloaded file:** `assets/Hangar_model.stl`, binary, header 34,156 triangles, 1,707,884 bytes (consistent with the header). Bounds x ±40.5, y ±36.5, z −0.5 to 31.509. The triangle count differs from the page's 35,794; see Discrepancies.
+
+## Sample submission — https://gmr-hack-26.vercel.app/sample-submission
+
+**Hardware.**
+- A Slip Robotics SlipBot carries a FANUC arm on a 4 m linear track, with a Zivid 2+ LR110 for the lower and side surfaces.
+- An LMI Gocator 2490-2 line profiler rides on a sensor head below the existing overhead crane, for the upper surfaces.
+
+**Playback.** The page offers speeds from 25× to 500×, views (reset, below the wing, top), and layers (aircraft, cloud, coverage heatmap, hangar cutaway, robots, paths). It shows a per-event log. The run is 05:11:47 simulated time with 422 captures.
+
+**BOM assumptions and exclusions:**
+- The crane already exists and is not priced. Only the additions are: a re-reeving kit, position sensors, the sensor head and a post-modification load test by the crane's service provider.
+- Excluded: facility power, charging outlets, transport, import duties, sales tax and integration labour. GMR's rough figure for labour is 400–1,000 h at $150/h, or $60k–$150k.
+- EUR converted at 1.1127 USD per EUR (ECB reference rate, 11 Nov 2026).
+- Two or more prices on a line set its low and high values. A single-distributor price gets ±15%. Prices from a search-indexed list that now asks for a quote get ±20%; these are the Gocator 2490-2 and the Zivid LR110 (priced from its sister model, the M130).
+- Lines labelled estimate or quote required explain their basis. Fabricated parts are priced as materials plus outside fabrication.
+- Technical assumption 1: the arm, track and controller run on an onboard battery and 3-phase inverter, averaging about 3 kW over a 2 h scan, with more than twice that energy installed. Measure the real use.
+- Technical assumption 2: there is no tip-over analysis of the platform with the arm extended sideways, so track speed is capped at 1 m/s.
+- Safety: FANUC DCS position and speed limits; two safety laser scanners; a wireless stop; four deck e-stops; the SlipBot's own obstacle detection.
+- Sensor and robot values come from datasheets and catalogues where possible. Some come from vendor pages or distributor listings, and GMR calculated or estimated the rest (for example the Gocator fan angle and the platform speed).
+
+**Score card.** GMR labels it illustrative: weights as in the brief, and none of the values is a judged result.
+
+| Criterion | Points | Measured | GMR note, condensed |
+|---|---:|---|---|
+| Coverage | 3.3 / 30 | 10.9% of the surface within 100 mm; 0.13% within 3 mm | The page says points beyond 3 mm do not cover in the challenge score, yet the points equal 30 × 10.9%. Zivid alone 0.0%, Gocator alone 10.8%. Wheel wells, nacelle interiors and landing gear were not planned |
+| Creative hardware | 18.8 / 25 | 2 scan sensors on 2 systems; USD 335,595 (range 216,156–525,546), crane excluded | Credit for reusing the existing crane instead of a drone or gantry, and for a profiler above plus structured light below. Marked down because the ground system is most of the cost, and for the unplanned gear, wells and nacelles |
+| Time to full scan | 5.0 / 20 | Full coverage not reached; 5.20 h simulated for 10.9% | Parallel systems are right, but the run stops far short of full coverage, so it has no time to full scan. 54 platform stations, 83 Zivid captures, 159 crane passes, about 2 percentage points per simulated hour |
+| Output quality | 7.0 / 10 | Alignment RMS 20.1 mm from odometry, 20.8 mm after ICP; 297,459 points on a 3 cm voxel grid, median spacing 20 mm | Pose-regularised point-to-plane ICP per block, then voxel downsampling. ICP registered 6 of 64 blocks. A floor plane fit, a workspace crop and removal of 3,085 statistical outliers |
+| Presentation | 10.5 / 15 | Playback, coverage heatmap, region breakdown, BOM, write-up, downloads | Marked down for no demo video, and because STL upload is off for a precomputed sample |
+| Total | 44.6 / 100 | | |
+
+**Registration.**
+- Each platform station and each crane pass is one block.
+- Each block starts at the pose the robot estimates. The platform uses odometry and localisation. The crane head uses the crane's laser distance sensors, hoist encoder and head IMU.
+- Each block is then registered onto the cloud with point-to-plane ICP, regularised by the stated pose uncertainty. Directions the geometry cannot constrain keep their odometry value.
+- After the run, a joint adjustment combines pairwise point-to-plane residuals, the published floor plane and each block's pose prior.
+- Registration happens before floor removal, so the floor helps set height, roll and pitch.
+
+**Simulated pose noise, as a "realistic" reference:**
+
+| Platform | σ |
+|---|---|
+| Ground platform, per station | 15 mm x and y, 2 mm z, 0.2° yaw, 0.02° roll and pitch |
+| Crane sensor head, per pass | 5 mm x and y, 3 mm z, 0.2° roll and pitch, 1.0° heading, plus 2 mm sway |
+
+**Alignment error against ground truth:** 20.1 mm RMS before refinement, 20.8 mm after.
+
+**Planner world model.**
+- 15 cm occupancy voxels, built only from sensed points; unknown space is treated as occupied.
+- Free space comes from four sources:
+  - each ray with a return, up to just before the hit;
+  - each no-return ray over the working range, but only where the near dead zone is already free and never past a neighbouring ray's return;
+  - the published crane keep-clear band, z ≥ 18 m;
+  - the ground system's staging bay.
+
+**Truth-side audit.** Every trajectory key, and the midpoint between keys, is checked against the ground-truth meshes. This covers the robot parts, sensor head, Gocator and hoist cables; wheel-to-floor contact is ignored. Minimum clearance 0.35 m, 0 collisions.
+
+**Coverage by region** (the sample run, within 100 mm). Only aircraft surfaces count, not the floor or walls.
+
+| Region | Covered | Area m² |
+|---|---:|---:|
+| Fuselage, upper | 41.3% | 554 |
+| Fuselage, lower | 0.2% | 546 |
+| Left wing, upper | 0.0% | 138 |
+| Left wing, lower | 0.0% | 131 |
+| Right wing, upper | 0.0% | 138 |
+| Right wing, lower | 0.0% | 131 |
+| Horizontal tail, upper | 0.0% | 66 |
+| Horizontal tail, lower | 0.0% | 66 |
+| Fin | 1.0% | 94 |
+| Left nacelle | 0.0% | 93 |
+| Right nacelle | 0.0% | 93 |
+| Pylons | 0.0% | 16 |
+| Nose gear | 0.0% | 7 |
+| Main gear | 0.0% | 54 |
+| **Total** | 10.9% | 2,127 (sum) |
+
+Derived from the table:
+- Downward-facing regions (fuselage lower, both wing lowers, tail lower) total 874 m², or 41% of the area.
+- Nacelles, pylons and gear total 263 m², or 12%.
+- Upper regions plus the fin total 990 m², or 47%.
+
+**Downloads.**
+- Input: `b787_10.stl`, binary, 107,074 triangles, 5.4 MB. It is approximate geometry built from Boeing's public airport-planning dimensions.
+- Output: `scan.ply`, binary, 297,459 points with a per-point sensor tag, 3.9 MB.
+- Upload is disabled on this sample page because the run is precomputed.
+- The sample used the truth STL only for the raycaster and the post-run score.
+
+## FAQ — https://gmr-hack-26.vercel.app/ask-questions
+
+The FAQ details Rules 16 and 17. A simulation that lacks these items is incomplete.
+
+- **Real models.** Every robot, drone, platform and sensor uses a real-product model: URDF, MJCF or USD, with real shape, links and joints. No primitives. The reviewer must be able to tell which product each model is and how it moves.
+- **Humanoids and quadrupeds** must show leg and arm movement as they walk; no sliding. The same applies to the joints of arms, rovers, gantries and pan-tilt mounts, kept within the real product's limits and speeds.
+- **Drones** follow their full flight path with real roll, pitch and yaw, including take-offs, landings and returns to the charger. Spinning propellers are optional.
+- **Trajectories.** Every mobile robot, drone and mobile sensor shows its path as a 3D line, plus the planned path if one exists. A reviewer must be able to follow each robot from start to end.
+- **Sensors and fiducials.** Every sensor, fixed or mobile, appears as the real product at its real mount, with its FoV shown while it records (a frustum or cone is fine). Fixed lidars, fixed scanners, external cameras and every fiducial must appear. All must agree with the sensor config and the BOM.
+- **Low frame rate** is fine, and so is low-rate pose playback, as long as a reviewer can follow the motion. Time to full scan must still come from real speeds.
+- **Collisions.** Detect contact between any part of the system and the object, the hangar or another robot. Show it in 3D when it happens, and log the time and the parts involved. Object collisions are penalised.
+- **The simulator may use the object STL** to build the scene, generate sensor data and detect collisions. The planner, registration and point-cloud code must not read it, and code review checks that boundary.
+- **Planned contact is not a collision.** A crawler driving on the object's surface is the example given. Unplanned contact, such as a crawler body hitting the object or a robot falling on it, is a collision. The write-up must identify the parts that touch the object by plan. The object must not be moved or flipped.
+- **The 20-sensor limit.** One commercial product counts as one sensor; built-in IMU, GPS or cameras don't add to the count. Fixed survey markers (fiducials, survey targets) are not sensors, but they must still be shown.
+- **Time scoring.** Time is compared with other entries and with GMR's internal baselines, and also against cost, for example the ratio of system cost to scan time. There is no published formula. A long scan can still score well with creative hardware, so the write-up should justify the hardware and the scan plan.
+
+There is a question form with categories Hardware, Logistics and Other, up to 1,000 words. It has not been used.
+
+## Results — https://gmr-hack-26.vercel.app/results
+
+Eight submissions were judged. Coverage on this page is the share of ground-truth surface with a point within 100 mm. Accuracy is the RMS distance from the points to the surface, ignoring points beyond 100 mm.
+
+| Metric | Mean | SD |
+|---|---:|---:|
+| Time to full scan (n = 6) | 48.1 min | 39.1 min |
+| Coverage, 100 mm (n = 8) | 73.8% | 31.7% |
+| RMS (n = 8) | 8.2 mm | 9.6 mm |
+| Hardware cost (n = 8) | $574,813 | $223,085 |
+
+| Entry | Cost | Time to full scan (min) | Coverage (100 mm) | RMS | Coverage/accuracy ratio |
+|---|---:|---:|---:|---:|---:|
+| S-01 | $697,252 | 55.3 | 91.7% | 27.9 mm | 3.29 %/mm |
+| S-02 | $375,704 | 89.8 | 26.7% | 8.4 mm | 3.20 %/mm |
+| S-03 | $976,998 | n/a | 20.4% | 5.1 mm | 4.00 %/mm |
+| S-04 | $425,892 | 16.2 | 86.2% | 17.2 mm | 5.01 %/mm |
+| S-05 | $510,583 | 17.5 | 95.8% | 1.6 mm | 58.77 %/mm |
+| S-06 | $780,973 | n/a | 97.2% | 2.5 mm | 38.58 %/mm |
+| S-07 | $336,663 | 11.3 | 95.3% | 1.8 mm | 52.67 %/mm |
+| S-08 | $494,435 | 98.7 | 77.3% | 0.9 mm | 86.89 %/mm |
+
+n/a means the judges did not accept that part of the submission; no reason is given. The page shows no date. design.md's "as of December 9" is from Corey's notes.
+
+## Upload Submissions — https://gmr-hack-26.vercel.app/submit
+
+**Checklist.** Six required items plus the optional video, matching the brief's list. Checklist ticks are stored only in the local browser.
+
+**Form fields:**
+- GitHub repository URL (required).
+- Simulation website link (required).
+- BOM: either a PDF upload (PDF only, 10 MB maximum) or a link to the PDF in the repo.
+- Demo video: none, a link, or an upload (mp4, m4v, mov or webm).
+- Full name and email (required).
+- Optional: portfolio, LinkedIn, X, GitHub profile and a resume (PDF, 5 MB maximum).
+
+Nothing on this page has been touched.
+
+## Discrepancies to resolve
+
+1. **Coverage threshold.** The brief and the sample page both say only points within 3 mm cover in the challenge score. The results page reports coverage at 100 mm, and the sample's illustrative card computes its points at 100 mm. Ask GMR which threshold sets the 30 points; sending the question is Corey's call.
+2. **Hangar triangle count.** The page says 35,794; the downloaded file's header says 34,156, and its size matches the header. This is probably a stale page figure or a different export. Check before relying on it, for example in a test.
+3. **Crane keep-clear band.** The sample page cites a "published" band at z ≥ 18 m. The sample BOM PDF shows the published keep-clear zones are the sample's own design: the ground system stays below 5.3 m, the sensor head above 6.0 m, and both plan only through sensed-free space. Its crop also uses "below 18 m". The environment page gives only the hook at 19.5 m, 2.5 m above the 787 tail. No keep-clear height is guaranteed for unknown test objects; ask GMR if one matters.
+
+## Sample BOM PDF — `assets/sample-bom.pdf` (7 pages, dated 2026-11-20)
+
+**Format to copy.**
+- Header boxes: point estimate, range, line count, and lines with no public price ("19 lines, 77% of the value").
+- Columns: Item, Make and model, Qty, Unit price (with range), Extended, Basis (list, distributor, secondhand, estimate, quote required), Source (domain link) and Notes. Premium items open their note with "Justification:", followed by "Price:".
+- Groups, each with a subtotal and range: Ground system $249,830; Crane system $37,811; Compute and networking $6,884; Safety and calibration $18,070; Integration and fabrication $23,000. Total $335,595, range $216,156 to $525,546.
+- Then Assumptions and exclusions (scope, prices and ranges, technical assumptions, exclusions, exchange-rate source), then a system write-up: architecture, scan strategy, position estimation, registration and merging.
+
+**Notable lines.**
+- SlipBot, $150k placeholder: quote required, about 45% of the total.
+- FANUC M-710iC/20L, used, $42.5k; Güdel 4 m track, about $8k/m.
+- Zivid 2+ LR110, $13.9k: about 1.09 × 0.85 m capture at 1.1 m, 0.26 mm precision.
+- Gocator 2490-2, $14.3k: 2.0 m line, 1,920 points, 370 Hz, range 0.35–1.875 m.
+- Movella MTi-630R IMU; 2 SICK DL100 for bridge and trolley position; a hoist encoder.
+- Four-fall inverted-pyramid reeving kit, $12k, so the head resists sway; crane inspection and load test, $4k.
+- Compute: Neousys Nuvo-9160GC plus an RTX 2000 Ada; Moxa Wi-Fi.
+- Safety: SICK microScan3 safety scanners, FANUC DCS option, wireless e-stop, 4 deck e-stops.
+- **Registration targets: 20 AprilTag panels on columns and floor, $400,** so both sensors tie to one frame.
+
+**Write-up facts.**
+- **Architecture.** A truth side opens the STLs, casts rays, adds pose errors, scores and audits. A pipeline side holds the map, planner, registration and cloud, and never reads STLs. One executor module imports both sides and moves data between them.
+- **Scan strategy.** One shared 15 cm occupancy map built from sensed returns only. Ground below 5.3 m, head above 6.0 m, 0.25 m margin from any space not sensed free.
+  - Crane lanes run along the hangar length, starting at the centreline, and the head descends in terraces.
+  - Ground stations are chosen by expected new surface per second, with up to 14 arm views per station.
+  - Budgets: ground 1,500 s or 60 stations; crane 14 lanes or 30,000 s.
+  - The ground system first saw the aircraft at 1,011.8 s.
+- **Position estimation.**
+  - The platform adds a new error at each stop: σ 15 mm x and y, 2 mm z, 0.2° yaw, 0.02° roll and pitch.
+  - The crane head uses DL100 lasers, the hoist encoder and the IMU, with a constant error per pass: σ 5 mm x and y, 3 mm z, 0.2° roll and pitch, 1.0° heading, plus 2 mm sway.
+  - The PDF notes that IMU heading near steel can be much worse, and that a real system gets yaw from the crane encoders and the falls.
+- **Registration.**
+  - Point-to-plane ICP per block, regularised by pose uncertainty, with robust weighting above 12 mm. A correction is kept only if residual RMS improves by at least 10% and stays within 3σ; 6 of 64 were kept.
+  - A post-run joint adjustment combines pairwise residuals, pose priors and the floor plane (platform stations only).
+  - Merging: crop to 2.2 m inside the walls and below 18 m; RANSAC floor; remove points at or below 25 mm above the floor; 3 cm voxel grid; statistical outlier removal.
+  - Alignment RMS against true poses: 20.15 mm from odometry, 20.13 mm after online ICP, 20.76 mm after the joint adjustment. Gocator alone: 13.3 mm to 15.3 mm.

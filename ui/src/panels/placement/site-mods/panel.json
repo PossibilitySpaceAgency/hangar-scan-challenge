@@ -1,0 +1,1 @@
+{"id":"placement.site-mods","title":"Site modifications","stage":"Placement","sub_stage":"site-mods","slot":"controls","order":30,"status":"fixed","expanded":true,"tooltip":"Priced changes to the hangar, always compared against a run without them (D5). Read from the installation file."}

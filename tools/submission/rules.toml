@@ -1,0 +1,291 @@
+# GMR challenge rules -> the evidence in this repo that satisfies each one.
+#
+# Only rules GMR published count (brief, rules, FAQ, submission list). Rules agents made up
+# do not belong here. Texts are short paraphrases; the source is the challenge site
+# (digest: .local/site/challenge-digest.md). Checked by tools/submission/rules_audit.py:
+# every ref must resolve, every rule needs evidence or an explicit gap.
+#
+# evidence kinds: test = "tests/file.py::test_name", contract = import-linter contract name,
+#                 file = repo path that must exist, manual = a check a person or agent does.
+# status: met | partial | gap | na. "met" needs at least one test or contract.
+# owner: the thread that closes the gap (see agents/COLLAB.md).
+
+[[rule]]
+id = "R1"
+text = "Every robot, platform and sensor is a real commercial product."
+status = "partial"
+owner = "hardware"
+evidence = [
+  { test = "tests/test_bom.py::test_catalogue_ids_unique_and_assemblies_load" },
+  { test = "tests/test_catalog.py::test_missing_values_fail_loudly" },
+  { file = "config/sensors.toml" },
+]
+gap = "Every product in the ground-drone BOM resolves to a catalog entry marked selected, including the drones' obstacle lidar the Sim flies (added 12/18). No test yet checks that every product the Sim models appears in the BOM."
+
+[[rule]]
+id = "R2"
+text = "Model real FoV, range, resolution and noise (not ideal), and real robot reach, payload, limits and speeds. Sensor config file with datasheet links."
+status = "partial"
+owner = "hardware, sim"
+evidence = [
+  { test = "tests/test_bom.py::test_sensor_config_has_rule2_fields" },
+  { test = "tests/test_scan_pipeline.py::test_rtc700_spec_from_catalog" },
+  { test = "tests/test_scan_pipeline.py::test_tls_scan_of_a_wall_is_unbiased_and_noisy" },
+]
+gap = "Derates exist for the VZ-600i, MotionCam-3D L and the cameras. VZ-600i window times and the Spirit's endurance and hover are derived or assumed, not measured. Drone obstacle avoidance is idealised (a 3D distance check that sees any wire within 20 m; the SF45/B scans one plane)."
+
+[[rule]]
+id = "R3"
+text = "Model real battery life and charge time of every battery-powered item."
+status = "partial"
+owner = "hardware, sim"
+evidence = [
+  { test = "tests/test_bom.py::test_battery_kinds_agree_with_validator" },
+  { file = "config/validate.py" },
+]
+gap = "compliance.json passes (runtime and charge time for every battery platform). Spirit endurance (38 min at 2.1 kg) is derived from payload and charge time is an assumption; Spot's payload draw is not validated. One sortie per job, so charge time sets turnaround only."
+
+[[rule]]
+id = "R4"
+text = "At most 20 perception sensors, fixed and mobile combined; one product counts as one."
+status = "met"
+owner = "hardware"
+evidence = [
+  { test = "tests/test_bom.py::test_sensor_limit_always_fails" },
+  { test = "tests/test_runs.py::test_reject_21st_installed_sensor_before_queue" },
+  { test = "tests/test_submission.py::test_tracked_sensor_config_matches_the_submission_assembly" },
+]
+gap = ""
+
+[[rule]]
+id = "R6"
+text = "The simulation runs behind a shareable link, and the repo runs the full simulation locally."
+status = "met"
+owner = "submission"
+evidence = [
+  { test = "tests/test_service.py::test_ground_drone_http_cli_parity" },
+  { test = "tests/test_service.py::test_http_upload_run_download_and_store_mirror" },
+  { file = "Dockerfile" },
+  { file = "deploy/cloudflare/wrangler.jsonc" },
+]
+gap = "Deployed at https://hangar-scan.corey-doney.workers.dev (Cloudflare Worker + Container, ground-drone pipeline; access-controlled, judges sign in with their GMR email). Residual: the live build must be redeployed from the final main and checked once signed in. CLI/HTTP parity passes (HSC_SLOW=1, 15 min)."
+
+[[rule]]
+id = "R7"
+text = "At test time only the hangar STL is read; every point comes from a simulated measurement. Breaking this disqualifies."
+status = "met"
+owner = "system, sim"
+evidence = [
+  { test = "tests/test_scan_pipeline.py::test_neutral_system_process" },
+  { contract = "System cannot read scene truth, judge or UI" },
+  { contract = "System's entry point cannot read scene truth or the orchestrator" },
+  { contract = "Firewall parts are independent bounded contexts" },
+  { test = "tests/test_system_carve.py::test_system_imports_no_truth" },
+  { test = "tests/test_system_map.py::test_firewall_rejects_truth_input_to_system" },
+  { test = "tests/test_drone_scan.py::test_observations_carry_no_truth_and_flight_is_clean" },
+]
+gap = "Met in the submitted pipeline: System runs in its own process with no truth in its folder, and the import contracts and tests show it does not import or read truth. Residual: this is separation by process and import rules, not an OS sandbox; System runs as the same user."
+
+[[rule]]
+id = "R8"
+text = "No ground-truth positions: estimate every robot and sensor pose with realistic sensors and stitch with the estimates."
+status = "met"
+owner = "system, sim"
+evidence = [
+  { test = "tests/test_system_carve.py::test_capture_drift_is_estimated_and_quarantined" },
+  { test = "tests/test_system_carve.py::test_persistent_drift_registers_instead_of_reusing_mount" },
+  { test = "tests/test_scan_pipeline.py::test_resection_recovers_pose_and_rejects_too_few" },
+  { test = "tests/test_mobile.py::test_resect_recovers_pose_and_rejects_too_few" },
+  { test = "tests/test_ground_stage.py::test_spot_x9_route_to_registered_returns" },
+  { test = "tests/test_drone_scan.py::test_tracker_and_overlap_beat_onboard_odometry" },
+]
+gap = "Met in simulation: every pose is estimated from simulated measurements (resection on surveyed targets, nav camera, ICP). Residual: survey and target matching errors need validation at a real installation."
+
+[[rule]]
+id = "R9"
+text = "We register and merge the scans ourselves."
+status = "met"
+gap = "Registration and merge are our code (resection, nav-camera fixes, overlap ICP with anchor terms, inverse-variance voxel merge). Every published result is a full joint run (README § Results); the parity test runs the joint stage end to end."
+owner = "system"
+evidence = [
+  { test = "tests/test_scan_pipeline.py::test_small_box_end_to_end" },
+  { test = "tests/test_mobile.py::test_plan_execute_fuse_round_trip" },
+  { test = "tests/test_drone_scan.py::test_fuse_drops_floor_and_writes_ply" },
+]
+
+[[rule]]
+id = "R10"
+text = "Fully autonomous from STL upload to PLY; no manual control and no per-object settings."
+status = "met"
+owner = "submission, system"
+evidence = [
+  { test = "tests/test_service.py::test_ground_drone_http_cli_parity" },
+  { test = "tests/test_service.py::test_job_runs_and_keeps_system_and_judge_apart" },
+  { manual = "rules-redteam attack 2: no parameter, threshold or branch keyed by object name, case id or path." },
+]
+gap = "Met: no per-object input exists (STL upload to PLY), and the 12/18 red-team found no case-keyed parameter, threshold or branch (agents/audits/rules-redteam-ground-drone-2026-12-18-0915.md)."
+
+[[rule]]
+id = "R11"
+text = "Never move or flip the object; manipulation moves sensors only. Collisions with the object are penalised."
+status = "partial"
+owner = "sim"
+evidence = [{ test = "tests/test_ground_drone_stage.py::test_cross_robot_flags_shared_pad_only" }, { test = "tests/test_ground_stage.py::test_low_obstacle_trips_both_contact_labels" }, { test = "tests/test_scan_pipeline.py::test_object_clearance_triggers_setup_contact" }, { test = "tests/test_scan_pipeline.py::test_collision_evidence_survives_rounds" }, { file = "src/hangar/sim/scanners/tls.py" }]
+gap = "Object contacts along every Spot and drone path, Spot's drive home included, are detected and logged (231f14f). Mast a: one logged Spot touch on a guy wire (0.9 mm). Robot bodies are swept as simple volumes, not the full product geometry."
+
+[[rule]]
+id = "R12"
+text = "Judges review the full codebase; STL geometry replacing the search disqualifies. No code shared with other participants."
+status = "met"
+owner = "all"
+evidence = [
+  { test = "tests/test_scan_pipeline.py::test_neutral_system_process" },
+  { contract = "Firewall parts are independent bounded contexts" },
+  { contract = "Service runs parts as subprocesses and imports none" },
+  { file = ".claude/agents/rules-redteam.md" },
+]
+gap = "Met: firewall contracts, the clean public export passes its own check.sh, and no code is shared with other participants."
+
+[[rule]]
+id = "R13"
+text = "Priced BOM of every robot, platform, sensor and added structure; each premium item justified cost against benefit."
+status = "met"
+owner = "hardware"
+evidence = [
+  { test = "tests/test_bom.py::test_unpriced_and_unjustified_premium_fail_only_at_submission" },
+  { test = "tests/test_bom.py::test_totals_add_up" },
+]
+gap = ""
+
+[[rule]]
+id = "R16"
+text = "Show the real system: real product models, joint movement, paths, every sensor FoV and every fiducial."
+status = "partial"
+owner = "ui, hardware"
+evidence = [{ file = "ui/README.md" }, { file = "ui/src/viewport/models/spot.js" }, { test = "tests/test_ground_drone_stage.py::test_motion_contract" }]
+gap = "The lab UI plays each run's motion.json with parametric product models (Spot with three-joint legs from the open spot_description URDF, Spirit, VZ-600i, cameras, wall targets), paths, FoVs and contacts. Not vendor CAD (compliance R16-models warns), and the hosted page has no 3D playback yet."
+
+[[rule]]
+id = "R17"
+text = "Detect every collision with the object, the hangar or another robot; show it and log it."
+status = "partial"
+owner = "sim, ui"
+evidence = [{ test = "tests/test_ground_drone_stage.py::test_cross_robot_flags_shared_pad_only" }, { test = "tests/test_drone_scan.py::test_avoidance_holds_short_of_an_unplanned_obstacle" }, { test = "tests/test_ground_stage.py::test_low_obstacle_trips_both_contact_labels" }, { test = "tests/test_scan_pipeline.py::test_object_clearance_triggers_setup_contact" }, { test = "tests/test_scan_pipeline.py::test_collision_evidence_survives_rounds" }, { file = "src/hangar/pipeline/run.py" }]
+gap = "Object, hangar, drone-to-drone and Spot-to-drone contacts are detected on the timed tracks and written to summary.collisions and motion.json; drone avoidance stops are logged too (231f14f). Bodies are simple swept volumes; the drone boom is ignored in drone-to-drone checks. The hosted page does not show them yet (R16)."
+
+[[rule]]
+id = "S1"
+text = "BOM PDF: make, model, price estimate and source for every item; tentative estimates for structures."
+status = "met"
+owner = "hardware"
+evidence = [{ test = "tests/test_bom.py::test_pdf_renders" }]
+gap = ""
+
+[[rule]]
+id = "S2"
+text = "Premium-hardware justifications in the BOM's Notes column."
+status = "met"
+owner = "hardware"
+evidence = [{ test = "tests/test_bom.py::test_unpriced_and_unjustified_premium_fail_only_at_submission" }]
+gap = ""
+
+[[rule]]
+id = "S3"
+text = "Sensor config file in the repo: FoV, range, resolution, noise and a datasheet link per sensor."
+status = "met"
+owner = "hardware, submission"
+evidence = [
+  { test = "tests/test_bom.py::test_sensor_config_has_rule2_fields" },
+  { test = "tests/test_submission.py::test_tracked_sensor_config_matches_the_submission_assembly" },
+  { file = "config/sensor-config.json" },
+]
+gap = ""
+
+[[rule]]
+id = "S4"
+text = "GitHub repo with the full codebase and instructions to run the full simulation locally, producing the stitched PLY."
+status = "met"
+owner = "submission"
+evidence = [
+  { test = "tests/test_service.py::test_fixed_tls_http_cli_parity" },
+  { test = "tests/test_service.py::test_job_runs_and_keeps_system_and_judge_apart" },
+  { file = "tools/submission/export_repo.py" },
+  { manual = "12/18: export_repo.py --check passed in a fresh export (check.sh, 287 tests), and the README scan command made cloud.ply there (small part, 64.7 % / 100 %, 2.47 mm)." },
+]
+gap = ""
+
+[[rule]]
+id = "S5"
+text = "Shareable link: upload STL, download PLY, live 120 h, background or live with fast-forward, real models, collisions shown and logged."
+status = "met"
+owner = "submission, ui"
+evidence = [
+  { test = "tests/test_service.py::test_fixed_tls_http_cli_parity" },
+  { test = "tests/test_service.py::test_http_upload_run_download_and_store_mirror" },
+  { file = "src/hangar/service/static/index.html" },
+]
+gap = "Deployed behind Cloudflare Access: upload STL, background run, download PLY, and a replay page with product models, paths, FoVs and logged contacts (src/hangar/service/static/replay). Residual: redeploy from the final main and check the replay signed in; models are parametric (R16)."
+
+[[rule]]
+id = "S6"
+text = "Short write-up at the end of the BOM PDF: architecture, scan strategy, pose estimation, registration and merging."
+status = "met"
+owner = "system, hardware"
+evidence = [
+  { test = "tests/test_bom.py::test_writeup_file_used_when_assembly_has_none" },
+  { file = "config/writeup.toml" },
+]
+gap = ""
+
+[[rule]]
+id = "S7"
+text = "Optional: demo video or recorded run."
+status = "gap"
+owner = "ui"
+evidence = [{ manual = "Record the hosted run once R16 is met." }]
+gap = "Optional."
+
+[[rule]]
+id = "B1"
+text = "Output: one stitched PLY of the object in the hangar's world frame; scored by coverage within 3 mm (brief) and 100 mm (results page) and RMS of points within 100 mm."
+status = "met"
+gap = "One stitched PLY in the hangar frame per run. Frozen results (README § Results): 15-object suite and held-out b, 0.8 to 91.6 % at 3 mm, 1.8 to 100 % at 100 mm, RMS 1.96 to 3.21 mm."
+owner = "judge"
+evidence = [
+  { test = "tests/test_service.py::test_fixed_tls_http_cli_parity" },
+  { test = "tests/test_judge_cloud.py::test_offset_cloud_covers_only_at_100mm_and_sets_rms" },
+  { test = "tests/test_judge_cloud.py::test_points_beyond_100mm_are_excluded" },
+  { test = "tests/test_judge_cloud.py::test_lost_component_is_reported" },
+]
+
+[[rule]]
+id = "B2"
+text = "Judge check: realistic sensor tolerances, not datasheet best case."
+status = "partial"
+owner = "sim"
+evidence = [{ test = "tests/test_scan_pipeline.py::test_tls_scan_of_a_wall_is_unbiased_and_noisy" }]
+gap = "Same as R2."
+
+[[rule]]
+id = "B3"
+text = "Judge check: clouds from different platforms align in one frame."
+status = "partial"
+owner = "system"
+evidence = [{ test = "tests/test_fusion_anchors.py::test_plane_terms_recover_datum" }, { test = "tests/test_fusion_tiles.py::test_weighted_provenance" }]
+gap = "Ground and drone clouds share the wall-target frame in every joint run (drone anchor terms onto Spot's cloud). Synthetic tests only; no test pins the joint alignment."
+
+[[rule]]
+id = "B4"
+text = "Judge check: plan paths through geometry the system has not seen."
+status = "partial"
+owner = "system"
+evidence = [{ test = "tests/test_drone_scan.py::test_observations_carry_no_truth_and_flight_is_clean" }, { file = "src/hangar/system/acquire/README.md" }]
+gap = "Both planners plan only through space the cameras saw empty (candidate and unresolved space is keep-out); the drones also brake on sensed obstacles. Not a SLAM map: the envelope comes from fixed cameras."
+
+[[rule]]
+id = "B5"
+text = "Judge check: works on unseen test objects and changing layouts."
+status = "partial"
+owner = "sim"
+evidence = [{ file = "config/cases.toml" }]
+gap = "Placement a is the tuning set. Held-out placement b at the frozen code: small part 82.1 % (one-drone floor), rover 71.1 %, guyed mast 87.0 % at 3 mm, 0 contacts; small-part b was opened once (2e10c31). Unseen objects: the 15-object suite includes known limits (truss bridge, crawler-transporter)."

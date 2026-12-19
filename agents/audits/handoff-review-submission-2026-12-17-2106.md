@@ -1,0 +1,31 @@
+Verdict: FAIL — submission-engineering thread, f7048c7^..dab039f (commits 0b1aab2, 039c078, 044d82a, d176d10)
+
+Reviewer: handoff-review (Claude subagent, read-only). Range and owned paths given by the caller; other threads' merged commits ignored.
+
+## Gate
+
+`uv run --locked --python /usr/bin/python3.12 sh tools/check.sh` at dab039f: **exit 0**. ruff format/check, pyright, lint-imports, arch_graph --check, system_map --check (passes now; the caller expected a pre-existing failure there, which did not occur), repo_lint 0 errors / 3 debts (none in this thread's paths), reviews 4/0 errors, pytest 178 passed, config validate warnings only.
+
+## Scope
+
+`git diff --stat f7048c7 HEAD -- <owned paths>`: 28 files, all inside the S-eng claim (`agents/COLLAB.md` line 256). Outside the owned list: `arch/hsc.architecture.*` (shared, regenerated, allowed by ledger line 22) and `src/hangar/judge/README.md` (+2 lines, Children link; `judge/` is unclaimed, ledger line 19). The pyproject change in 039c078 is exactly the `hangar.service` contract plus removal of the `judge/cloud/ply.py` per-file-ignore debt (ratchet moved the right way).
+
+## Findings
+
+| # | Finding | Location | Grade | Class | Fix |
+|---|---|---|---|---|---|
+| 1 | Clean public export ships private material. `exclude` drops only `agents/notes/LEAD-*`, the digest, the 787 and the sample BOM; every other tracked `.local/` file goes public: Corey's private working-notes request (`CLAUDE-REVIEW.md`), his personal background and walkthrough prompt (`PRIMER-PROMPT.md`), the gated-site index (`.local/site/INDEX.md`, "never copy its content"), `COLLAB.md`, `OPUS-*`, `audits/`, `research/`. Contradicts AGENTS.md (private material out of public artifacts) and D21's "clean" repo. | tools/submission/export.toml:6-17 | Observed | block | Exclude `.local/*` wholesale and re-include only `.local/site/assets/Hangar_model.stl` (or make the export an allowlist); add a test asserting no other `.local/` path is exported. |
+| 2 | `components.with_no_coverage` counts only the 50 largest components, so a lost small part (wire, bolt) beyond the top 50 is not counted, while the README promises "a count of components with no coverage at all". | src/hangar/judge/cloud/score.py:143 (README.md:25) | Observed | block | Compute the count over all `n_comp` components (e.g. `np.bincount(comp, covered_100)` vs `np.bincount(comp)` per component), keep `largest` truncated; add a test with >max_components components. |
+| 3 | Docs didn't move with code: d176d10 registered `fixed-tls`, but the module README still says "Today the only one is `held-baseline`". The contract text (README:19, contract.py:19) also says the pipeline "writes `work/scan.ply`", while `Pipeline.cloud` lets it write anywhere under `work/`. | src/hangar/service/README.md:19; src/hangar/service/contract.py:19 | Observed | block | List both pipelines (default `held-baseline`) and say the pipeline writes its PLY at `Pipeline.cloud` under `work/`. |
+| 4 | One home per fact: the hangar interior is defined twice with different values (Judge z −0.05..31.6, service z 0..31.51 plus an "outer" box). The import ban explains the duplication but not the disagreement. | src/hangar/judge/cloud/score.py:35; src/hangar/service/runner.py:31-35 | Observed | note | Use one set of numbers with a cited source (digest § Environment) in both, each pointing at the other, or have the service read it from the map file. |
+| 5 | Truth: the `fixed-tls` pipeline's `summary.json` (orchestrator's truth-side score and pose errors) is copied to the downloadable `out/run.json` and embedded in `report.json` under `pipeline_report`. Labelled, and nothing feeds back, but truth now sits in the "System side" slot. The service's validate stage also reads object geometry (bounds, area) outside sim/judge. | src/hangar/service/contract.py:172-181; src/hangar/service/runner.py:52-82, 205-212 | Inferred | note | Run `rules-redteam` on the service; consider registering only the public `run.json` for `fixed-tls` and keeping truth-side numbers in `score.json`. |
+| 6 | Store mirror fails silently: after 4 failed PUTs `Store.put` returns, so a job shows `done` locally while R2 (the only copy that outlives the container) lacks the PLY. | src/hangar/service/server.py:286-292 | Observed | note | Log the failure to `run.log`/stderr and record it in `status.json` (e.g. `error` or a `mirror_failed` list). |
+| 7 | A non-integer `Content-Length` raises `ValueError` inside `do_POST` (500 / dropped connection instead of 400). | src/hangar/service/server.py:423 | Observed | note | Wrap the `int(...)` and answer 400. |
+| 8 | Two upload caps: service 256 MiB, Worker 100 MB (`MAX_UPLOAD_MB`). README cites only the Worker's. | src/hangar/service/contract.py:118; deploy/cloudflare/wrangler.jsonc:25 | Observed | note | State in the README that the Worker cap governs hosted runs, or align the two. |
+| 9 | Manifest outputs omit `run.json` (an output in `OUTPUTS`) and list `status.json` (not a downloadable output). | src/hangar/service/README.md:9 | Observed | note | Make `outputs:` match `OUTPUTS` plus `status.json` explicitly. |
+| 10 | Image and public export carry the hangar map, a challenge download; AGENTS.md says challenge downloads stay out of images and public artifacts. Functionally needed; the exception is only argued in a comment. | Dockerfile:16; tools/submission/export.toml:8 | Inferred | note | Record the exception (ledger or design.md) and get Corey's word if it should be law. |
+| 11 | Edit outside the claim: Children link added to the unclaimed `judge/` README with no recorded consent. Harmless. | src/hangar/judge/README.md:5 | Observed | note | Note it in the handoff entry so the judge owner can acknowledge it. |
+| 12 | README § State / Run locally don't mention the end-to-end service run (`python -m hangar.service run`) or hosting status. | README.md:7-35 | Observed | note | Send H1 (README owner) a one-line State/Run-locally addition. |
+| 13 | Ledger: no S-eng handoff entry yet (claim at COLLAB.md:256 only). | agents/COLLAB.md:254-257 | Observed | note | After fixes, add the entry: who, last passing command, current failure, measured result, next experiment, and release/keep each claimed path. |
+
+Blocks: 3 (findings 1–3). Notes: 10.

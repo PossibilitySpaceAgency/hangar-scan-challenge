@@ -1,0 +1,1 @@
+{"id":"sim.faults","title":"Faults","stage":"Sim","sub_stage":"faults","slot":"sim","order":3,"status":"fixed","tooltip":"Replay a saved fault or return to its baseline. The runner generates fault suites on the CLI."}

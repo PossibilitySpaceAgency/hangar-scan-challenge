@@ -1,0 +1,16 @@
+# Lens and mode choices for catalog cameras: data for hangar.catalog.camera_optics.
+# Each [[optics]] names a product in sensors.toml and how to build an undistorted pinhole from it.
+# The model axis is cropped so its FOV never exceeds a graded FOV (the datasheet's field).
+
+[[optics]]
+id = "axis-q1809-le-41mp"
+product = "axis-q1809-le"
+mode = "41 MP"
+focal = "from-fov"
+note = "Pinhole focal reproduces the 87 deg spec HFOV at the 12 mm wide end; the 8K mode is a rescaled readout whose pixel pitch is not published, so it is not modelled."
+
+[[optics]]
+id = "lucid-trt245s-8mm"
+product = "lucid-trt245s-mc"
+focal_mm = { v = 8.0, grade = "vendor", src = "Edmund Optics #22-834 8 mm UAV lens (product page)" }
+note = "Real lens has up to 6.7 % distortion (vendor); not modelled in pass 1."

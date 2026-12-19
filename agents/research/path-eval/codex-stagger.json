@@ -1,0 +1,67 @@
+{
+ "schema": "hsc.platforms/1",
+ "comment": "Two-strip timing trial. Reserve 21.3% of 2280 s to leave 1794.36 s for flight and room for camera capture. Keep Spot on every mission, and use it alone if the aerial residual is negligible.",
+ "stations": [
+  {
+   "product": "riegl-vz-600i"
+  },
+  {
+   "product": "photoneo-motioncam3d-l"
+  },
+  {
+   "product": "lucid-trt245s-mc"
+  },
+  {
+   "product": "livox-mid-360"
+  }
+ ],
+ "ground": {
+  "platform": "G1",
+  "scanner": "vz600i",
+  "max_stations": 20,
+  "step_mrad": 0.3,
+  "budget_min": 29.95,
+  "fill": true,
+  "fill_quality_max": 0.8,
+  "fleet": {
+   "auto": true,
+   "ground_min_share": 0
+  }
+ },
+ "drone": {
+  "config": "spirit-motioncam-l",
+  "count": 2,
+  "registration": "navcam+icp",
+  "sorties": 1,
+  "reserve": 0.213,
+  "views": 1,
+  "min_capture_points": 500,
+  "home_m": [
+   36.0,
+   -32.0,
+   0.0
+  ],
+  "rth_z_m": 18.5,
+  "endurance_s": 2280.0,
+  "airframe": {
+   "radius_m": 0.4,
+   "boom_m": 0.3,
+   "standoff_m": 1.252,
+   "role": "overhead",
+   "mount_down_deg": 45.0,
+   "speed_mps": 1.0,
+   "accel_mps2": 1.0,
+   "capture_s": 1.5
+  },
+  "target_spacing_m": 0.5,
+  "scanner": {
+   "product": "photoneo-motioncam3d-l",
+   "range_opt_m": 1.252,
+   "noise_m": 0.0005,
+   "scale_sigma": 0.0016,
+   "fov_v_rad": 0.6444594220884158
+  },
+  "separation_m": 2.5,
+  "stagger_strips": true
+ }
+}

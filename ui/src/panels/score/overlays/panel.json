@@ -1,0 +1,1 @@
+{"id":"score.overlays","title":"Offline truth","stage":"Score","sub_stage":"overlays","slot":"controls","order":1,"status":"fixed","tooltip":"Judge output for inspection only. Ghost geometry is in the source frame and may differ from the simulated pose."}

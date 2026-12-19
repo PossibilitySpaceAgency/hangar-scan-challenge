@@ -1,0 +1,460 @@
+{
+ "schema": "hsc.installation/1",
+ "name": "multiview8",
+ "cameras": [
+  {
+   "id": "low--",
+   "product_id": "axis-q1809-le-41mp",
+   "intrinsics": {
+    "width_px": 7424,
+    "height_px": 4888,
+    "pixel_pitch_m": 2.315e-06,
+    "focal_m": 0.009055427674974388
+   },
+   "pose": {
+    "position": [
+     -39.65,
+     -32.5,
+     1.0
+    ],
+    "rotation": [
+     [
+      0.6339279548854203,
+      0.2931529239113205,
+      0.7156791957413825
+     ],
+     [
+      -0.7733921049602126,
+      0.24028928189452503,
+      0.5866222915912972
+     ],
+     [
+      0.0,
+      -0.9253769092693296,
+      0.3790482499512997
+     ]
+    ]
+   },
+   "mount": {
+    "kind": "low",
+    "inset_m": [
+     0.35,
+     3.5
+    ],
+    "z_m": 1.0,
+    "aim": [
+     0,
+     0,
+     22.0
+    ],
+    "check": {
+     "camera": "low--",
+     "distance_to_structure_m": 0.35,
+     "nearest_part": "walls",
+     "ok": true,
+     "flags": [
+      "clearance_and_service_access_unverified"
+     ]
+    }
+   }
+  },
+  {
+   "id": "low+-",
+   "product_id": "axis-q1809-le-41mp",
+   "intrinsics": {
+    "width_px": 7424,
+    "height_px": 4888,
+    "pixel_pitch_m": 2.315e-06,
+    "focal_m": 0.009055427674974388
+   },
+   "pose": {
+    "position": [
+     39.65,
+     -32.5,
+     1.0
+    ],
+    "rotation": [
+     [
+      0.6339279548854203,
+      -0.2931529239113205,
+      -0.7156791957413825
+     ],
+     [
+      0.7733921049602126,
+      0.24028928189452503,
+      0.5866222915912972
+     ],
+     [
+      -0.0,
+      -0.9253769092693296,
+      0.3790482499512997
+     ]
+    ]
+   },
+   "mount": {
+    "kind": "low",
+    "inset_m": [
+     0.35,
+     3.5
+    ],
+    "z_m": 1.0,
+    "aim": [
+     0,
+     0,
+     22.0
+    ],
+    "check": {
+     "camera": "low+-",
+     "distance_to_structure_m": 0.35,
+     "nearest_part": "walls",
+     "ok": true,
+     "flags": [
+      "clearance_and_service_access_unverified"
+     ]
+    }
+   }
+  },
+  {
+   "id": "low-+",
+   "product_id": "axis-q1809-le-41mp",
+   "intrinsics": {
+    "width_px": 7424,
+    "height_px": 4888,
+    "pixel_pitch_m": 2.315e-06,
+    "focal_m": 0.009055427674974388
+   },
+   "pose": {
+    "position": [
+     -39.65,
+     32.5,
+     1.0
+    ],
+    "rotation": [
+     [
+      -0.6339279548854203,
+      0.2931529239113205,
+      0.7156791957413825
+     ],
+     [
+      -0.7733921049602126,
+      -0.24028928189452503,
+      -0.5866222915912972
+     ],
+     [
+      0.0,
+      -0.9253769092693296,
+      0.3790482499512997
+     ]
+    ]
+   },
+   "mount": {
+    "kind": "low",
+    "inset_m": [
+     0.35,
+     3.5
+    ],
+    "z_m": 1.0,
+    "aim": [
+     0,
+     0,
+     22.0
+    ],
+    "check": {
+     "camera": "low-+",
+     "distance_to_structure_m": 0.35,
+     "nearest_part": "walls",
+     "ok": true,
+     "flags": [
+      "clearance_and_service_access_unverified"
+     ]
+    }
+   }
+  },
+  {
+   "id": "low++",
+   "product_id": "axis-q1809-le-41mp",
+   "intrinsics": {
+    "width_px": 7424,
+    "height_px": 4888,
+    "pixel_pitch_m": 2.315e-06,
+    "focal_m": 0.009055427674974388
+   },
+   "pose": {
+    "position": [
+     34.0,
+     35.65,
+     1.0
+    ],
+    "rotation": [
+     [
+      -0.7236550216880993,
+      -0.27063661456774857,
+      -0.6348852120193891
+     ],
+     [
+      0.6901618720167007,
+      -0.28377045027471276,
+      -0.6656958178968005
+     ],
+     [
+      0.0,
+      -0.9199076879808077,
+      0.39213498389432855
+     ]
+    ]
+   },
+   "mount": {
+    "kind": "low",
+    "inset_m": [
+     6.0,
+     0.35
+    ],
+    "z_m": 1.0,
+    "aim": [
+     0,
+     0,
+     22.0
+    ],
+    "check": {
+     "camera": "low++",
+     "distance_to_structure_m": 0.35,
+     "nearest_part": "walls",
+     "ok": true,
+     "flags": [
+      "clearance_and_service_access_unverified"
+     ]
+    }
+   }
+  },
+  {
+   "id": "roof--",
+   "product_id": "lucid-trt245s-8mm",
+   "intrinsics": {
+    "width_px": 5320,
+    "height_px": 4400,
+    "pixel_pitch_m": 2.74e-06,
+    "focal_m": 0.008
+   },
+   "pose": {
+    "position": [
+     -30.0,
+     -22.0,
+     26.322222222222223
+    ],
+    "rotation": [
+     [
+      0.7071067811865476,
+      -0.48172379875203736,
+      0.517631318329858
+     ],
+     [
+      -0.7071067811865476,
+      -0.48172379875203736,
+      0.517631318329858
+     ],
+     [
+      0.0,
+      -0.7320412306911501,
+      -0.6812603295130186
+     ]
+    ]
+   },
+   "mount": {
+    "kind": "roof",
+    "xy_m": [
+     -30.0,
+     -22.0
+    ],
+    "tilt_m": -20.0,
+    "aim": [
+     -10.0,
+     -2.0,
+     0.0
+    ],
+    "check": {
+     "camera": "roof--",
+     "distance_to_structure_m": 0.393,
+     "nearest_part": "roof",
+     "ok": true,
+     "flags": [
+      "clearance_and_service_access_unverified"
+     ]
+    }
+   }
+  },
+  {
+   "id": "roof+-",
+   "product_id": "lucid-trt245s-8mm",
+   "intrinsics": {
+    "width_px": 5320,
+    "height_px": 4400,
+    "pixel_pitch_m": 2.74e-06,
+    "focal_m": 0.008
+   },
+   "pose": {
+    "position": [
+     30.0,
+     -22.0,
+     26.322222222222223
+    ],
+    "rotation": [
+     [
+      0.7071067811865476,
+      0.48172379875203736,
+      -0.517631318329858
+     ],
+     [
+      0.7071067811865476,
+      -0.48172379875203736,
+      0.517631318329858
+     ],
+     [
+      -0.0,
+      -0.7320412306911501,
+      -0.6812603295130186
+     ]
+    ]
+   },
+   "mount": {
+    "kind": "roof",
+    "xy_m": [
+     30.0,
+     -22.0
+    ],
+    "tilt_m": -20.0,
+    "aim": [
+     10.0,
+     -2.0,
+     0.0
+    ],
+    "check": {
+     "camera": "roof+-",
+     "distance_to_structure_m": 0.393,
+     "nearest_part": "roof",
+     "ok": true,
+     "flags": [
+      "clearance_and_service_access_unverified"
+     ]
+    }
+   }
+  },
+  {
+   "id": "roof-+",
+   "product_id": "lucid-trt245s-8mm",
+   "intrinsics": {
+    "width_px": 5320,
+    "height_px": 4400,
+    "pixel_pitch_m": 2.74e-06,
+    "focal_m": 0.008
+   },
+   "pose": {
+    "position": [
+     -30.0,
+     22.0,
+     26.322222222222223
+    ],
+    "rotation": [
+     [
+      -0.7071067811865476,
+      -0.48172379875203736,
+      0.517631318329858
+     ],
+     [
+      -0.7071067811865476,
+      0.48172379875203736,
+      -0.517631318329858
+     ],
+     [
+      0.0,
+      -0.7320412306911501,
+      -0.6812603295130186
+     ]
+    ]
+   },
+   "mount": {
+    "kind": "roof",
+    "xy_m": [
+     -30.0,
+     22.0
+    ],
+    "tilt_m": -20.0,
+    "aim": [
+     -10.0,
+     2.0,
+     0.0
+    ],
+    "check": {
+     "camera": "roof-+",
+     "distance_to_structure_m": 0.393,
+     "nearest_part": "roof",
+     "ok": true,
+     "flags": [
+      "clearance_and_service_access_unverified"
+     ]
+    }
+   }
+  },
+  {
+   "id": "roof++",
+   "product_id": "lucid-trt245s-8mm",
+   "intrinsics": {
+    "width_px": 5320,
+    "height_px": 4400,
+    "pixel_pitch_m": 2.74e-06,
+    "focal_m": 0.008
+   },
+   "pose": {
+    "position": [
+     30.0,
+     22.0,
+     26.322222222222223
+    ],
+    "rotation": [
+     [
+      -0.7071067811865476,
+      0.48172379875203736,
+      -0.517631318329858
+     ],
+     [
+      0.7071067811865476,
+      0.48172379875203736,
+      -0.517631318329858
+     ],
+     [
+      0.0,
+      -0.7320412306911501,
+      -0.6812603295130186
+     ]
+    ]
+   },
+   "mount": {
+    "kind": "roof",
+    "xy_m": [
+     30.0,
+     22.0
+    ],
+    "tilt_m": -20.0,
+    "aim": [
+     10.0,
+     2.0,
+     0.0
+    ],
+    "check": {
+     "camera": "roof++",
+     "distance_to_structure_m": 0.393,
+     "nearest_part": "roof",
+     "ok": true,
+     "flags": [
+      "clearance_and_service_access_unverified"
+     ]
+    }
+   }
+  }
+ ],
+ "crane_x_m": -12.0,
+ "site_modifications": [],
+ "bom": [],
+ "provenance": {
+  "tool": "tools/layout_search.py"
+ }
+}

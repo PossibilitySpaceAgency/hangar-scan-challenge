@@ -1,0 +1,54 @@
+{
+ "schema": "hsc.envelope_score/2",
+ "metric_version": "envelope/2",
+ "threshold_version": "envelope/1",
+ "thresholds": {
+  "retain_min": 0.999,
+  "open_max_exclusive": 0.5,
+  "candidate_min": 0.5
+ },
+ "volumes_m3": {
+  "excluded": 20622.375,
+  "ruled_out": 144525.875,
+  "candidate": 4929.625,
+  "unresolved": 8482.125
+ },
+ "search_volume_m3": 157937.625,
+ "open_fraction": 0.0849180174768362,
+ "regions": 94,
+ "recovery_reason": null,
+ "sampling": {
+  "samples": 50000,
+  "seed": 3831650445
+ },
+ "components": [
+  {
+   "component": 0,
+   "samples": 50000,
+   "retained": 1.0,
+   "pass": true
+  }
+ ],
+ "thin_features": {},
+ "surface_share": {
+  "candidate": 1.0,
+  "unresolved": 0.0,
+  "ruled_out": 0.0,
+  "excluded": 0.0,
+  "outside_grid": 0.0
+ },
+ "surface_below_floor": 0.0,
+ "surface_retained": 1.0,
+ "true_cells": 8105,
+ "candidate_precision": 0.20551766107969674,
+ "candidate_to_surface_cells": 4.865761875385564,
+ "regions_touching_object": 1,
+ "checks": {
+  "E3_surface_retained": true,
+  "E5_useful": true
+ },
+ "timing_s": {
+  "sim": 1.5,
+  "system": 17.9
+ }
+}

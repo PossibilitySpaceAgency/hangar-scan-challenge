@@ -1,0 +1,1 @@
+{"id":"sim.crane","title":"Crane","stage":"Sim","sub_stage":"crane","slot":"sim","order":4,"status":"fixed","tooltip":"Compare empty-room crane sweeps with recorded telemetry. Run uses the installation crane position."}

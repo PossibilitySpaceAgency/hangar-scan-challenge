@@ -1,0 +1,16 @@
+{
+  "schema": "hsc.revision/1",
+  "revision_id": "ac6e42fafd81d3276c87b92927cf70d9ecbbc9ccd2256333864d16fc573c6f3a",
+  "inputs": {
+    "map": "33dffa18ca3f56970d9625f0fdb3ab997a1aa5f36539fbb93c76059c850717bb",
+    "installation": "f1fc47b9bda72189f785368f265c9e4ccf0470ce400be761ca50c93c5004918a",
+    "catalog": "12ea5e22b2603f39d9541c790c8c28f30d35adf7df422773762948cfaae4b4a5",
+    "stage_config": "fef3eaa7e9e50ba059c2210017171a088ec6309ca9af916266d28ea99138ef15",
+    "method": "12f3c6c9d85294863df47508b4e53c504d212504bc2e2438a836feb18101e404",
+    "seed": 7,
+    "spacing_mm": 12.0,
+    "downsample": 8,
+    "pipeline": "fixed-tls",
+    "code": "fixture-1"
+  }
+}

@@ -1,0 +1,418 @@
+# Blueprint story: the curated narrative behind arch/system-map.html (Story and Decisions tabs).
+#
+# Status: convention (owner: whoever holds tools/system_map.* in agents/COLLAB.md). Nothing here is law;
+# law is only a quoted row in docs/design.md § Decisions, which the generator reads directly.
+# Numbers are copied from the source each row names, with its commit or section; when a source changes,
+# update the row here and run `python tools/system_map.py`. The generator fails if a row names an
+# unknown plan id (agents/plan/workflow.csv), module id (manifests) or decision id (design.md).
+#
+# Results come from README.md § Results, decisions from docs/design.md § Decisions: not copied here.
+
+[story]
+title = "One point cloud of an unknown object"
+pitch = "Eight cameras locate the object. Spot scans low surfaces. Up to two drones target gaps in Spot’s plan. Surveyed wall targets align the simulated measurements in one PLY."
+# The assembly line (sensor count and price) is read from README.md § The system, so it never goes stale.
+constraints = ["R4", "R7", "R8", "R10", "R11", "R17"]
+criteria = ["M1", "M2", "M3", "M5", "M4", "M6"]
+# Before the first scan: how the system is installed on a site (UI stage Setup, D40).
+deployment = "agents/plan/deployment-playbook.md"
+
+# The five steps of one scan (docs/how-a-scan-works.md), plus scoring. `part` is the firewall part
+# that runs the step; `plan` links the Plan tab; `decisions` the Decisions tab.
+[[steps]]
+id = "find"
+name = "Find the object"
+part = "system"
+hardware = "Four Axis Q1809-LE corner cameras and four LUCID TRT245S roof cameras."
+how = "Compare views before and after arrival. Carve away empty cells on a 0.5 m grid. Keep vehicles out of unresolved space."
+metric = "100%"
+metric_label = "of the surface stayed inside the envelope on test objects without thin features."
+plan = ["ENV", "ENV.RUN"]
+modules = ["sim.cameras", "system.envelope.carve"]
+decisions = ["D1", "D7", "D25"]
+source = "docs/how-a-scan-works.md#the-five-steps"
+
+[[steps]]
+id = "plan"
+name = "Assign views"
+part = "system"
+how = "Choose clear floor stations for Spot. Route drones only through space the cameras confirmed empty."
+metric = "31 vs 61"
+metric_label = "drone captures in a rover trial. Coverage at 3 mm fell from 60.1% to 58.1%."
+plan = ["SCAN.MOT"]
+modules = ["system.scan_targets", "system.planning", "system.acquire"]
+decisions = ["D33", "D37", "D39"]
+source = "docs/engineering.md#ground--drone-stage--2026-12-17"
+
+[[steps]]
+id = "scan"
+name = "Scan in parallel"
+part = "sim"
+hardware = "Spot carries a RIEGL VZ-600i. Each Spirit carries a MotionCam-3D L, SF45/B lidar and navigation camera."
+how = "Spot scans a window at each stop. Drones aim 45° down and brake for obstacles. The simulator logs contacts."
+metric = "~30 min"
+metric_label = "battery budget including return to the southeast pads."
+plan = ["SCAN.PLT", "SCAN.SEN"]
+modules = ["sim.platforms", "sim.scanners"]
+decisions = ["D27", "D30", "D32", "D38"]
+source = "docs/how-a-scan-works.md#the-five-steps"
+
+[[steps]]
+id = "locate"
+name = "Locate each scan"
+part = "system"
+how = "Spot’s laser and each drone’s camera observe surveyed targets. Align overlapping scans to refine drone poses."
+metric = "0.3–0.8 mm"
+metric_label = "Spot position error per station in simulation."
+plan = ["SCAN.CLD"]
+modules = ["system.localization"]
+decisions = ["D34", "D35"]
+source = "docs/engineering.md#ground--drone-stage--2026-12-17"
+
+[[steps]]
+id = "merge"
+name = "Merge points"
+part = "system"
+how = "Transform scans using estimated poses. Crop to the envelope with a margin, remove the floor and walls, then weight measurements by inverse variance in each voxel."
+metric = "0.91 mm"
+metric_label = "RMS error with a 7.1 mm test offset. Without anchors, RMS reached 2.65 mm."
+plan = ["SCAN.CLD"]
+modules = ["system.fusion"]
+decisions = ["D22"]
+source = "docs/engineering.md#ground--drone-stage--2026-12-17"
+
+[[steps]]
+id = "score"
+name = "Score the cloud"
+part = "judge"
+how = "Compare the PLY with the hidden surface after scanning. Measure coverage, RMS distance and gaps by component."
+metric = "200,000"
+metric_label = "surface samples per suite run (50,000 for the development cross-check), seed 7, scan code c436e50."
+plan = ["SCORE"]
+modules = ["judge.cloud"]
+decisions = ["D22", "D31", "D36"]
+source = "README.md#results-simulation-frozen-scan-code-c436e50-own-judge"
+
+# Architectures explored in Phase A (docs/engineering.md § Architecture comparison) and why each won
+# or lost. verdict: chosen | fallback | rejected | absorbed. `score` is the headline number with its object.
+[[architectures]]
+id = "E"
+name = "Fixed laser scanners"
+idea = "12 Leica RTC700 on bollards, catwalks and roof drops"
+verdict = "fallback"
+score = "787 · 85.2% at 3 mm"
+why = "A 2.5 mm scan produces a 13 GB cloud and takes an estimated 33 minutes to 17 hours."
+decisions = ["D19"]
+source = "docs/engineering.md#fixed-tls-fallback-f1--2026-12-17"
+
+[[architectures]]
+id = "D"
+name = "Drone only"
+idea = "Matrice-class drone with structured light, tracked by total stations"
+verdict = "rejected"
+score = "Rover · 31.6% at 3 mm"
+why = "Registration reached 98% of the coverage possible with exact poses. Underwing access and flight time remained limiting. One drone would need about 12.8 hours for a 787."
+decisions = ["D33", "D38"]
+source = "docs/engineering.md#drone-scan-phase-a--2026-12-17"
+
+[[architectures]]
+id = "AB"
+name = "Ground robots"
+idea = "Laser scanners on a Husky post and a MiR600 with a 10 m mast"
+verdict = "absorbed"
+score = "787 · 84.8% at 3 mm combined"
+why = "Both platforms reached undersides but missed the tops of tall objects."
+decisions = ["D32"]
+source = "docs/engineering.md#architecture-comparison--phase-a-2026-12-17"
+
+[[architectures]]
+id = "GD"
+name = "Spot and drones"
+idea = "Ground laser scanning and airborne structured light"
+verdict = "chosen"
+score = "Rover · 69.5% at 3 mm · 98.0% at 100 mm · 22.9 min (c436e50)"
+why = "One sortie needs no tether, dock or total station."
+decisions = ["D27", "D32", "D33", "D36"]
+source = "agents/plan/gate-midnight.md"
+
+# Known limits, each with the experiment that would falsify it (agents/plan/gate-midnight.md, README).
+[[limits]]
+name = "Missed undersides"
+detail = "Even removing measurement error left gaps on the rover where no scanner had a clear view."
+next = "Add a second low view and compare 3 mm coverage."
+source = "agents/research/accuracy/README.md"
+
+[[limits]]
+name = "Thin wires"
+detail = "A 7 mm guy wire escaped camera detection. Spot grazed it in an earlier mast trial."
+next = "Test distant stops first. Require zero contacts and at least 85.2% coverage at 3 mm."
+source = "agents/plan/gate-midnight.md"
+
+[[limits]]
+name = "Wall clearance"
+detail = "The rocket’s wall-facing side is hidden from overhead views."
+next = "Compare coverage with placement B farther from the wall."
+source = "agents/research/joint-runs/README.md"
+
+[[limits]]
+name = "787 stress case"
+detail = "36.2% at 3 mm and 86.9% at 100 mm in one battery. Covering the upper surfaces would take an estimated 30 drone batteries."
+next = "Report the 787 separately when sizing the fleet for ground-accessible work."
+source = "README.md#results-simulation-frozen-scan-code-c436e50-own-judge"
+
+[[limits]]
+name = "Weak examples"
+detail = "Six of the 15 suite objects stay under about 40% at 3 mm in one battery: truss bridge 0.8%, crawler-transporter 7.7%, battery tray 32.4%, Space Shuttle orbiter 32.6%, patrol vessel 33.9%, process vessel 36.1%. The truss lattice is barely scanned at all; the hall-filling objects run out of battery; the tray had no drone."
+next = "Rerun the tray with the one-drone floor; diagnose why Spot planned no stops on the truss bridge."
+source = "README.md#results-simulation-frozen-scan-code-c436e50-own-judge"
+
+[[limits]]
+name = "Drones scan floor artifacts"
+detail = "On the patrol vessel replay the drones spend time on floor patches: false candidate cells on the floor beside large objects (envelope floor stripes) become drone targets. Observed in review 12/18; time lost not measured. Left as is for this release."
+next = "Measure drone captures below 0.3 m on the large objects; then test a floor guard (drones skip targets Spot covers) or the per-pixel reaching fix in the envelope, rerunning the affected suite rows."
+source = "docs/engineering.md#floor-stripes-beside-the-787-per-pixel-reaching-test-e-8--2026-12-18"
+
+# Decision themes for the Decisions tab. Every design.md decision should appear in exactly one theme;
+# any that doesn't is shown under "Other" (no error, so a new law row never breaks the build).
+[[themes]]
+id = "architecture"
+name = "Architecture"
+decisions = ["D19", "D27", "D32", "D33", "D34", "D35", "D30", "D38", "D7", "D1", "D5", "D4"]
+
+[[themes]]
+id = "mission"
+name = "Mission"
+decisions = ["D37", "D39"]
+
+[[themes]]
+id = "benchmark"
+name = "Benchmarks"
+decisions = ["D36", "D31", "D22", "D25", "D3"]
+
+[[themes]]
+id = "submission"
+name = "Hosting and submission"
+decisions = ["D20", "D21", "D18"]
+
+[[themes]]
+id = "ui"
+name = "UI"
+decisions = ["D41", "D40", "D12", "D14", "D23", "D24", "D26", "D9"]
+
+[[themes]]
+id = "process"
+name = "Engineering process"
+decisions = ["D8", "D2", "D15", "D17", "D11", "D10", "D16", "D13", "D29", "D28", "D6"]
+
+# Where a decision lands in the plan and the code, for the cross-links on each decision card.
+[decision_links]
+D40 = { plan = ["SCENE"], modules = ["site"] }
+D1 = { plan = ["ENV"], modules = ["system.envelope"] }
+D5 = { plan = ["ENV.PLC"], modules = ["design.patterns"] }
+D7 = { plan = ["ENV.PLC", "ENV.COV"], modules = ["design"] }
+D19 = { plan = ["SCAN"], modules = [] }
+D20 = { plan = ["SUBMIT"], modules = ["service"] }
+D21 = { plan = ["SUBMIT"], modules = [] }
+D22 = { plan = ["SCORE"], modules = ["judge.cloud"] }
+D23 = { plan = ["SHELL"], modules = ["ui.client"] }
+D24 = { plan = ["SHELL"], modules = ["ui.client"] }
+D25 = { plan = ["SCORE", "ENV.COV"], modules = ["judge"] }
+D26 = { plan = [], modules = ["lab"] }
+D27 = { plan = ["SCAN.PLT"], modules = ["sim.platforms"] }
+D30 = { plan = ["SCAN.PLT"], modules = ["sim.drone", "system.acquire"] }
+D32 = { plan = ["SCAN.PLT"], modules = ["sim.platforms"] }
+D33 = { plan = ["SCAN.MOT"], modules = ["system.planning"] }
+D34 = { plan = ["SCAN.CLD"], modules = ["system.localization"] }
+D35 = { plan = ["SCAN.CLD"], modules = ["system.localization"] }
+D36 = { plan = ["SCORE"], modules = [] }
+D37 = { plan = ["SCAN.MOT"], modules = ["system.acquire"] }
+D38 = { plan = ["SCAN.PLT"], modules = ["sim.platforms"] }
+D39 = { plan = ["SCAN.MOT"], modules = ["system.acquire"] }
+
+# "How the scan is planned" tab: the chosen algorithms, step by step, for the project lead and the judges.
+# Each step: what we chose (decision), how it works, what we rejected and why, the evidence, and what
+# is open-loop (planned once, not checked against what was actually measured). `diagram` picks the
+# schematic drawn by tools/system_map.html. Facts are from the code and READMEs named in `source`.
+[[planning]]
+id = "envelope"
+name = "Camera envelope"
+question = "Where could the object be, without knowing what it is?"
+diagram = "carve"
+chosen = "Silhouette carve on a 0.5 m grid from 8 fixed cameras"
+how = [
+  "Each camera compares a frame before and after the object arrives; changed pixels form a silhouette.",
+  "A grid cell any camera sees as empty (its ray passes through to the map behind) is ruled out.",
+  "Cells inside every silhouette that sees them are candidate; cells no camera could prove empty stay unresolved, and are treated as keep-out.",
+]
+rejected = [
+  { option = "12 cameras as the baseline", why = "8 (4 low corners, 4 roof) were tested first and were enough (D7)" },
+  { option = "A tighter carve (E-8)", why = "Small part fell 66.3 → 46.3 % at 3 mm: planners size their search from the envelope, so a tighter one hid surface. Reverted" },
+]
+evidence = [
+  { claim = "100 % of every non-thin object's true surface lands inside candidate or unresolved space; the empty hangar gives no false positives", source = "docs/how-a-scan-works.md#the-five-steps" },
+  { claim = "Sub-pixel guy wires are the known loss", source = "agents/plan/gate-midnight.md" },
+]
+open_loop = "Objects the cameras can't see are never searched (a part tucked in a corner scored 0 %)."
+decisions = ["D1", "D7"]
+modules = ["sim.cameras", "system.envelope.carve"]
+plan = ["ENV.RUN"]
+source = "src/hangar/system/envelope/README.md"
+
+[[planning]]
+id = "targets"
+name = "Scan targets"
+question = "Which surfaces need scanning, and which robot can reach each?"
+diagram = "targets"
+chosen = "Boundary patches of the envelope, each tagged ground, air or explore by reach"
+how = [
+  "The envelope's boundary faces are grouped into patches by facing direction, neighbour class and 2 m bins.",
+  "Each patch gets a reach test: can a floor-based scanner see it, or only something in the air? Down-facing and low side faces go to the ground; tops and high sides go to the air.",
+  "Uncertain patches get double priority, so the robots look harder where the envelope is least sure.",
+]
+rejected = [
+  { option = "Drones scan everything", why = "Drones alone reach 22.7 % on the guyed mast; Spot alone 72–74 %. Low side surfaces need a ground scanner" },
+  { option = "Spot scans everything", why = "With no drone the battery tray's bay floors got no points (32.4 % vs 64.6 % with one drone)" },
+]
+evidence = [
+  { claim = "Mast: drones alone 22.7 %, Spot alone 72–74 % at 3 mm", source = "agents/research/path-eval/README.md" },
+  { claim = "Battery tray: 0 drones 32.4 %, 1 drone 64.6 % at 3 mm", source = "agents/research/joint-runs/README.md" },
+]
+open_loop = "The split is decided once from the envelope, before any scan."
+decisions = ["D27"]
+modules = ["system.scan_targets"]
+plan = ["ENV.RUN"]
+source = "src/hangar/system/scan_targets/README.md"
+
+[[planning]]
+id = "spot"
+name = "Spot plan"
+question = "Where does Spot stop, and what does it scan at each stop?"
+diagram = "spot"
+chosen = "VZ-600i stations on a collision-aware floor grid, a compact tour shortened by segment reversals (2-opt), and scan windows, time-boxed with the walk home"
+how = [
+  "Candidate stations sit on a 2 m floor grid; a station must keep Spot's body clear of every obstacle and of the envelope.",
+  "Stations are ranked by expected new point density per second; the closed route is then shortened by reversing segments (2-opt).",
+  "At each stop the VZ-600i scans only the window that covers that stop's targets (5–20 s plus ~70 s setup), not a full dome.",
+  "The tour is cut to the time box, walk home to the SE corner included. Spot's scanner also measures the wall targets at every stop.",
+]
+rejected = [
+  { option = "Full-dome scans (X9)", why = "Spot alone with domes: 45.7 % in 1.9 h on the concave machine; windows plus the drone fit 30 min" },
+  { option = "Wheeled AMR with a 10 m mast", why = "Strong on the 787 but no stability data for the mast; the project lead picked Spot (D32)" },
+  { option = "More views per face, 1 m target pad", why = "+0.2–1.7 pp at 3 mm but RMS 7–13 % worse. Not taken" },
+]
+evidence = [
+  { claim = "Spot + X9 domes 45.7 % / 96.4 % in 1.9 h vs the joint stage in one sortie", source = "agents/plan/gate-midnight.md" },
+  { claim = "Second-view and pad trials", source = "agents/research/envelope/unresolved/e8-replan/README.md" },
+]
+open_loop = "Spot follows its plan; it doesn't replan from what it has already measured. VZ-600i window overhead (~70 s) is derived from the datasheet, not vendor-confirmed."
+decisions = ["D32", "D39", "D37"]
+modules = ["system.mobile", "system.acquire"]
+plan = ["SCAN.MOT"]
+source = "src/hangar/system/acquire/README.md"
+
+[[planning]]
+id = "fleet"
+name = "Fleet sizing"
+question = "How many drones fly?"
+diagram = "fleet"
+chosen = "Size the drones from the work Spot's plan leaves (its predicted residual): one or two, never zero"
+how = [
+  "Before anything moves, Spot's planner writes its residual: the faces it predicts it can't cover densely.",
+  "If one Spirit can survey, scan that residual and fly home inside the usable pack, one flies; otherwise two, each on its own battery.",
+  "At least one drone always flies (the one-drone floor). When Spot could have done the job alone, the drone stops when Spot is home, so it never stretches the scan time.",
+]
+rejected = [
+  { option = "No drone on small objects", why = "Bay floors and tops went unscanned: battery tray 32.4 → 64.6 %, truck cap 55.7 → 63.1 %, compressor 75.0 → 77.7 % with one drone" },
+  { option = "Drone fills its whole pack", why = "Cost 9–14 min of scan time for 4–8 pp; time to full scan is scored too" },
+  { option = "Always two drones", why = "A second Spirit added nothing on the concave machine; it finishes the mast plan (74.6 → 76.2 %)" },
+]
+evidence = [
+  { claim = "One-drone floor reruns at aa64f33", source = "agents/research/joint-runs/README.md" },
+  { claim = "Second drone on the mast and the concave machine", source = "agents/research/fleet/README.md" },
+]
+open_loop = "Sized from Spot's predicted residual, not from what Spot actually captured."
+decisions = ["D27", "D39"]
+modules = ["system.acquire", "design.fleet"]
+plan = ["SCAN.PLT"]
+source = "src/hangar/system/acquire/README.md"
+
+[[planning]]
+id = "drone"
+name = "Drone plan"
+question = "Where does each drone stop, and how do two drones stay apart?"
+diagram = "drone"
+chosen = "A lidar survey, then capture stops on the residual at the MotionCam's best range (~1.25 m), scanner fixed 45° down, split into strips with a 2 m separation timetable"
+how = [
+  "Round 0: each Spirit takes off straight up and flies lidar rings over the envelope to build a coarse map of what is there.",
+  "Round 1: capture stops cover the residual surfaces at ~1.25 m, the MotionCam-3D L's optimal range; the drone yaws to aim the fixed 45° scanner.",
+  "Densify while the battery allows: try the base spacing, then denser targets and second views, and keep the densest plan that fits uncut.",
+  "Two drones take equal strips across the object's long side and sweep the same way. A timetable adds the shortest hover before any leg that would bring them within 2 m.",
+  "Transit uses a low lane when the map allows; drones fly only in space the cameras ruled out, never under the object.",
+]
+rejected = [
+  { option = "Gimbal-mounted scanner", why = "A fixed scanner with yaw aiming did as well: drone share at 3 mm 43.4 % fixed vs 42.6 % gimbal on a Spirit (concave machine)" },
+  { option = "Tether", why = "Unacceptable for collision avoidance (D33)" },
+  { option = "Battery-swap dock", why = "Spend on endurance instead (D38)" },
+  { option = "Exploration sweep of unresolved space", why = "Found a hidden corner part (21.5 %) but Spot's floor paths touched hangar structure twice" },
+]
+evidence = [
+  { claim = "Planning the drone from Spot's residual: 31 captures instead of 61 for 58.1 % vs 60.1 % at 3 mm", source = "docs/engineering.md#ground--drone-stage--2026-12-17" },
+  { claim = "Before the 2 m timetable the two Spirits passed 0.1–0.6 m apart unchecked; now no drone contact in the suite", source = "agents/research/joint-runs/README.md" },
+  { claim = "Capture-density cap and path evaluator", source = "agents/research/path-eval/README.md" },
+  { claim = "Fixed vs gimbal mount check", source = "agents/research/drone-platform/README.md" },
+]
+open_loop = "Separation is planned, not live: an obstacle stop can still close the gap. The obstacle sensor stops a drone but doesn't reroute it."
+decisions = ["D30", "D33", "D38", "D37"]
+modules = ["system.aerial", "system.acquire"]
+plan = ["SCAN.MOT"]
+source = "src/hangar/system/acquire/README.md"
+
+[[planning]]
+id = "locate"
+name = "Localisation"
+question = "Where was every scan taken? (Sim gives no poses)"
+diagram = "locate"
+chosen = "Spot: its own scanner resects on 152 coded wall targets. Drones: the nav camera resects on the same targets, refined by overlap ICP and anchored to Spot's cloud"
+how = [
+  "152 coded target panels on the four walls are surveyed once with a total station (0.5 mm).",
+  "Spot's VZ-600i finds them in each scan; a weighted fit gives the station pose. Every fifth target is a check; a bad fit is rejected, never replaced by a guess.",
+  "Each drone's nav camera resects on the same targets at every hover; ICP between overlapping footprints fixes attitude, and anchor terms pull drone scans onto Spot's cloud.",
+]
+rejected = [
+  { option = "Total station tracking the drone", why = "The nav camera landed within 1 point of it at 3 mm on feature-rich objects (D34, D35)" },
+  { option = "Onboard odometry", why = "35 mm RMS on the concave machine, 0.3 m drift on the 787; ICP can't remove a common drift" },
+]
+evidence = [
+  { claim = "Spot station error 0.3–0.8 mm and under 7″", source = "docs/engineering.md#ground--drone-stage--2026-12-17" },
+  { claim = "Drone registration options compared on the concave machine and the 787 slab", source = "docs/engineering.md#drone-scan-phase-a--2026-12-17" },
+]
+open_loop = ""
+decisions = ["D34", "D35"]
+modules = ["system.localization"]
+plan = ["SCAN.CLD"]
+source = "src/hangar/system/localization/README.md"
+
+[[planning]]
+id = "fuse"
+name = "Fusion and Judge"
+question = "One cloud, then how good is it?"
+diagram = "fuse"
+chosen = "Crop to the envelope, one voxel merge with inverse-variance weights and per-point provenance; our own Judge scores against truth afterwards"
+how = [
+  "Each scan is moved by its estimated pose and cropped to the envelope plus a margin, which removes floor, walls and hangar structure without reading truth.",
+  "Points merge on a 1.5 mm voxel grid weighted by each sensor's noise; every point keeps its vehicle, sensor and scan. Nothing is meshed or interpolated.",
+  "Judge (the only other code that reads the object) samples the true surface and reports coverage within 3 mm and 100 mm, RMS and per-component losses.",
+]
+rejected = [
+  { option = "Plain union of the clouds", why = "Under a planted 7.1 mm datum fault the union fell to 2.65 mm RMS; the anchored merge held 0.906 mm" },
+  { option = "Smaller merge voxel for 3 mm", why = "3 mm is bound by viewpoints, not noise: snapping every point to truth lifts the concave machine only 62 → 65 %" },
+]
+evidence = [
+  { claim = "Anchored merge vs union under a datum fault", source = "agents/research/fusion/README.md" },
+  { claim = "3 mm is view-bound", source = "agents/research/accuracy/README.md" },
+]
+open_loop = "Nothing checks coverage before the robots go home: there is no second pass on gaps the fused cloud shows."
+decisions = ["D22", "D36"]
+modules = ["system.fusion", "judge.cloud"]
+plan = ["SCAN.CLD", "SCORE"]
+source = "src/hangar/system/fusion/README.md"

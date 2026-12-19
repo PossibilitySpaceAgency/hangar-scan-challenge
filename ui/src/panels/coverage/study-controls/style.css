@@ -1,0 +1,4 @@
+.study-controls {display:grid;gap:4px}
+.study-field {display:flex;align-items:center;justify-content:space-between;gap:12px;padding:4px 0;color:var(--dim);font-size:var(--body)}
+.study-field select {max-width:65%;min-width:0;font:inherit;color:var(--ink);background:var(--raise);border:1px solid var(--line);border-radius:4px;padding:4px 6px}
+.study-field input {accent-color:var(--acc)}

@@ -1,0 +1,1 @@
+{"id":"placement.mounts","title":"Mount check (P1)","stage":"Placement","sub_stage":"platforms","slot":"results","order":50,"status":"fixed","tooltip":"Every mount must attach to mapped structure; unknown clearance or service access is flagged, not assumed."}

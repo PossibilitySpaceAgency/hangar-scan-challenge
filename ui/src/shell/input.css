@@ -1,0 +1,22 @@
+#input { width:min(1000px,94vw); max-height:88vh; padding:24px; color:var(--ink); background:var(--panel); border:1px solid var(--grid); border-radius:14px; font:var(--body)/1.5 var(--font) }
+#input::backdrop { background:var(--scrim) }
+#input form,#history button,#upload-row { display:flex; gap:12px; align-items:center; justify-content:space-between; flex-wrap:wrap }
+#input h2 { margin:0; font-size:20px }
+#input h3 { margin:18px 0 8px; font-size:14px }
+#input button { border-radius:6px; background:var(--raise); color:var(--ink); padding:9px 12px; text-align:left; font:inherit; border:1px solid var(--grid) }
+#input button:enabled:hover { cursor:pointer; border-color:var(--acc) }
+#input #start-scan { background:var(--acc); color:var(--contrast) }
+#input button:disabled { opacity:.65 }
+#input small,#upload-note { display:block; color:var(--dim) }
+#examples { display:grid; gap:6px; grid-template-columns:repeat(auto-fit,minmax(175px,1fr)) }
+#history button { width:100%; margin-bottom:4px; overflow-wrap:anywhere }
+#input-message { color:var(--ink); margin-top:8px }
+
+#examples img { width:100%; height:48px; object-fit:contain; display:block; margin-bottom:6px; background:var(--panel); border-radius:4px }
+#examples b { font-weight:600 }
+#examples button:enabled:hover { background:var(--hover) }
+#upload-row { border:1px dashed var(--faint); border-radius:8px; background:var(--raise); padding:12px; margin-bottom:5px }
+#upload-stl { color:var(--dim); max-width:100%; font:inherit }
+#upload-stl::file-selector-button { background:var(--panel); border:1px solid var(--line); padding:8px 12px; color:var(--ink); border-radius:6px; font:inherit; margin-right:10px; cursor:pointer }
+#history { max-height:160px; overflow:auto }
+

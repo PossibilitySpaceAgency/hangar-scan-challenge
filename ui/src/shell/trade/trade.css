@@ -1,0 +1,66 @@
+/* Trade studies dialog: reuses the showcase dialog frame (dialog.sc) and theme tokens. */
+dialog.tr header { flex-wrap:wrap; row-gap:6px }
+.tr-title { font-size:15px; margin-right:6px }
+.tr-tabs { flex-wrap:wrap }
+.tr-tabs button { display:inline-flex; align-items:center; gap:6px; padding:5px 12px }
+.tr-dot { width:7px; height:7px; border-radius:50%; background:var(--warn) }
+.tr-dot[data-tone=good] { background:var(--good) }
+.tr-dot[data-tone=mixed] { background:linear-gradient(90deg,var(--good) 50%,var(--warn) 50%) }
+.tr-tabs button[aria-selected=true] .tr-dot { outline:1.5px solid var(--contrast) }
+.tr-sets { display:flex; border:1px solid var(--line); border-radius:999px; overflow:hidden }
+.tr-sets button { all:unset; cursor:pointer; padding:5px 12px; font-size:var(--small); color:var(--dim) }
+.tr-sets button[aria-pressed=true] { background:var(--raise); color:var(--ink); font-weight:600 }
+.tr-print, .tr-open { all:unset; cursor:pointer; font-size:var(--small); color:var(--acc); font-weight:500; padding:5px 8px }
+.tr-print:hover, .tr-open:hover { text-decoration:underline }
+dialog.tr .tr-body { flex:1; min-height:0; border-left:0; padding:22px 28px 32px; max-width:none }
+.tr-body > section { margin-top:22px }
+.tr-verdict { border-left:3px solid var(--good); background:var(--raise); border-radius:var(--radius); padding:10px 14px; margin:6px 0 4px }
+.tr-verdict[data-tone=warn] { border-left-color:var(--warn) }
+.tr-verdict p { margin:0 } .tr-verdict p + p { margin-top:4px }
+.tr-scroll { overflow-x:auto }
+.tr-tab { border-collapse:collapse; font-size:var(--small); width:100% }
+.tr-tab th, .tr-tab td { text-align:left; vertical-align:top; padding:6px 10px 6px 0; border-bottom:1px solid color-mix(in srgb,var(--line) 60%,transparent) }
+.tr-tab thead th { color:var(--dim); font-weight:600; border-bottom:1px solid var(--line) }
+.tr-tab tbody th { font-weight:500; color:var(--ink); min-width:170px }
+.tr-tab .n { text-align:right; white-space:nowrap; font-variant-numeric:tabular-nums }
+.tr-src { display:block; color:var(--faint); font-weight:400; font-size:11px }
+.tr-law { font-size:10px; text-transform:uppercase; letter-spacing:.06em; color:var(--acc); border:1px solid currentColor; border-radius:4px; padding:0 3px }
+.tr-tab td[data-pass=false] { color:var(--dim) } .tr-tab td[data-pass=false] b { color:var(--bad) } .tr-tab td[data-pass=true] b { color:var(--good) }
+.tr-mx td, .tr-mx thead th:not(:first-child) { min-width:132px }
+.tr-mx [data-pick] { background:color-mix(in srgb,var(--acc) 5%,transparent) }
+.tr-mx [data-out] { opacity:.5 }
+.tr-mx tr[data-zero] { opacity:.55 }
+.tr-tag { display:inline-block; margin-left:6px; font-size:10px; text-transform:uppercase; letter-spacing:.06em; padding:0 5px; border-radius:4px; background:var(--acc); color:var(--contrast); vertical-align:1px }
+.tr-tag.win { background:var(--good) } .tr-tag.out { background:none; color:var(--dim); border:1px solid var(--line) }
+.tr-v { font-variant-numeric:tabular-nums; font-weight:600; font-size:13px }
+.tr-v sup { color:var(--faint); font-weight:400 }
+.tr-g { display:inline-grid; place-items:center; width:14px; height:14px; margin-left:5px; border-radius:3px; font-style:normal; font-size:9.5px; font-weight:700; color:var(--contrast); background:var(--g,var(--faint)); vertical-align:1px }
+.tr-bar { display:block; height:4px; margin:5px 0 1px; border-radius:2px; background:color-mix(in srgb,var(--line) 70%,transparent); overflow:hidden; max-width:110px }
+.tr-bar i { display:block; height:100%; background:var(--dim) }
+[data-win] .tr-bar i { background:var(--good) }
+.tr-bar.big { height:6px }
+.tr-s { color:var(--faint); font-size:11px; font-variant-numeric:tabular-nums }
+.tr-w { min-width:70px }
+.tr-w input { width:80px; vertical-align:middle; accent-color:var(--acc) }
+.tr-w input + span { display:inline-block; width:22px; text-align:right }
+.tr-pct { display:block; color:var(--faint); font-size:11px }
+.tr-tot th, .tr-tot td { border-top:1px solid var(--line); border-bottom:0; padding-top:9px }
+.tr-tot b { font-size:17px; font-variant-numeric:tabular-nums }
+.tr-sens { display:grid; gap:7px }
+.tr-sr { display:grid; grid-template-columns:150px minmax(160px,1fr) minmax(200px,1.3fr); gap:12px; align-items:center; font-size:var(--small) }
+.tr-sl { color:var(--ink) }
+.tr-st { position:relative; height:12px; border-radius:6px; background:color-mix(in srgb,var(--bad) 16%,transparent) }
+.tr-st .hold { position:absolute; top:0; bottom:0; border-radius:6px; background:color-mix(in srgb,var(--good) 45%,transparent) }
+.tr-st .now { position:absolute; top:-3px; bottom:-3px; width:2px; margin-left:-1px; background:var(--ink) }
+.tr-sx { color:var(--dim) }
+.tr-sr[data-tight] .tr-sl, .tr-sr[data-tight] .tr-sx { color:var(--warn) }
+.tr-note { margin:0 0 6px; line-height:1.45 }
+.tr-printout { display:none }
+@media print {
+  html.tr-printing body > :not(.tr-printout) { display:none !important }
+  html.tr-printing .tr-printout { display:block; color:var(--ink); background:var(--panel); font-size:11px }
+  .tr-printout .tr-page + .tr-page { break-before:page }
+  .tr-printout table, .tr-printout .tr-sens, .tr-printout .tr-verdict { break-inside:avoid }
+  .tr-printout .tr-st { print-color-adjust:exact; -webkit-print-color-adjust:exact }
+  .tr-printout .tr-g, .tr-printout .tr-bar, .tr-printout .tr-tag, .tr-printout [data-pick] { print-color-adjust:exact; -webkit-print-color-adjust:exact }
+}

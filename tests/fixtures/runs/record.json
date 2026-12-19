@@ -1,0 +1,23 @@
+{
+  "schema": "hsc.run/1",
+  "run_id": "ad92bf2e03b74a479ad0",
+  "revision_id": "ac6e42fafd81d3276c87b92927cf70d9ecbbc9ccd2256333864d16fc573c6f3a",
+  "sequence": 1,
+  "created": 1800000000.0,
+  "inputs": {
+    "scenario": "9ac7c38f6a6a9b7c6d50fa27d6fae3ff4ffedb2a58ffbaafe8f80d4b12ba9504"
+  },
+  "state": "failed",
+  "stage": "judge",
+  "reason": "Synthetic scoring failure",
+  "artifacts": {
+    "cloud": {
+      "path": "public/result/cloud.ply",
+      "available": true,
+      "inputs": {
+        "revision": "ac6e42fafd81d3276c87b92927cf70d9ecbbc9ccd2256333864d16fc573c6f3a",
+        "scenario": "9ac7c38f6a6a9b7c6d50fa27d6fae3ff4ffedb2a58ffbaafe8f80d4b12ba9504"
+      }
+    }
+  }
+}

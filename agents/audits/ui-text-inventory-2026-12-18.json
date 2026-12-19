@@ -1,0 +1,2982 @@
+{
+ "SCENE/": {
+  "text": [
+   "Part areas come from the painted study of the active layout.uv run --locked python tools/design_study.py config/layouts/demo-4.installation.json",
+   "Bounds measured from the map file. Search grid, crane x and cell counts come from runs/design/*/coverage.json. Part labels are not served yet (Site owns them)."
+  ],
+  "hints": [
+   {
+    "el": "HSC",
+    "h": "GMR Hangar Scan Challenge"
+   },
+   {
+    "el": "Scene",
+    "h": "<b>Scene</b> · Up to date<br>Load only the hangar map and define the search volume and assumptions every later stage uses."
+   },
+   {
+    "el": "Envelope",
+    "h": "<b>Envelope</b> · Not run yet<br>Find the object with fixed cameras and hand pass 2 a machine-readable envelope, without reading truth."
+   },
+   {
+    "el": "Scan",
+    "h": "<b>Scan</b> · Not run yet<br>Capture the object surface with mobile or fixed scanners guided by the envelope, then register and merge."
+   },
+   {
+    "el": "Score",
+    "h": "<b>Score</b> · Not run yet<br>Score each case against truth on the brief's criteria; nothing feeds back into design."
+   },
+   {
+    "el": "Submit",
+    "h": "<b>Submit</b> · Not run yet<br>Produce every submission item from the frozen design and verify it against the rules."
+   },
+   {
+    "el": "BOM$200",
+    "h": "<b>Bill of materials</b> · Synthetic fixture × 2<br>$200, range $160–$240 · warn<br>Click for lines"
+   },
+   {
+    "el": "Sensors2/20",
+    "h": "<b>Perception sensors</b> (R4: at most 20, fixed and mobile together)<br>2 counted in Synthetic fixture × 2"
+   },
+   {
+    "el": "",
+    "h": "Five steps through the system"
+   },
+   {
+    "el": "",
+    "h": "Rules: search the challenge digest"
+   },
+   {
+    "el": "",
+    "h": "Blueprint: the workflow sheet, modules and roadmap (opens in a new tab)"
+   },
+   {
+    "el": "",
+    "h": "Theme: auto. Click for light"
+   },
+   {
+    "el": "",
+    "h": "<b>Scene</b> · experimental P0<br>Load only the hangar map and define the search volume and assumptions every later stage uses.<br><span class=\"mono\">→ Search volume and assumptions</span><br><span class=\"mono\">site</span>"
+   },
+   {
+    "el": "",
+    "h": "Collapse panel ([)"
+   },
+   {
+    "el": "",
+    "h": "<b>Site map</b> · experimental P0<br>Read only the hangar STL; label each triangle by structure part; accept a changed hangar layout.<br><span class=\"mono\">→ Structure parts</span><br><span class=\"mono\">site</span>"
+   },
+   {
+    "el": "",
+    "h": "<b>Assumptions</b> · experimental P1<br>Record each assumption with unit, source and grade.<br><span class=\"mono\">→ Assumption ledger</span><br><span class=\"mono\">site</span>"
+   },
+   {
+    "el": "Hangar",
+    "h": "Measured from the map STL"
+   },
+   {
+    "el": "Object",
+    "h": "Size, identity and pose are never read from its file (System at test time)"
+   },
+   {
+    "el": "",
+    "h": "<b>Coverage thresholds</b> · experimental P0<br>Report both thresholds everywhere (D22).<br><span class=\"mono\">→ Thresholds</span><br><span class=\"mono\">judge.cloud</span>"
+   },
+   {
+    "el": "Fine coverage",
+    "h": "True surface counts as covered when a scan point lies within this distance. Source: Judge thresholds cloud/1."
+   },
+   {
+    "el": "Usable point",
+    "h": "Points farther than this from truth count against the cloud. Source: Judge thresholds cloud/1."
+   },
+   {
+    "el": "Hangar sourceP2",
+    "h": "<b>Hangar source</b> · planned P2<br>Swap in a different hangar layout without code changes.<br><span class=\"mono\">→ Hangar mesh</span><br><span class=\"mono\">site</span>"
+   },
+   {
+    "el": "Smallest objectP1",
+    "h": "<b>Smallest object</b> · planned P1<br>Default about 1 m; drives GSD targets.<br><span class=\"mono\">→ Size (m)</span><br><span class=\"mono\">site</span>"
+   },
+   {
+    "el": "Crane stateP2",
+    "h": "<b>Crane state</b> · planned P2<br>Treat the crane as structure that can move between tests.<br><span class=\"mono\">→ Crane pose</span><br><span class=\"mono\">site</span>"
+   },
+   {
+    "el": "BudgetP2",
+    "h": "<b>Budget</b> · planned P2<br>Show the budget against the BOM total.<br><span class=\"mono\">→ USD</span><br><span class=\"mono\">catalog</span>"
+   },
+   {
+    "el": "Scene",
+    "h": "Order: gates (must pass) first, then score weight (M1 coverage 30 %, M2 hardware 25 %, M3 time 20 %, M5 presentation 15 %, M4 quality 10 %, M6 cost)"
+   },
+   {
+    "el": "",
+    "h": "Collapse panel (])"
+   },
+   {
+    "el": "",
+    "h": "<b>Structure list</b> · experimental P1<br>List structure parts with visibility toggles that never change outputs (S3 check).<br><span class=\"mono\">→ Part list</span><br><span class=\"mono\">site</span>"
+   },
+   {
+    "el": "R7",
+    "h": "Must pass: R7 Only the hangar STL at test time"
+   },
+   {
+    "el": "",
+    "h": "<b>Scene summary</b> · experimental P1<br>Show grid bounds, cell count and volume with assumptions. Unresolved volume requires an envelope.<br><span class=\"mono\">→ Grid summary</span><br><span class=\"mono\">site</span>"
+   },
+   {
+    "el": "M1 30%",
+    "h": "Point cloud coverage (30%)"
+   },
+   {
+    "el": "",
+    "h": "<b>Search volume</b> · experimental P0<br>Search every point of the interior or mark it unresolved; nothing silently dropped.<br><span class=\"mono\">→ Search grid</span><br><span class=\"mono\">kernel.coverage</span>"
+   },
+   {
+    "el": "M1 30%",
+    "h": "Point cloud coverage (30%)"
+   },
+   {
+    "el": "Roof cavity",
+    "h": "Cells above the crane runway, included"
+   },
+   {
+    "el": "Iso",
+    "h": "View from iso"
+   },
+   {
+    "el": "Top",
+    "h": "View from top"
+   },
+   {
+    "el": "Front",
+    "h": "View from front"
+   },
+   {
+    "el": "Side",
+    "h": "View from side"
+   },
+   {
+    "el": "Fit object",
+    "h": "Show and frame the placed object"
+   },
+   {
+    "el": "Fit hangar",
+    "h": "Return to the full hangar"
+   },
+   {
+    "el": "Object",
+    "h": "Actual placed mesh · evaluation truth only"
+   },
+   {
+    "el": "Cameras",
+    "h": "Installed cameras and fields of view"
+   },
+   {
+    "el": "Camera views",
+    "h": "Selected camera-views study, or how many fixed cameras (roof included) see each 1 m cell"
+   },
+   {
+    "el": "Hangar",
+    "h": "Hangar structure"
+   },
+   {
+    "el": "Targets",
+    "h": "Site treatments: surveyed wall targets the platforms localise on, and notional floor targets"
+   },
+   {
+    "el": "Volume",
+    "h": "Search volume outline"
+   },
+   {
+    "el": "Candidate",
+    "h": "No matching Envelope · Run to generate"
+   },
+   {
+    "el": "Unresolved",
+    "h": "No matching Envelope · Run to generate"
+   },
+   {
+    "el": "Ruled out",
+    "h": "No matching Envelope · Run to generate"
+   },
+   {
+    "el": "Objectdemo-787b787concave-machinemast-gu",
+    "h": "<b>Simulated scenario</b> · truth (D25)<br>The object exists only here; System never reads it."
+   },
+   {
+    "el": "Posea",
+    "h": "<b>Simulated scenario</b> · truth (D25)<br>The object exists only here; System never reads it."
+   },
+   {
+    "el": "Faultsnone",
+    "h": "<b>Faults</b> · experimental P1<br>Inject realistic faults; they propagate into coverage and scores.<br><span class=\"mono\">→ Fault set</span><br><span class=\"mono\">sim.cameras</span>"
+   },
+   {
+    "el": "",
+    "h": "Previous event (,)"
+   },
+   {
+    "el": "",
+    "h": "Play / pause (space): steps through the events"
+   },
+   {
+    "el": "",
+    "h": "Next event (.)"
+   },
+   {
+    "el": "",
+    "h": "Camera 1 · SW Cam · c1"
+   },
+   {
+    "el": "",
+    "h": "Camera 2 · NW Cam · c2"
+   },
+   {
+    "el": "",
+    "h": "Camera 3 · SE Cam · c3"
+   },
+   {
+    "el": "",
+    "h": "Camera 4 · NE Cam · c4"
+   },
+   {
+    "el": "0.5×1×4×",
+    "h": "Time on each event"
+   },
+   {
+    "el": "Live simBackground",
+    "h": "Every measurement here is simulated: the Sim (hangar.sim) renders cameras, scanners and platforms against the hidden object; nothing is measured on real hardware (R16). Watch a run live or leave it in the background (S5) · planned: needs run progress from the backend"
+   }
+  ],
+  "bare": [
+   "Crane parked at",
+   "map triangles",
+   "search volume",
+   "Pitch",
+   "Cells",
+   "In search volume"
+  ]
+ },
+ "ENV/ENV.SEN": {
+  "text": [
+   "0 of 5 shortlisted · 2 rejected. Select a row to inspect. Price dot shows confidence."
+  ],
+  "hints": [
+   {
+    "el": "HSC",
+    "h": "GMR Hangar Scan Challenge"
+   },
+   {
+    "el": "Scene",
+    "h": "<b>Scene</b> · Up to date<br>Load only the hangar map and define the search volume and assumptions every later stage uses."
+   },
+   {
+    "el": "Envelope",
+    "h": "<b>Envelope</b> · Not run yet<br>Find the object with fixed cameras and hand pass 2 a machine-readable envelope, without reading truth."
+   },
+   {
+    "el": "Sensors",
+    "h": "<b>Sensors</b> · experimental P0<br>Choose commercial cameras by resolution at range, FoV, frame time and price.<br><span class=\"mono\">→ Camera shortlist with one selection</span><br><span class=\"mono\">catalog</span>"
+   },
+   {
+    "el": "Placement",
+    "h": "<b>Placement</b> · experimental P0<br>Save mounted cameras as one input to whole-design validation.<br><span class=\"mono\">→ Saved camera layout</span><br><span class=\"mono\">design</span>"
+   },
+   {
+    "el": "Camera views",
+    "h": "<b>Camera views</b> · experimental P0<br>Show coverage of the search volume and, with an object run, of the model (truth-labelled).<br><span class=\"mono\">→ Coverage maps</span><br><span class=\"mono\">design · kernel.coverage · judge</span>"
+   },
+   {
+    "el": "Run",
+    "h": "<b>Run</b> · experimental P0<br>Classify every cell as candidate, ruled out or unresolved from measurements only.<br><span class=\"mono\">→ envelope.json</span><br><span class=\"mono\">system.envelope · system.envelope.carve · sim.cameras</span>"
+   },
+   {
+    "el": "Scan",
+    "h": "<b>Scan</b> · Not run yet<br>Capture the object surface with mobile or fixed scanners guided by the envelope, then register and merge."
+   },
+   {
+    "el": "Score",
+    "h": "<b>Score</b> · Not run yet<br>Score each case against truth on the brief's criteria; nothing feeds back into design."
+   },
+   {
+    "el": "Submit",
+    "h": "<b>Submit</b> · Not run yet<br>Produce every submission item from the frozen design and verify it against the rules."
+   },
+   {
+    "el": "BOM$200",
+    "h": "<b>Bill of materials</b> · Synthetic fixture × 2<br>$200, range $160–$240 · warn<br>Click for lines"
+   },
+   {
+    "el": "Sensors2/20",
+    "h": "<b>Perception sensors</b> (R4: at most 20, fixed and mobile together)<br>2 counted in Synthetic fixture × 2"
+   },
+   {
+    "el": "",
+    "h": "Five steps through the system"
+   },
+   {
+    "el": "",
+    "h": "Rules: search the challenge digest"
+   },
+   {
+    "el": "",
+    "h": "Blueprint: the workflow sheet, modules and roadmap (opens in a new tab)"
+   },
+   {
+    "el": "",
+    "h": "Theme: auto. Click for light"
+   },
+   {
+    "el": "",
+    "h": "<b>Sensors</b> · experimental P0<br>Choose commercial cameras by resolution at range, FoV, frame time and price.<br><span class=\"mono\">→ Camera shortlist with one selection</span><br><span class=\"mono\">catalog</span>"
+   },
+   {
+    "el": "",
+    "h": "Collapse panel ([)"
+   },
+   {
+    "el": "",
+    "h": "<b>Modality</b> · experimental P1<br>Filter the catalog by modality and grade.<br><span class=\"mono\">→ Filter</span><br><span class=\"mono\">catalog</span>"
+   },
+   {
+    "el": "Area",
+    "h": "Filters the shortlist to one sensing method"
+   },
+   {
+    "el": "",
+    "h": "<b>Shortlist</b> · experimental P0<br>Shortlist products from graded catalog entries only.<br><span class=\"mono\">→ Shortlist</span><br><span class=\"mono\">catalog</span>"
+   },
+   {
+    "el": "ModalityTLSMobile LiDARStructured lightL",
+    "h": "Compare products using the same sensing method."
+   },
+   {
+    "el": "Range (m)50",
+    "h": "Distance at which resolution is compared. Focus and maximum range are not checked."
+   },
+   {
+    "el": "",
+    "h": "<b>Lens and mode</b> · experimental P0<br>Pick lens and mode from real datasheet options.<br><span class=\"mono\">→ Optics choice</span><br><span class=\"mono\">catalog · kernel.camera</span>"
+   },
+   {
+    "el": "Lens and modeNeeds lens",
+    "h": "No matching optics in config/optics.toml. Only one available option."
+   },
+   {
+    "el": "",
+    "h": "<b>Optics fit</b> · experimental P1<br>Show GSD at the far wall and FoV for the chosen lens.<br><span class=\"mono\">→ GSD, FoV</span><br><span class=\"mono\">kernel.camera</span>"
+   },
+   {
+    "el": "Camera",
+    "h": "Selected camera (click a frustum), else the first"
+   },
+   {
+    "el": "10 m5.8mm/px",
+    "h": "Ground sample distance: object size of one pixel at this range"
+   },
+   {
+    "el": "25 m14.4mm/px",
+    "h": "Ground sample distance: object size of one pixel at this range"
+   },
+   {
+    "el": "50 m28.7mm/px",
+    "h": "Ground sample distance: object size of one pixel at this range"
+   },
+   {
+    "el": "80 m46.0mm/px",
+    "h": "Ground sample distance: object size of one pixel at this range"
+   },
+   {
+    "el": "Sim profileP1",
+    "h": "<b>Sim profile</b> · planned P1<br>Derate datasheet values; Sim uses the derated profile.<br><span class=\"mono\">→ Sensor model</span><br><span class=\"mono\">sim.cameras</span>"
+   },
+   {
+    "el": "Calibration checkP3",
+    "h": "<b>Calibration check</b> · planned P3<br>Framed module only (D17).<br><span class=\"mono\">→ Calibration report</span><br><span class=\"mono\">system.calibration</span>"
+   },
+   {
+    "el": "Sensors",
+    "h": "Order: gates (must pass) first, then score weight (M1 coverage 30 %, M2 hardware 25 %, M3 time 20 %, M5 presentation 15 %, M4 quality 10 %, M6 cost)"
+   },
+   {
+    "el": "",
+    "h": "Collapse panel (])"
+   },
+   {
+    "el": "",
+    "h": "<b>Product card</b> · experimental P0<br>Every value shows source, grade and date; price shows confidence.<br><span class=\"mono\">→ Product card</span><br><span class=\"mono\">catalog</span>"
+   },
+   {
+    "el": "4 gates",
+    "h": "Must pass: R1 Commercial products only · R2 Real, derated specs · J5 Prices sourced · S3 Sensor config file"
+   },
+   {
+    "el": "",
+    "h": "<b>Trade table</b> · experimental P1<br>Compare shortlist on price, GSD at range, FoV, frame time, with weights shown.<br><span class=\"mono\">→ Weighted scores</span><br><span class=\"mono\">catalog</span>"
+   },
+   {
+    "el": "M2 25%",
+    "h": "Creative hardware and sensor use (25%)"
+   },
+   {
+    "el": "Product",
+    "h": "Click a row to inspect the product. ✓ selected, ★ shortlisted."
+   },
+   {
+    "el": "Price",
+    "h": "Unit price in USD. Confidence colour indicates the price source."
+   },
+   {
+    "el": "mm/px",
+    "h": "Calc · IFOV (mrad) × range (m), or angular step (rad) × range (m) × 1000. Camera optics are required. Upstream grades · vendor, spec, derived, assumption"
+   },
+   {
+    "el": "ms",
+    "h": "Calc · 1000 ÷ frame rate in Hz. Upstream grades · vendor, spec, derived, assumption"
+   },
+   {
+    "el": "Axis AXIS Q1809-LE$7,368 Unknown10.2266.",
+    "h": "Axis AXIS Q1809-LE · Score 65.2 · FOV 87 × 64° · Inspect product"
+   },
+   {
+    "el": "$7,368 Unknown",
+    "h": ""
+   },
+   {
+    "el": "LUCID Triton2 TRT245S-MC$2,690 Unknown17",
+    "h": "LUCID Triton2 TRT245S-MC · Score 51.8 · FOV 85.8 × 74° · Inspect product"
+   },
+   {
+    "el": "$2,690 Unknown",
+    "h": ""
+   },
+   {
+    "el": "Basler ace 2 R a2A2448-23gmBAS$935 Unkno",
+    "h": "Basler ace 2 R a2A2448-23gmBAS · Score 26.4 · FOV not recorded · Inspect product"
+   },
+   {
+    "el": "$935 Unknown",
+    "h": ""
+   },
+   {
+    "el": "OptiTrack PrimeX 41UnpricedNeeds lens5.5",
+    "h": "OptiTrack PrimeX 41 · Score 12.5 · FOV not recorded · Inspect product"
+   },
+   {
+    "el": "Unpriced",
+    "h": "Purchase price not recorded"
+   },
+   {
+    "el": "Blackfly S BFS-PGE-244S8M-C · Rejected",
+    "h": "Same sensor as the LUCID TRT245S but dearer ($2,225 vs $1,550), 0-50 C, no IP67 tube path, PTP not on its model spec page."
+   },
+   {
+    "el": "AXIS Q1808-LE · Rejected",
+    "h": "10 MP (4.63 um) at 90 deg HFOV gives about 0.41 mrad, about 45 mm at 110 m; fails the 20-35 mm GSD target."
+   },
+   {
+    "el": "ComparatorP3",
+    "h": "<b>Comparator</b> · planned P3<br>Roadmap only.<br><span class=\"mono\">→ Comparison</span><br><span class=\"mono\">catalog</span>"
+   },
+   {
+    "el": "Iso",
+    "h": "View from iso"
+   },
+   {
+    "el": "Top",
+    "h": "View from top"
+   },
+   {
+    "el": "Front",
+    "h": "View from front"
+   },
+   {
+    "el": "Side",
+    "h": "View from side"
+   },
+   {
+    "el": "Fit object",
+    "h": "Show and frame the placed object"
+   },
+   {
+    "el": "Fit hangar",
+    "h": "Return to the full hangar"
+   },
+   {
+    "el": "Object",
+    "h": "Actual placed mesh · evaluation truth only"
+   },
+   {
+    "el": "Cameras",
+    "h": "Installed cameras and fields of view"
+   },
+   {
+    "el": "Camera views",
+    "h": "Selected camera-views study, or how many fixed cameras (roof included) see each 1 m cell"
+   },
+   {
+    "el": "Hangar",
+    "h": "Hangar structure"
+   },
+   {
+    "el": "Targets",
+    "h": "Site treatments: surveyed wall targets the platforms localise on, and notional floor targets"
+   },
+   {
+    "el": "Volume",
+    "h": "Search volume outline"
+   },
+   {
+    "el": "Candidate",
+    "h": "No matching Envelope · Run to generate"
+   },
+   {
+    "el": "Unresolved",
+    "h": "No matching Envelope · Run to generate"
+   },
+   {
+    "el": "Ruled out",
+    "h": "No matching Envelope · Run to generate"
+   },
+   {
+    "el": "Objectdemo-787b787concave-machinemast-gu",
+    "h": "<b>Simulated scenario</b> · truth (D25)<br>The object exists only here; System never reads it."
+   },
+   {
+    "el": "Posea",
+    "h": "<b>Simulated scenario</b> · truth (D25)<br>The object exists only here; System never reads it."
+   },
+   {
+    "el": "Faultsnone",
+    "h": "<b>Faults</b> · experimental P1<br>Inject realistic faults; they propagate into coverage and scores.<br><span class=\"mono\">→ Fault set</span><br><span class=\"mono\">sim.cameras</span>"
+   },
+   {
+    "el": "",
+    "h": "Previous event (,)"
+   },
+   {
+    "el": "",
+    "h": "Play / pause (space): steps through the events"
+   },
+   {
+    "el": "",
+    "h": "Next event (.)"
+   },
+   {
+    "el": "",
+    "h": "Camera 1 · SW Cam · c1"
+   },
+   {
+    "el": "",
+    "h": "Camera 2 · NW Cam · c2"
+   },
+   {
+    "el": "",
+    "h": "Camera 3 · SE Cam · c3"
+   },
+   {
+    "el": "",
+    "h": "Camera 4 · NE Cam · c4"
+   },
+   {
+    "el": "0.5×1×4×",
+    "h": "Time on each event"
+   },
+   {
+    "el": "Live simBackground",
+    "h": "Every measurement here is simulated: the Sim (hangar.sim) renders cameras, scanners and platforms against the hidden object; nothing is measured on real hardware (R16). Watch a run live or leave it in the background (S5) · planned: needs run progress from the backend"
+   }
+  ],
+  "bare": [
+   "Product",
+   "Field of view"
+  ]
+ },
+ "ENV/ENV.PLC": {
+  "text": [
+   "Denominator 19,608 in-volume cells (recount agrees), pitch 2 m, grid 40 × 36 × 16, crane bridge x -12 m, minimum 2 views per cell. Overlapping views count once. Figures recounted here from the cell arrays; stated values below come from coverage.json.",
+   "Same for all: Required views 2 · ≥ 1 view 100.0 % · Blind cells 0 · Views ≥ 60° 62.5 % · GSD p95 – · Denominator 19,608 · Crane x -12 m.",
+   "Same grid pitch and denominator across layouts."
+  ],
+  "hints": [
+   {
+    "el": "HSC",
+    "h": "GMR Hangar Scan Challenge"
+   },
+   {
+    "el": "Scene",
+    "h": "<b>Scene</b> · Up to date<br>Load only the hangar map and define the search volume and assumptions every later stage uses."
+   },
+   {
+    "el": "Envelope",
+    "h": "<b>Envelope</b> · Not run yet<br>Find the object with fixed cameras and hand pass 2 a machine-readable envelope, without reading truth."
+   },
+   {
+    "el": "Sensors",
+    "h": "<b>Sensors</b> · experimental P0<br>Choose commercial cameras by resolution at range, FoV, frame time and price.<br><span class=\"mono\">→ Camera shortlist with one selection</span><br><span class=\"mono\">catalog</span>"
+   },
+   {
+    "el": "Placement",
+    "h": "<b>Placement</b> · experimental P0<br>Save mounted cameras as one input to whole-design validation.<br><span class=\"mono\">→ Saved camera layout</span><br><span class=\"mono\">design</span>"
+   },
+   {
+    "el": "Camera views",
+    "h": "<b>Camera views</b> · experimental P0<br>Show coverage of the search volume and, with an object run, of the model (truth-labelled).<br><span class=\"mono\">→ Coverage maps</span><br><span class=\"mono\">design · kernel.coverage · judge</span>"
+   },
+   {
+    "el": "Run",
+    "h": "<b>Run</b> · experimental P0<br>Classify every cell as candidate, ruled out or unresolved from measurements only.<br><span class=\"mono\">→ envelope.json</span><br><span class=\"mono\">system.envelope · system.envelope.carve · sim.cameras</span>"
+   },
+   {
+    "el": "Scan",
+    "h": "<b>Scan</b> · Not run yet<br>Capture the object surface with mobile or fixed scanners guided by the envelope, then register and merge."
+   },
+   {
+    "el": "Score",
+    "h": "<b>Score</b> · Not run yet<br>Score each case against truth on the brief's criteria; nothing feeds back into design."
+   },
+   {
+    "el": "Submit",
+    "h": "<b>Submit</b> · Not run yet<br>Produce every submission item from the frozen design and verify it against the rules."
+   },
+   {
+    "el": "BOM$200",
+    "h": "<b>Bill of materials</b> · Synthetic fixture × 2<br>$200, range $160–$240 · warn<br>Click for lines"
+   },
+   {
+    "el": "Sensors2/20",
+    "h": "<b>Perception sensors</b> (R4: at most 20, fixed and mobile together)<br>2 counted in Synthetic fixture × 2"
+   },
+   {
+    "el": "",
+    "h": "Five steps through the system"
+   },
+   {
+    "el": "",
+    "h": "Rules: search the challenge digest"
+   },
+   {
+    "el": "",
+    "h": "Blueprint: the workflow sheet, modules and roadmap (opens in a new tab)"
+   },
+   {
+    "el": "",
+    "h": "Theme: auto. Click for light"
+   },
+   {
+    "el": "",
+    "h": "<b>Placement</b> · experimental P0<br>Save mounted cameras as one input to whole-design validation.<br><span class=\"mono\">→ Saved camera layout</span><br><span class=\"mono\">design</span>"
+   },
+   {
+    "el": "",
+    "h": "Collapse panel ([)"
+   },
+   {
+    "el": "",
+    "h": "<b>Mounts</b> · experimental P0<br>Attach every mount to mapped structure; flag unknown clearance; price structures.<br><span class=\"mono\">→ Mount list</span><br><span class=\"mono\">design</span>"
+   },
+   {
+    "el": "",
+    "h": "<b>Layout</b> · experimental P0<br>Choose among named layouts, never raw coordinate lists.<br><span class=\"mono\">→ Installation</span><br><span class=\"mono\">design</span>"
+   },
+   {
+    "el": "Layout",
+    "h": "Every layout file in config/layouts and agents/research/*/layouts; Vol and Probe from each layout's design study"
+   },
+   {
+    "el": "Vol",
+    "h": "Search volume seen by 3+ cameras, %"
+   },
+   {
+    "el": "Probe",
+    "h": "Cell-direction probes seen by 3+ cameras, %"
+   },
+   {
+    "el": "⇆",
+    "h": "Compare in the summary (at most three)"
+   },
+   {
+    "el": "best8_corners––Generate",
+    "h": "config/layouts/best8_corners.installation.json (config)"
+   },
+   {
+    "el": "Generate",
+    "h": "Run tools/design_study.py on config/layouts/best8_corners.installation.json (about a minute)"
+   },
+   {
+    "el": "multiview8––Generate",
+    "h": "config/layouts/multiview8.installation.json (config)"
+   },
+   {
+    "el": "Generate",
+    "h": "Run tools/design_study.py on config/layouts/multiview8.installation.json (about a minute)"
+   },
+   {
+    "el": "multiview8c03––Generate",
+    "h": "config/layouts/multiview8c03.installation.json (config)"
+   },
+   {
+    "el": "Generate",
+    "h": "Run tools/design_study.py on config/layouts/multiview8c03.installation.json (about a minute)"
+   },
+   {
+    "el": "multiview8cav30––Generate",
+    "h": "config/layouts/multiview8cav30.installation.json (config)"
+   },
+   {
+    "el": "Generate",
+    "h": "Run tools/design_study.py on config/layouts/multiview8cav30.installation.json (about a minute)"
+   },
+   {
+    "el": "old12_perimeter8_plus_best_roof4––Genera",
+    "h": "config/layouts/old12.installation.json (config)"
+   },
+   {
+    "el": "Generate",
+    "h": "Run tools/design_study.py on config/layouts/old12.installation.json (about a minute)"
+   },
+   {
+    "el": "cardinal8_roll0––Generate",
+    "h": "agents/research/envelope/layouts/cardinal8_roll0.installation.json (envelope)"
+   },
+   {
+    "el": "Generate",
+    "h": "Run tools/design_study.py on agents/research/envelope/layouts/cardinal8_roll0.installation.json (about a minute)"
+   },
+   {
+    "el": "cardinal8_roll90––Generate",
+    "h": "agents/research/envelope/layouts/cardinal8_roll90.installation.json (envelope)"
+   },
+   {
+    "el": "Generate",
+    "h": "Run tools/design_study.py on agents/research/envelope/layouts/cardinal8_roll90.installation.json (about a minute)"
+   },
+   {
+    "el": "Site modificationsP2",
+    "h": "<b>Site modifications</b> · planned P2<br>Price each modification and always compare against a run without it (D5).<br><span class=\"mono\">→ Site mods</span><br><span class=\"mono\">design.patterns</span>"
+   },
+   {
+    "el": "Placement",
+    "h": "Order: gates (must pass) first, then score weight (M1 coverage 30 %, M2 hardware 25 %, M3 time 20 %, M5 presentation 15 %, M4 quality 10 %, M6 cost)"
+   },
+   {
+    "el": "",
+    "h": "Collapse panel (])"
+   },
+   {
+    "el": "",
+    "h": "<b>Installation summary</b> · experimental P0<br>Show sensors used of 20, installation cost and flagged mounts.<br><span class=\"mono\">→ Summary</span><br><span class=\"mono\">design</span>"
+   },
+   {
+    "el": "2 gates",
+    "h": "Must pass: R4 At most 20 perception sensors · R13 Priced BOM"
+   },
+   {
+    "el": "",
+    "h": "Calc · Display only · Cells meeting required views ÷ included cells × 100"
+   },
+   {
+    "el": "≥ 2 views (required)",
+    "h": "≥ 2 views (required)"
+   },
+   {
+    "el": "",
+    "h": "Calc · Display only · Cells with at least one view ÷ included cells × 100"
+   },
+   {
+    "el": "≥ 1 view",
+    "h": "≥ 1 view"
+   },
+   {
+    "el": "",
+    "h": "Calc · Display only · Included cells minus cells with at least one view"
+   },
+   {
+    "el": "Blind cells",
+    "h": "Blind cells"
+   },
+   {
+    "el": "",
+    "h": "Calc · Display only · Cells with separated views ÷ included cells × 100"
+   },
+   {
+    "el": "Views ≥ 60° apart",
+    "h": "Views ≥ 60° apart"
+   },
+   {
+    "el": "",
+    "h": "Reported · GSD p95"
+   },
+   {
+    "el": "GSD p95",
+    "h": "GSD p95"
+   },
+   {
+    "el": "",
+    "h": "Reported · Worst blocker"
+   },
+   {
+    "el": "Worst blocker",
+    "h": "Worst blocker"
+   },
+   {
+    "el": "",
+    "h": "<b>Compare layouts</b> · experimental P1<br>Compare coverage, GSD, cost and views lost on the same suite.<br><span class=\"mono\">→ Deltas</span><br><span class=\"mono\">design</span>"
+   },
+   {
+    "el": "M1 30%",
+    "h": "Point cloud coverage (30%)"
+   },
+   {
+    "el": "Iso",
+    "h": "View from iso"
+   },
+   {
+    "el": "Top",
+    "h": "View from top"
+   },
+   {
+    "el": "Front",
+    "h": "View from front"
+   },
+   {
+    "el": "Side",
+    "h": "View from side"
+   },
+   {
+    "el": "Fit object",
+    "h": "Show and frame the placed object"
+   },
+   {
+    "el": "Fit hangar",
+    "h": "Return to the full hangar"
+   },
+   {
+    "el": "Object",
+    "h": "Actual placed mesh · evaluation truth only"
+   },
+   {
+    "el": "Cameras",
+    "h": "Installed cameras and fields of view"
+   },
+   {
+    "el": "Camera views",
+    "h": "Selected camera-views study, or how many fixed cameras (roof included) see each 1 m cell"
+   },
+   {
+    "el": "Hangar",
+    "h": "Hangar structure"
+   },
+   {
+    "el": "Targets",
+    "h": "Site treatments: surveyed wall targets the platforms localise on, and notional floor targets"
+   },
+   {
+    "el": "Volume",
+    "h": "Search volume outline"
+   },
+   {
+    "el": "Full height",
+    "h": "Every cell, floor to roof"
+   },
+   {
+    "el": "Floor 0–3 m",
+    "h": "Only the floor slab, where an object sits"
+   },
+   {
+    "el": "Candidate",
+    "h": "No matching Envelope · Run to generate"
+   },
+   {
+    "el": "Unresolved",
+    "h": "No matching Envelope · Run to generate"
+   },
+   {
+    "el": "Ruled out",
+    "h": "No matching Envelope · Run to generate"
+   },
+   {
+    "el": "Objectdemo-787b787concave-machinemast-gu",
+    "h": "<b>Simulated scenario</b> · truth (D25)<br>The object exists only here; System never reads it."
+   },
+   {
+    "el": "Posea",
+    "h": "<b>Simulated scenario</b> · truth (D25)<br>The object exists only here; System never reads it."
+   },
+   {
+    "el": "Faultsnone",
+    "h": "<b>Faults</b> · experimental P1<br>Inject realistic faults; they propagate into coverage and scores.<br><span class=\"mono\">→ Fault set</span><br><span class=\"mono\">sim.cameras</span>"
+   },
+   {
+    "el": "",
+    "h": "Previous event (,)"
+   },
+   {
+    "el": "",
+    "h": "Play / pause (space): steps through the events"
+   },
+   {
+    "el": "",
+    "h": "Next event (.)"
+   },
+   {
+    "el": "",
+    "h": "Camera 1 · SW Cam · c1"
+   },
+   {
+    "el": "",
+    "h": "Camera 2 · NW Cam · c2"
+   },
+   {
+    "el": "",
+    "h": "Camera 3 · SE Cam · c3"
+   },
+   {
+    "el": "",
+    "h": "Camera 4 · NE Cam · c4"
+   },
+   {
+    "el": "0.5×1×4×",
+    "h": "Time on each event"
+   },
+   {
+    "el": "Live simBackground",
+    "h": "Every measurement here is simulated: the Sim (hangar.sim) renders cameras, scanners and platforms against the hidden object; nothing is measured on real hardware (R16). Watch a run live or leave it in the background (S5) · planned: needs run progress from the backend"
+   }
+  ],
+  "bare": []
+ },
+ "ENV/ENV.COV": {
+  "text": [
+   "No design study for demo-4.uv run --locked python tools/design_study.py config/layouts/demo-4.installation.json",
+   "No truth exposure for concave-machine/a.uv run --locked python tools/run_case.py --case concave-machine --placement a"
+  ],
+  "hints": [
+   {
+    "el": "HSC",
+    "h": "GMR Hangar Scan Challenge"
+   },
+   {
+    "el": "Scene",
+    "h": "<b>Scene</b> · Up to date<br>Load only the hangar map and define the search volume and assumptions every later stage uses."
+   },
+   {
+    "el": "Envelope",
+    "h": "<b>Envelope</b> · Not run yet<br>Find the object with fixed cameras and hand pass 2 a machine-readable envelope, without reading truth."
+   },
+   {
+    "el": "Sensors",
+    "h": "<b>Sensors</b> · experimental P0<br>Choose commercial cameras by resolution at range, FoV, frame time and price.<br><span class=\"mono\">→ Camera shortlist with one selection</span><br><span class=\"mono\">catalog</span>"
+   },
+   {
+    "el": "Placement",
+    "h": "<b>Placement</b> · experimental P0<br>Save mounted cameras as one input to whole-design validation.<br><span class=\"mono\">→ Saved camera layout</span><br><span class=\"mono\">design</span>"
+   },
+   {
+    "el": "Camera views",
+    "h": "<b>Camera views</b> · experimental P0<br>Show coverage of the search volume and, with an object run, of the model (truth-labelled).<br><span class=\"mono\">→ Coverage maps</span><br><span class=\"mono\">design · kernel.coverage · judge</span>"
+   },
+   {
+    "el": "Run",
+    "h": "<b>Run</b> · experimental P0<br>Classify every cell as candidate, ruled out or unresolved from measurements only.<br><span class=\"mono\">→ envelope.json</span><br><span class=\"mono\">system.envelope · system.envelope.carve · sim.cameras</span>"
+   },
+   {
+    "el": "Scan",
+    "h": "<b>Scan</b> · Not run yet<br>Capture the object surface with mobile or fixed scanners guided by the envelope, then register and merge."
+   },
+   {
+    "el": "Score",
+    "h": "<b>Score</b> · Not run yet<br>Score each case against truth on the brief's criteria; nothing feeds back into design."
+   },
+   {
+    "el": "Submit",
+    "h": "<b>Submit</b> · Not run yet<br>Produce every submission item from the frozen design and verify it against the rules."
+   },
+   {
+    "el": "BOM$200",
+    "h": "<b>Bill of materials</b> · Synthetic fixture × 2<br>$200, range $160–$240 · warn<br>Click for lines"
+   },
+   {
+    "el": "Sensors2/20",
+    "h": "<b>Perception sensors</b> (R4: at most 20, fixed and mobile together)<br>2 counted in Synthetic fixture × 2"
+   },
+   {
+    "el": "",
+    "h": "Five steps through the system"
+   },
+   {
+    "el": "",
+    "h": "Rules: search the challenge digest"
+   },
+   {
+    "el": "",
+    "h": "Blueprint: the workflow sheet, modules and roadmap (opens in a new tab)"
+   },
+   {
+    "el": "",
+    "h": "Theme: auto. Click for light"
+   },
+   {
+    "el": "",
+    "h": "<b>Camera views</b> · experimental P0<br>Show coverage of the search volume and, with an object run, of the model (truth-labelled).<br><span class=\"mono\">→ Coverage maps</span><br><span class=\"mono\">design · kernel.coverage · judge</span>"
+   },
+   {
+    "el": "",
+    "h": "Collapse panel ([)"
+   },
+   {
+    "el": "",
+    "h": "<b>Painted hangar</b> · experimental P0<br>Colour surfaces by camera count; select one camera to see what it paints.<br><span class=\"mono\">→ Overlap map</span><br><span class=\"mono\">design</span>"
+   },
+   {
+    "el": "",
+    "h": "<b>Multi-view slices</b> · experimental P1<br>Show multi-view coverage slices and up-facing views.<br><span class=\"mono\">→ Slices</span><br><span class=\"mono\">design</span>"
+   },
+   {
+    "el": "",
+    "h": "<b>Hangar occlusion</b> · experimental P1<br>Classify seen, hidden by hangar and out of frame; list blockers by part.<br><span class=\"mono\">→ Occlusion classes</span><br><span class=\"mono\">design</span>"
+   },
+   {
+    "el": "",
+    "h": "<b>Model coverage (truth)</b> · experimental P0<br>Show per-camera model coverage and bounding-box occlusion, with a truth pill (D25).<br><span class=\"mono\">→ Exposure</span><br><span class=\"mono\">judge</span>"
+   },
+   {
+    "el": "Camera views",
+    "h": "Order: gates (must pass) first, then score weight (M1 coverage 30 %, M2 hardware 25 %, M3 time 20 %, M5 presentation 15 %, M4 quality 10 %, M6 cost)"
+   },
+   {
+    "el": "",
+    "h": "Collapse panel (])"
+   },
+   {
+    "el": "",
+    "h": "<b>Camera views summary</b> · experimental P0<br>Report denominator, grid pitch, crane state and minimum views per cell.<br><span class=\"mono\">→ Summary</span><br><span class=\"mono\">design</span>"
+   },
+   {
+    "el": "Iso",
+    "h": "View from iso"
+   },
+   {
+    "el": "Top",
+    "h": "View from top"
+   },
+   {
+    "el": "Front",
+    "h": "View from front"
+   },
+   {
+    "el": "Side",
+    "h": "View from side"
+   },
+   {
+    "el": "Fit object",
+    "h": "Show and frame the placed object"
+   },
+   {
+    "el": "Fit hangar",
+    "h": "Return to the full hangar"
+   },
+   {
+    "el": "Object",
+    "h": "Actual placed mesh · evaluation truth only"
+   },
+   {
+    "el": "Cameras",
+    "h": "Installed cameras and fields of view"
+   },
+   {
+    "el": "Camera views",
+    "h": "Selected camera-views study, or how many fixed cameras (roof included) see each 1 m cell"
+   },
+   {
+    "el": "Hangar",
+    "h": "Hangar structure"
+   },
+   {
+    "el": "Targets",
+    "h": "Site treatments: surveyed wall targets the platforms localise on, and notional floor targets"
+   },
+   {
+    "el": "Volume",
+    "h": "Search volume outline"
+   },
+   {
+    "el": "Full height",
+    "h": "Every cell, floor to roof"
+   },
+   {
+    "el": "Floor 0–3 m",
+    "h": "Only the floor slab, where an object sits"
+   },
+   {
+    "el": "Candidate",
+    "h": "No matching Envelope · Run to generate"
+   },
+   {
+    "el": "Unresolved",
+    "h": "No matching Envelope · Run to generate"
+   },
+   {
+    "el": "Ruled out",
+    "h": "No matching Envelope · Run to generate"
+   },
+   {
+    "el": "Objectdemo-787b787concave-machinemast-gu",
+    "h": "<b>Simulated scenario</b> · truth (D25)<br>The object exists only here; System never reads it."
+   },
+   {
+    "el": "Posea",
+    "h": "<b>Simulated scenario</b> · truth (D25)<br>The object exists only here; System never reads it."
+   },
+   {
+    "el": "Faultsnone",
+    "h": "<b>Faults</b> · experimental P1<br>Inject realistic faults; they propagate into coverage and scores.<br><span class=\"mono\">→ Fault set</span><br><span class=\"mono\">sim.cameras</span>"
+   },
+   {
+    "el": "",
+    "h": "Previous event (,)"
+   },
+   {
+    "el": "",
+    "h": "Play / pause (space): steps through the events"
+   },
+   {
+    "el": "",
+    "h": "Next event (.)"
+   },
+   {
+    "el": "",
+    "h": "Camera 1 · SW Cam · c1"
+   },
+   {
+    "el": "",
+    "h": "Camera 2 · NW Cam · c2"
+   },
+   {
+    "el": "",
+    "h": "Camera 3 · SE Cam · c3"
+   },
+   {
+    "el": "",
+    "h": "Camera 4 · NE Cam · c4"
+   },
+   {
+    "el": "0.5×1×4×",
+    "h": "Time on each event"
+   },
+   {
+    "el": "Live simBackground",
+    "h": "Every measurement here is simulated: the Sim (hangar.sim) renders cameras, scanners and platforms against the hidden object; nothing is measured on real hardware (R16). Watch a run live or leave it in the background (S5) · planned: needs run progress from the backend"
+   }
+  ],
+  "bare": []
+ },
+ "ENV/ENV.RUN": {
+  "text": [
+   "No matching Envelope for concave-machine / a on demo-4. Choose Run in the top bar.",
+   "No scan targets for this selection.",
+   "No Judge score for this run.uv run --locked python tools/run_case.py --case concave-machine --placement a"
+  ],
+  "hints": [
+   {
+    "el": "HSC",
+    "h": "GMR Hangar Scan Challenge"
+   },
+   {
+    "el": "Scene",
+    "h": "<b>Scene</b> · Up to date<br>Load only the hangar map and define the search volume and assumptions every later stage uses."
+   },
+   {
+    "el": "Envelope",
+    "h": "<b>Envelope</b> · Not run yet<br>Find the object with fixed cameras and hand pass 2 a machine-readable envelope, without reading truth."
+   },
+   {
+    "el": "Sensors",
+    "h": "<b>Sensors</b> · experimental P0<br>Choose commercial cameras by resolution at range, FoV, frame time and price.<br><span class=\"mono\">→ Camera shortlist with one selection</span><br><span class=\"mono\">catalog</span>"
+   },
+   {
+    "el": "Placement",
+    "h": "<b>Placement</b> · experimental P0<br>Save mounted cameras as one input to whole-design validation.<br><span class=\"mono\">→ Saved camera layout</span><br><span class=\"mono\">design</span>"
+   },
+   {
+    "el": "Camera views",
+    "h": "<b>Camera views</b> · experimental P0<br>Show coverage of the search volume and, with an object run, of the model (truth-labelled).<br><span class=\"mono\">→ Coverage maps</span><br><span class=\"mono\">design · kernel.coverage · judge</span>"
+   },
+   {
+    "el": "Run",
+    "h": "<b>Run</b> · experimental P0<br>Classify every cell as candidate, ruled out or unresolved from measurements only.<br><span class=\"mono\">→ envelope.json</span><br><span class=\"mono\">system.envelope · system.envelope.carve · sim.cameras</span>"
+   },
+   {
+    "el": "Scan",
+    "h": "<b>Scan</b> · Not run yet<br>Capture the object surface with mobile or fixed scanners guided by the envelope, then register and merge."
+   },
+   {
+    "el": "Score",
+    "h": "<b>Score</b> · Not run yet<br>Score each case against truth on the brief's criteria; nothing feeds back into design."
+   },
+   {
+    "el": "Submit",
+    "h": "<b>Submit</b> · Not run yet<br>Produce every submission item from the frozen design and verify it against the rules."
+   },
+   {
+    "el": "BOM$200",
+    "h": "<b>Bill of materials</b> · Synthetic fixture × 2<br>$200, range $160–$240 · warn<br>Click for lines"
+   },
+   {
+    "el": "Sensors2/20",
+    "h": "<b>Perception sensors</b> (R4: at most 20, fixed and mobile together)<br>2 counted in Synthetic fixture × 2"
+   },
+   {
+    "el": "",
+    "h": "Five steps through the system"
+   },
+   {
+    "el": "",
+    "h": "Rules: search the challenge digest"
+   },
+   {
+    "el": "",
+    "h": "Blueprint: the workflow sheet, modules and roadmap (opens in a new tab)"
+   },
+   {
+    "el": "",
+    "h": "Theme: auto. Click for light"
+   },
+   {
+    "el": "",
+    "h": "<b>Run</b> · experimental P0<br>Classify every cell as candidate, ruled out or unresolved from measurements only.<br><span class=\"mono\">→ envelope.json</span><br><span class=\"mono\">system.envelope · system.envelope.carve · sim.cameras</span>"
+   },
+   {
+    "el": "",
+    "h": "Collapse panel ([)"
+   },
+   {
+    "el": "",
+    "h": "<b>View</b> · experimental P1<br>Switch the canvas between classes and truth and scan targets; carve parameters show under Envelope summary.<br><span class=\"mono\">→ View controls</span><br><span class=\"mono\">system.envelope.carve</span>"
+   },
+   {
+    "el": "Run",
+    "h": "Order: gates (must pass) first, then score weight (M1 coverage 30 %, M2 hardware 25 %, M3 time 20 %, M5 presentation 15 %, M4 quality 10 %, M6 cost)"
+   },
+   {
+    "el": "",
+    "h": "Collapse panel (])"
+   },
+   {
+    "el": "",
+    "h": "<b>Inputs</b> · experimental P0<br>Use only rendered measurements; a blocked or invalid pixel is no evidence.<br><span class=\"mono\">→ Change masks</span><br><span class=\"mono\">sim.cameras</span>"
+   },
+   {
+    "el": "",
+    "h": "<b>Scan targets</b> · experimental P0<br>List truth-free boundary patches, gaps and keep-out by access (ground robot, drone) for the scan planners.<br><span class=\"mono\">→ scan_targets.json</span><br><span class=\"mono\">system.scan_targets</span>"
+   },
+   {
+    "el": "M1 30%",
+    "h": "Point cloud coverage (30%)"
+   },
+   {
+    "el": "",
+    "h": "<b>Envelope summary</b> · experimental P0<br>Show volumes against the whole search volume; an all-space or empty envelope fails.<br><span class=\"mono\">→ Volumes</span><br><span class=\"mono\">system.envelope</span>"
+   },
+   {
+    "el": "",
+    "h": "<b>Regions</b> · experimental P1<br>List regions in world coordinates with evidence quality and the next observation needed.<br><span class=\"mono\">→ Region list</span><br><span class=\"mono\">system.envelope</span>"
+   },
+   {
+    "el": "",
+    "h": "<b>Envelope vs truth</b> · experimental P0<br>Show truth-labelled retained surface and candidate cells per sampled surface cell.<br><span class=\"mono\">→ Score</span><br><span class=\"mono\">judge</span>"
+   },
+   {
+    "el": "truth",
+    "h": "Simulator truth, shown for evaluation only (D25)"
+   },
+   {
+    "el": "Iso",
+    "h": "View from iso"
+   },
+   {
+    "el": "Top",
+    "h": "View from top"
+   },
+   {
+    "el": "Front",
+    "h": "View from front"
+   },
+   {
+    "el": "Side",
+    "h": "View from side"
+   },
+   {
+    "el": "Fit object",
+    "h": "Show and frame the placed object"
+   },
+   {
+    "el": "Fit hangar",
+    "h": "Return to the full hangar"
+   },
+   {
+    "el": "Object",
+    "h": "Actual placed mesh · evaluation truth only"
+   },
+   {
+    "el": "Cameras",
+    "h": "Installed cameras and fields of view"
+   },
+   {
+    "el": "Camera views",
+    "h": "Selected camera-views study, or how many fixed cameras (roof included) see each 1 m cell"
+   },
+   {
+    "el": "Hangar",
+    "h": "Hangar structure"
+   },
+   {
+    "el": "Targets",
+    "h": "Site treatments: surveyed wall targets the platforms localise on, and notional floor targets"
+   },
+   {
+    "el": "Volume",
+    "h": "Search volume outline"
+   },
+   {
+    "el": "Candidate",
+    "h": "No matching Envelope · Run to generate"
+   },
+   {
+    "el": "Unresolved",
+    "h": "No matching Envelope · Run to generate"
+   },
+   {
+    "el": "Ruled out",
+    "h": "No matching Envelope · Run to generate"
+   },
+   {
+    "el": "Objectdemo-787b787concave-machinemast-gu",
+    "h": "<b>Simulated scenario</b> · truth (D25)<br>The object exists only here; System never reads it."
+   },
+   {
+    "el": "Posea",
+    "h": "<b>Simulated scenario</b> · truth (D25)<br>The object exists only here; System never reads it."
+   },
+   {
+    "el": "Faultsnone",
+    "h": "<b>Faults</b> · experimental P1<br>Inject realistic faults; they propagate into coverage and scores.<br><span class=\"mono\">→ Fault set</span><br><span class=\"mono\">sim.cameras</span>"
+   },
+   {
+    "el": "",
+    "h": "Previous event (,)"
+   },
+   {
+    "el": "",
+    "h": "Play / pause (space): steps through the events"
+   },
+   {
+    "el": "",
+    "h": "Next event (.)"
+   },
+   {
+    "el": "",
+    "h": "Camera 1 · SW Cam · c1"
+   },
+   {
+    "el": "",
+    "h": "Camera 2 · NW Cam · c2"
+   },
+   {
+    "el": "",
+    "h": "Camera 3 · SE Cam · c3"
+   },
+   {
+    "el": "",
+    "h": "Camera 4 · NE Cam · c4"
+   },
+   {
+    "el": "0.5×1×4×",
+    "h": "Time on each event"
+   },
+   {
+    "el": "Live simBackground",
+    "h": "Every measurement here is simulated: the Sim (hangar.sim) renders cameras, scanners and platforms against the hidden object; nothing is measured on real hardware (R16). Watch a run live or leave it in the background (S5) · planned: needs run progress from the backend"
+   }
+  ],
+  "bare": []
+ },
+ "SCAN/SCAN.SEN": {
+  "text": [
+   "No depth sensors in the catalogue.uv run --locked python tools/bom.py --all",
+   "No scan run yet. Run a depth scan, for example:uv run --locked python tools/run_scan.py .local/objects/small-part/model.stl --out runs/scan/small-part --spacing-mm 20"
+  ],
+  "hints": [
+   {
+    "el": "HSC",
+    "h": "GMR Hangar Scan Challenge"
+   },
+   {
+    "el": "Scene",
+    "h": "<b>Scene</b> · Up to date<br>Load only the hangar map and define the search volume and assumptions every later stage uses."
+   },
+   {
+    "el": "Envelope",
+    "h": "<b>Envelope</b> · Not run yet<br>Find the object with fixed cameras and hand pass 2 a machine-readable envelope, without reading truth."
+   },
+   {
+    "el": "Scan",
+    "h": "<b>Scan</b> · Not run yet<br>Capture the object surface with mobile or fixed scanners guided by the envelope, then register and merge."
+   },
+   {
+    "el": "Sensors",
+    "h": "<b>Sensors</b> · experimental P0<br>Choose commercial TLS, lidar or structured-light scanners with derated noise.<br><span class=\"mono\">→ Scanner selection</span><br><span class=\"mono\">catalog · sim.scanners</span>"
+   },
+   {
+    "el": "Platforms",
+    "h": "<b>Platforms</b> · experimental P0<br>Choose real platforms and model their reach, payload, speed and batteries.<br><span class=\"mono\">→ Platform set</span><br><span class=\"mono\">sim.platforms</span>"
+   },
+   {
+    "el": "Motion",
+    "h": "<b>Motion</b> · experimental P0<br>Plan stations and paths from the envelope through unseen geometry and execute them without touching the object.<br><span class=\"mono\">→ Scan plan and executed timeline</span><br><span class=\"mono\">system.planning · sim.platforms</span>"
+   },
+   {
+    "el": "Cloud",
+    "h": "<b>Cloud</b> · experimental P0<br>Estimate every pose, register and merge scans into one world-frame object PLY.<br><span class=\"mono\">→ Stitched PLY</span><br><span class=\"mono\">system.localization · system.fusion</span>"
+   },
+   {
+    "el": "Score",
+    "h": "<b>Score</b> · Not run yet<br>Score each case against truth on the brief's criteria; nothing feeds back into design."
+   },
+   {
+    "el": "Submit",
+    "h": "<b>Submit</b> · Not run yet<br>Produce every submission item from the frozen design and verify it against the rules."
+   },
+   {
+    "el": "BOM$200",
+    "h": "<b>Bill of materials</b> · Synthetic fixture × 2<br>$200, range $160–$240 · warn<br>Click for lines"
+   },
+   {
+    "el": "Sensors2/20",
+    "h": "<b>Perception sensors</b> (R4: at most 20, fixed and mobile together)<br>2 counted in Synthetic fixture × 2"
+   },
+   {
+    "el": "",
+    "h": "Five steps through the system"
+   },
+   {
+    "el": "",
+    "h": "Rules: search the challenge digest"
+   },
+   {
+    "el": "",
+    "h": "Blueprint: the workflow sheet, modules and roadmap (opens in a new tab)"
+   },
+   {
+    "el": "",
+    "h": "Theme: auto. Click for light"
+   },
+   {
+    "el": "",
+    "h": "<b>Sensors</b> · experimental P0<br>Choose commercial TLS, lidar or structured-light scanners with derated noise.<br><span class=\"mono\">→ Scanner selection</span><br><span class=\"mono\">catalog · sim.scanners</span>"
+   },
+   {
+    "el": "",
+    "h": "Collapse panel ([)"
+   },
+   {
+    "el": "",
+    "h": "<b>Configuration</b> · experimental P0<br>Show every sensor of the selected assembly with quantity, carrier and role; add sensors to grow the set (roadmap).<br><span class=\"mono\">→ Sensor set</span><br><span class=\"mono\">catalog</span>"
+   },
+   {
+    "el": "+ Sensor",
+    "h": "Roadmap: add a sensor to the configuration and re-run the sketch sims. Not built yet."
+   },
+   {
+    "el": "",
+    "h": "<b>Shortlist</b> · experimental P0<br>Shortlist scanners from graded catalog entries.<br><span class=\"mono\">→ Shortlist</span><br><span class=\"mono\">catalog</span>"
+   },
+   {
+    "el": "",
+    "h": "<b>Mode and accuracy</b> · experimental P0<br>Pick real scan modes; derated noise drives Sim.<br><span class=\"mono\">→ Scan mode</span><br><span class=\"mono\">sim.scanners</span>"
+   },
+   {
+    "el": "Sensors",
+    "h": "Order: gates (must pass) first, then score weight (M1 coverage 30 %, M2 hardware 25 %, M3 time 20 %, M5 presentation 15 %, M4 quality 10 %, M6 cost)"
+   },
+   {
+    "el": "",
+    "h": "Collapse panel (])"
+   },
+   {
+    "el": "",
+    "h": "<b>Product card</b> · experimental P1<br>Same card groups as cameras.<br><span class=\"mono\">→ Product card</span><br><span class=\"mono\">catalog</span>"
+   },
+   {
+    "el": "3 gates",
+    "h": "Must pass: R1 Commercial products only · R2 Real, derated specs · S3 Sensor config file"
+   },
+   {
+    "el": "Iso",
+    "h": "View from iso"
+   },
+   {
+    "el": "Top",
+    "h": "View from top"
+   },
+   {
+    "el": "Front",
+    "h": "View from front"
+   },
+   {
+    "el": "Side",
+    "h": "View from side"
+   },
+   {
+    "el": "Fit object",
+    "h": "Show and frame the placed object"
+   },
+   {
+    "el": "Fit hangar",
+    "h": "Return to the full hangar"
+   },
+   {
+    "el": "Object",
+    "h": "Actual placed mesh · evaluation truth only"
+   },
+   {
+    "el": "Cameras",
+    "h": "Installed cameras and fields of view"
+   },
+   {
+    "el": "Camera views",
+    "h": "How many fixed cameras (all 8, roof included) see each 1 m cell of the installation grid. Scan coverage within 3 / 100 mm is in Score."
+   },
+   {
+    "el": "Hangar",
+    "h": "Hangar structure"
+   },
+   {
+    "el": "Targets",
+    "h": "Site treatments: surveyed wall targets the platforms localise on, and notional floor targets"
+   },
+   {
+    "el": "Volume",
+    "h": "Search volume outline"
+   },
+   {
+    "el": "Candidate",
+    "h": "No matching Envelope · Run to generate"
+   },
+   {
+    "el": "Unresolved",
+    "h": "No matching Envelope · Run to generate"
+   },
+   {
+    "el": "Ruled out",
+    "h": "No matching Envelope · Run to generate"
+   },
+   {
+    "el": "Objectdemo-787b787concave-machinemast-gu",
+    "h": "<b>Simulated scenario</b> · truth (D25)<br>The object exists only here; System never reads it."
+   },
+   {
+    "el": "Posea",
+    "h": "<b>Simulated scenario</b> · truth (D25)<br>The object exists only here; System never reads it."
+   },
+   {
+    "el": "Faultsnone",
+    "h": "<b>Faults</b> · experimental P1<br>Inject realistic faults; they propagate into coverage and scores.<br><span class=\"mono\">→ Fault set</span><br><span class=\"mono\">sim.cameras</span>"
+   },
+   {
+    "el": "",
+    "h": "Previous event (,)"
+   },
+   {
+    "el": "",
+    "h": "Play / pause (space): steps through the events"
+   },
+   {
+    "el": "",
+    "h": "Next event (.)"
+   },
+   {
+    "el": "",
+    "h": "Camera 1 · SW Cam · c1"
+   },
+   {
+    "el": "",
+    "h": "Camera 2 · NW Cam · c2"
+   },
+   {
+    "el": "",
+    "h": "Camera 3 · SE Cam · c3"
+   },
+   {
+    "el": "",
+    "h": "Camera 4 · NE Cam · c4"
+   },
+   {
+    "el": "0.5×1×4×",
+    "h": "Time on each event"
+   },
+   {
+    "el": "Live simBackground",
+    "h": "Every measurement here is simulated: the Sim (hangar.sim) renders cameras, scanners and platforms against the hidden object; nothing is measured on real hardware (R16). Watch a run live or leave it in the background (S5) · planned: needs run progress from the backend"
+   }
+  ],
+  "bare": [
+   "perception sensors"
+  ]
+ },
+ "SCAN/SCAN.PLT": {
+  "text": [
+   "This assembly lists no platforms yet (draft).",
+   "Tested configuration of the selected assembly (pick it under Architecture). Untethered platforms only.",
+   "No laser scanners in the catalogue.uv run --locked python tools/bom.py --all",
+   "No ground platforms in the catalogue.uv run --locked python tools/bom.py --all",
+   "Undersides and sides up to 2.5 m.",
+   "No drones in the catalogue.uv run --locked python tools/bom.py --all",
+   "Tops and sides above 2.5 m."
+  ],
+  "hints": [
+   {
+    "el": "HSC",
+    "h": "GMR Hangar Scan Challenge"
+   },
+   {
+    "el": "Scene",
+    "h": "<b>Scene</b> · Up to date<br>Load only the hangar map and define the search volume and assumptions every later stage uses."
+   },
+   {
+    "el": "Envelope",
+    "h": "<b>Envelope</b> · Not run yet<br>Find the object with fixed cameras and hand pass 2 a machine-readable envelope, without reading truth."
+   },
+   {
+    "el": "Scan",
+    "h": "<b>Scan</b> · Not run yet<br>Capture the object surface with mobile or fixed scanners guided by the envelope, then register and merge."
+   },
+   {
+    "el": "Sensors",
+    "h": "<b>Sensors</b> · experimental P0<br>Choose commercial TLS, lidar or structured-light scanners with derated noise.<br><span class=\"mono\">→ Scanner selection</span><br><span class=\"mono\">catalog · sim.scanners</span>"
+   },
+   {
+    "el": "Platforms",
+    "h": "<b>Platforms</b> · experimental P0<br>Choose real platforms and model their reach, payload, speed and batteries.<br><span class=\"mono\">→ Platform set</span><br><span class=\"mono\">sim.platforms</span>"
+   },
+   {
+    "el": "Motion",
+    "h": "<b>Motion</b> · experimental P0<br>Plan stations and paths from the envelope through unseen geometry and execute them without touching the object.<br><span class=\"mono\">→ Scan plan and executed timeline</span><br><span class=\"mono\">system.planning · sim.platforms</span>"
+   },
+   {
+    "el": "Cloud",
+    "h": "<b>Cloud</b> · experimental P0<br>Estimate every pose, register and merge scans into one world-frame object PLY.<br><span class=\"mono\">→ Stitched PLY</span><br><span class=\"mono\">system.localization · system.fusion</span>"
+   },
+   {
+    "el": "Score",
+    "h": "<b>Score</b> · Not run yet<br>Score each case against truth on the brief's criteria; nothing feeds back into design."
+   },
+   {
+    "el": "Submit",
+    "h": "<b>Submit</b> · Not run yet<br>Produce every submission item from the frozen design and verify it against the rules."
+   },
+   {
+    "el": "BOM$200",
+    "h": "<b>Bill of materials</b> · Synthetic fixture × 2<br>$200, range $160–$240 · warn<br>Click for lines"
+   },
+   {
+    "el": "Sensors2/20",
+    "h": "<b>Perception sensors</b> (R4: at most 20, fixed and mobile together)<br>2 counted in Synthetic fixture × 2"
+   },
+   {
+    "el": "",
+    "h": "Five steps through the system"
+   },
+   {
+    "el": "",
+    "h": "Rules: search the challenge digest"
+   },
+   {
+    "el": "",
+    "h": "Blueprint: the workflow sheet, modules and roadmap (opens in a new tab)"
+   },
+   {
+    "el": "",
+    "h": "Theme: auto. Click for light"
+   },
+   {
+    "el": "",
+    "h": "<b>Platforms</b> · experimental P0<br>Choose real platforms and model their reach, payload, speed and batteries.<br><span class=\"mono\">→ Platform set</span><br><span class=\"mono\">sim.platforms</span>"
+   },
+   {
+    "el": "",
+    "h": "Collapse panel ([)"
+   },
+   {
+    "el": "",
+    "h": "<b>Fleet</b> · experimental P0<br>Show the final tested fleet from the selected assembly; add ground or air platforms to build a multi-bot fleet (roadmap).<br><span class=\"mono\">→ Fleet config</span><br><span class=\"mono\">catalog · design.fleet</span>"
+   },
+   {
+    "el": "+ Ground robot",
+    "h": "Roadmap: add a ground robot to the configuration and re-run the sketch sims. Not built yet."
+   },
+   {
+    "el": "+ Drone",
+    "h": "Roadmap: add a drone to the configuration and re-run the sketch sims. Not built yet."
+   },
+   {
+    "el": "",
+    "h": "<b>Architecture</b> · experimental P0<br>Compare candidate architectures on coverage, time and cost.<br><span class=\"mono\">→ Architecture choice</span><br><span class=\"mono\">system.acquire · system.mobile · system.aerial</span>"
+   },
+   {
+    "el": "Synthetic fixture × 2$0.2k",
+    "h": "2 sensors counted (+0 unclear) · range $0.2k–$0.2k · compliance warn"
+   },
+   {
+    "el": "Synthetic fixture × 4$0.4k",
+    "h": "4 sensors counted (+0 unclear) · range $0.3k–$0.5k · compliance warn"
+   },
+   {
+    "el": "",
+    "h": "<b>Fixed TLS (fallback)</b> · experimental P1<br>Insurance fallback.<br><span class=\"mono\">→ Scan plan</span><br><span class=\"mono\">system.acquire · sim.scanners</span>"
+   },
+   {
+    "el": "",
+    "h": "<b>Ground mobile</b> · experimental P1<br>Spot with Trimble X9 selected by GP. Compare against the Husky configuration.<br><span class=\"mono\">→ Scan plan</span><br><span class=\"mono\">system.acquire · sim.platforms · system.mobile · sim.mobile · system.experiments.mobile</span>"
+   },
+   {
+    "el": "",
+    "h": "<b>Drone</b> · experimental P1<br>Phase A candidate (D19).<br><span class=\"mono\">→ Mission</span><br><span class=\"mono\">system.aerial · sim.drone</span>"
+   },
+   {
+    "el": "KinematicsP0",
+    "h": "<b>Kinematics</b> · planned P0<br>Use datasheet kinematics with derates.<br><span class=\"mono\">→ Platform model</span><br><span class=\"mono\">sim.platforms</span>"
+   },
+   {
+    "el": "BatteriesP0",
+    "h": "<b>Batteries</b> · planned P0<br>Model endurance, charge time and returns to charger.<br><span class=\"mono\">→ Battery model</span><br><span class=\"mono\">sim.platforms</span>"
+   },
+   {
+    "el": "Platforms",
+    "h": "Order: gates (must pass) first, then score weight (M1 coverage 30 %, M2 hardware 25 %, M3 time 20 %, M5 presentation 15 %, M4 quality 10 %, M6 cost)"
+   },
+   {
+    "el": "",
+    "h": "Collapse panel (])"
+   },
+   {
+    "el": "Platform cardP1",
+    "h": "<b>Platform card</b> · planned P1<br>Specs, battery, price and source; sensor tally of 20.<br><span class=\"mono\">→ Card</span><br><span class=\"mono\">catalog</span>"
+   },
+   {
+    "el": "Iso",
+    "h": "View from iso"
+   },
+   {
+    "el": "Top",
+    "h": "View from top"
+   },
+   {
+    "el": "Front",
+    "h": "View from front"
+   },
+   {
+    "el": "Side",
+    "h": "View from side"
+   },
+   {
+    "el": "Fit object",
+    "h": "Show and frame the placed object"
+   },
+   {
+    "el": "Fit hangar",
+    "h": "Return to the full hangar"
+   },
+   {
+    "el": "Object",
+    "h": "Actual placed mesh · evaluation truth only"
+   },
+   {
+    "el": "Cameras",
+    "h": "Installed cameras and fields of view"
+   },
+   {
+    "el": "Camera views",
+    "h": "How many fixed cameras (all 8, roof included) see each 1 m cell of the installation grid. Scan coverage within 3 / 100 mm is in Score."
+   },
+   {
+    "el": "Hangar",
+    "h": "Hangar structure"
+   },
+   {
+    "el": "Targets",
+    "h": "Site treatments: surveyed wall targets the platforms localise on, and notional floor targets"
+   },
+   {
+    "el": "Volume",
+    "h": "Search volume outline"
+   },
+   {
+    "el": "Candidate",
+    "h": "No matching Envelope · Run to generate"
+   },
+   {
+    "el": "Unresolved",
+    "h": "No matching Envelope · Run to generate"
+   },
+   {
+    "el": "Ruled out",
+    "h": "No matching Envelope · Run to generate"
+   },
+   {
+    "el": "Objectdemo-787b787concave-machinemast-gu",
+    "h": "<b>Simulated scenario</b> · truth (D25)<br>The object exists only here; System never reads it."
+   },
+   {
+    "el": "Posea",
+    "h": "<b>Simulated scenario</b> · truth (D25)<br>The object exists only here; System never reads it."
+   },
+   {
+    "el": "Faultsnone",
+    "h": "<b>Faults</b> · experimental P1<br>Inject realistic faults; they propagate into coverage and scores.<br><span class=\"mono\">→ Fault set</span><br><span class=\"mono\">sim.cameras</span>"
+   },
+   {
+    "el": "",
+    "h": "Previous event (,)"
+   },
+   {
+    "el": "",
+    "h": "Play / pause (space): steps through the events"
+   },
+   {
+    "el": "",
+    "h": "Next event (.)"
+   },
+   {
+    "el": "",
+    "h": "Camera 1 · SW Cam · c1"
+   },
+   {
+    "el": "",
+    "h": "Camera 2 · NW Cam · c2"
+   },
+   {
+    "el": "",
+    "h": "Camera 3 · SE Cam · c3"
+   },
+   {
+    "el": "",
+    "h": "Camera 4 · NE Cam · c4"
+   },
+   {
+    "el": "0.5×1×4×",
+    "h": "Time on each event"
+   },
+   {
+    "el": "Live simBackground",
+    "h": "Every measurement here is simulated: the Sim (hangar.sim) renders cameras, scanners and platforms against the hidden object; nothing is measured on real hardware (R16). Watch a run live or leave it in the background (S5) · planned: needs run progress from the backend"
+   }
+  ],
+  "bare": [
+   "ground",
+   "air"
+  ]
+ },
+ "SCAN/SCAN.MOT": {
+  "text": [
+   "Pick a scan run to see its motion.uv run --locked python tools/run_scan.py OBJ.stl --stage ground-drone --out runs/scan/X",
+   "Needs scan_targets.json for the selected run (Envelope › Run)."
+  ],
+  "hints": [
+   {
+    "el": "HSC",
+    "h": "GMR Hangar Scan Challenge"
+   },
+   {
+    "el": "Scene",
+    "h": "<b>Scene</b> · Up to date<br>Load only the hangar map and define the search volume and assumptions every later stage uses."
+   },
+   {
+    "el": "Envelope",
+    "h": "<b>Envelope</b> · Not run yet<br>Find the object with fixed cameras and hand pass 2 a machine-readable envelope, without reading truth."
+   },
+   {
+    "el": "Scan",
+    "h": "<b>Scan</b> · Not run yet<br>Capture the object surface with mobile or fixed scanners guided by the envelope, then register and merge."
+   },
+   {
+    "el": "Sensors",
+    "h": "<b>Sensors</b> · experimental P0<br>Choose commercial TLS, lidar or structured-light scanners with derated noise.<br><span class=\"mono\">→ Scanner selection</span><br><span class=\"mono\">catalog · sim.scanners</span>"
+   },
+   {
+    "el": "Platforms",
+    "h": "<b>Platforms</b> · experimental P0<br>Choose real platforms and model their reach, payload, speed and batteries.<br><span class=\"mono\">→ Platform set</span><br><span class=\"mono\">sim.platforms</span>"
+   },
+   {
+    "el": "Motion",
+    "h": "<b>Motion</b> · experimental P0<br>Plan stations and paths from the envelope through unseen geometry and execute them without touching the object.<br><span class=\"mono\">→ Scan plan and executed timeline</span><br><span class=\"mono\">system.planning · sim.platforms</span>"
+   },
+   {
+    "el": "Cloud",
+    "h": "<b>Cloud</b> · experimental P0<br>Estimate every pose, register and merge scans into one world-frame object PLY.<br><span class=\"mono\">→ Stitched PLY</span><br><span class=\"mono\">system.localization · system.fusion</span>"
+   },
+   {
+    "el": "Score",
+    "h": "<b>Score</b> · Not run yet<br>Score each case against truth on the brief's criteria; nothing feeds back into design."
+   },
+   {
+    "el": "Submit",
+    "h": "<b>Submit</b> · Not run yet<br>Produce every submission item from the frozen design and verify it against the rules."
+   },
+   {
+    "el": "BOM$200",
+    "h": "<b>Bill of materials</b> · Synthetic fixture × 2<br>$200, range $160–$240 · warn<br>Click for lines"
+   },
+   {
+    "el": "Sensors2/20",
+    "h": "<b>Perception sensors</b> (R4: at most 20, fixed and mobile together)<br>2 counted in Synthetic fixture × 2"
+   },
+   {
+    "el": "",
+    "h": "Five steps through the system"
+   },
+   {
+    "el": "",
+    "h": "Rules: search the challenge digest"
+   },
+   {
+    "el": "",
+    "h": "Blueprint: the workflow sheet, modules and roadmap (opens in a new tab)"
+   },
+   {
+    "el": "",
+    "h": "Theme: auto. Click for light"
+   },
+   {
+    "el": "",
+    "h": "<b>Motion</b> · experimental P0<br>Plan stations and paths from the envelope through unseen geometry and execute them without touching the object.<br><span class=\"mono\">→ Scan plan and executed timeline</span><br><span class=\"mono\">system.planning · sim.platforms</span>"
+   },
+   {
+    "el": "",
+    "h": "Collapse panel ([)"
+   },
+   {
+    "el": "",
+    "h": "<b>View</b> · experimental P1<br>Choose the vehicles drawn and an optional follow camera.<br><span class=\"mono\">→ View controls</span><br><span class=\"mono\">sim.platforms</span>"
+   },
+   {
+    "el": "Motion",
+    "h": "Order: gates (must pass) first, then score weight (M1 coverage 30 %, M2 hardware 25 %, M3 time 20 %, M5 presentation 15 %, M4 quality 10 %, M6 cost)"
+   },
+   {
+    "el": "",
+    "h": "Collapse panel (])"
+   },
+   {
+    "el": "",
+    "h": "<b>Plan summary</b> · experimental P0<br>Show time to full scan, battery swaps and forecast coverage.<br><span class=\"mono\">→ Summary</span><br><span class=\"mono\">system.planning</span>"
+   },
+   {
+    "el": "",
+    "h": "<b>Trajectories</b> · experimental P0<br>Plan paths that clear the hangar and keep clear of the unknown object.<br><span class=\"mono\">→ Trajectories</span><br><span class=\"mono\">system.planning</span>"
+   },
+   {
+    "el": "",
+    "h": "<b>Collision checks</b> · experimental P0<br>Detect every collision, show it and log it.<br><span class=\"mono\">→ Collision log</span><br><span class=\"mono\">sim.platforms</span>"
+   },
+   {
+    "el": "",
+    "h": "<b>Collision log</b> · experimental P0<br>List each collision; zero object contacts is the target.<br><span class=\"mono\">→ Log</span><br><span class=\"mono\">sim.platforms</span>"
+   },
+   {
+    "el": "",
+    "h": "<b>Plan from envelope</b> · experimental P0<br>Plan only from map, installation and measurements.<br><span class=\"mono\">→ ScanPlan</span><br><span class=\"mono\">system.planning</span>"
+   },
+   {
+    "el": "M3 20%",
+    "h": "Time to full scan (20%)"
+   },
+   {
+    "el": "Iso",
+    "h": "View from iso"
+   },
+   {
+    "el": "Top",
+    "h": "View from top"
+   },
+   {
+    "el": "Front",
+    "h": "View from front"
+   },
+   {
+    "el": "Side",
+    "h": "View from side"
+   },
+   {
+    "el": "Fit object",
+    "h": "Show and frame the placed object"
+   },
+   {
+    "el": "Fit hangar",
+    "h": "Return to the full hangar"
+   },
+   {
+    "el": "Object",
+    "h": "Actual placed mesh · evaluation truth only"
+   },
+   {
+    "el": "Cameras",
+    "h": "Installed cameras and fields of view"
+   },
+   {
+    "el": "Camera views",
+    "h": "How many fixed cameras (all 8, roof included) see each 1 m cell of the installation grid. Scan coverage within 3 / 100 mm is in Score."
+   },
+   {
+    "el": "Hangar",
+    "h": "Hangar structure"
+   },
+   {
+    "el": "Targets",
+    "h": "Site treatments: surveyed wall targets the platforms localise on, and notional floor targets"
+   },
+   {
+    "el": "Volume",
+    "h": "Search volume outline"
+   },
+   {
+    "el": "Candidate",
+    "h": "No matching Envelope · Run to generate"
+   },
+   {
+    "el": "Unresolved",
+    "h": "No matching Envelope · Run to generate"
+   },
+   {
+    "el": "Ruled out",
+    "h": "No matching Envelope · Run to generate"
+   },
+   {
+    "el": "Objectdemo-787b787concave-machinemast-gu",
+    "h": "<b>Simulated scenario</b> · truth (D25)<br>The object exists only here; System never reads it."
+   },
+   {
+    "el": "Posea",
+    "h": "<b>Simulated scenario</b> · truth (D25)<br>The object exists only here; System never reads it."
+   },
+   {
+    "el": "Faultsnone",
+    "h": "<b>Faults</b> · experimental P1<br>Inject realistic faults; they propagate into coverage and scores.<br><span class=\"mono\">→ Fault set</span><br><span class=\"mono\">sim.cameras</span>"
+   },
+   {
+    "el": "",
+    "h": "Previous event (,)"
+   },
+   {
+    "el": "",
+    "h": "Play / pause (space): steps through the events"
+   },
+   {
+    "el": "",
+    "h": "Next event (.)"
+   },
+   {
+    "el": "",
+    "h": "Camera 1 · SW Cam · c1"
+   },
+   {
+    "el": "",
+    "h": "Camera 2 · NW Cam · c2"
+   },
+   {
+    "el": "",
+    "h": "Camera 3 · SE Cam · c3"
+   },
+   {
+    "el": "",
+    "h": "Camera 4 · NE Cam · c4"
+   },
+   {
+    "el": "0.5×1×4×",
+    "h": "Time on each event"
+   },
+   {
+    "el": "Live simBackground",
+    "h": "Every measurement here is simulated: the Sim (hangar.sim) renders cameras, scanners and platforms against the hidden object; nothing is measured on real hardware (R16). Watch a run live or leave it in the background (S5) · planned: needs run progress from the backend"
+   }
+  ],
+  "bare": []
+ },
+ "SCAN/SCAN.CLD": {
+  "text": [
+   "No scan run yet. Run a depth scan, for example:uv run --locked python tools/run_scan.py .local/objects/small-part/model.stl --out runs/scan/small-part --spacing-mm 20"
+  ],
+  "hints": [
+   {
+    "el": "HSC",
+    "h": "GMR Hangar Scan Challenge"
+   },
+   {
+    "el": "Scene",
+    "h": "<b>Scene</b> · Up to date<br>Load only the hangar map and define the search volume and assumptions every later stage uses."
+   },
+   {
+    "el": "Envelope",
+    "h": "<b>Envelope</b> · Not run yet<br>Find the object with fixed cameras and hand pass 2 a machine-readable envelope, without reading truth."
+   },
+   {
+    "el": "Scan",
+    "h": "<b>Scan</b> · Not run yet<br>Capture the object surface with mobile or fixed scanners guided by the envelope, then register and merge."
+   },
+   {
+    "el": "Sensors",
+    "h": "<b>Sensors</b> · experimental P0<br>Choose commercial TLS, lidar or structured-light scanners with derated noise.<br><span class=\"mono\">→ Scanner selection</span><br><span class=\"mono\">catalog · sim.scanners</span>"
+   },
+   {
+    "el": "Platforms",
+    "h": "<b>Platforms</b> · experimental P0<br>Choose real platforms and model their reach, payload, speed and batteries.<br><span class=\"mono\">→ Platform set</span><br><span class=\"mono\">sim.platforms</span>"
+   },
+   {
+    "el": "Motion",
+    "h": "<b>Motion</b> · experimental P0<br>Plan stations and paths from the envelope through unseen geometry and execute them without touching the object.<br><span class=\"mono\">→ Scan plan and executed timeline</span><br><span class=\"mono\">system.planning · sim.platforms</span>"
+   },
+   {
+    "el": "Cloud",
+    "h": "<b>Cloud</b> · experimental P0<br>Estimate every pose, register and merge scans into one world-frame object PLY.<br><span class=\"mono\">→ Stitched PLY</span><br><span class=\"mono\">system.localization · system.fusion</span>"
+   },
+   {
+    "el": "Score",
+    "h": "<b>Score</b> · Not run yet<br>Score each case against truth on the brief's criteria; nothing feeds back into design."
+   },
+   {
+    "el": "Submit",
+    "h": "<b>Submit</b> · Not run yet<br>Produce every submission item from the frozen design and verify it against the rules."
+   },
+   {
+    "el": "BOM$200",
+    "h": "<b>Bill of materials</b> · Synthetic fixture × 2<br>$200, range $160–$240 · warn<br>Click for lines"
+   },
+   {
+    "el": "Sensors2/20",
+    "h": "<b>Perception sensors</b> (R4: at most 20, fixed and mobile together)<br>2 counted in Synthetic fixture × 2"
+   },
+   {
+    "el": "",
+    "h": "Five steps through the system"
+   },
+   {
+    "el": "",
+    "h": "Rules: search the challenge digest"
+   },
+   {
+    "el": "",
+    "h": "Blueprint: the workflow sheet, modules and roadmap (opens in a new tab)"
+   },
+   {
+    "el": "",
+    "h": "Theme: auto. Click for light"
+   },
+   {
+    "el": "Cloud",
+    "h": "Order: gates (must pass) first, then score weight (M1 coverage 30 %, M2 hardware 25 %, M3 time 20 %, M5 presentation 15 %, M4 quality 10 %, M6 cost)"
+   },
+   {
+    "el": "",
+    "h": "Collapse panel (])"
+   },
+   {
+    "el": "",
+    "h": "<b>Object crop</b> · experimental P0<br>Crop with the envelope; never infer points.<br><span class=\"mono\">→ Object PLY</span><br><span class=\"mono\">system.fusion</span>"
+   },
+   {
+    "el": "R7",
+    "h": "Must pass: R7 Only the hangar STL at test time"
+   },
+   {
+    "el": "",
+    "h": "<b>Provenance</b> · experimental P2<br>Trace each point to the sensor measurement that made it.<br><span class=\"mono\">→ Provenance</span><br><span class=\"mono\">system.fusion</span>"
+   },
+   {
+    "el": "",
+    "h": "<b>Pose estimation</b> · experimental P0<br>Never use true poses; show estimated pose error budget.<br><span class=\"mono\">→ Estimated poses</span><br><span class=\"mono\">system.localization</span>"
+   },
+   {
+    "el": "",
+    "h": "<b>Registration and merge</b> · experimental P0<br>Align clouds from every platform in one frame.<br><span class=\"mono\">→ Merged cloud</span><br><span class=\"mono\">system.fusion</span>"
+   },
+   {
+    "el": "",
+    "h": "<b>Download PLY</b> · experimental P0<br>Download the completed run’s measured object cloud.<br><span class=\"mono\">→ PLY</span><br><span class=\"mono\">service · lab</span>"
+   },
+   {
+    "el": "",
+    "h": "<b>Cloud summary</b> · experimental P0<br>Show point count, estimated coverage and gaps, labelled as System&#39;s estimate.<br><span class=\"mono\">→ Summary</span><br><span class=\"mono\">system.fusion</span>"
+   },
+   {
+    "el": "Coverage estimate and recoveryP1",
+    "h": "<b>Coverage estimate and recovery</b> · planned P1<br>Estimate gaps without truth and plan recovery scans.<br><span class=\"mono\">→ CoverageEstimate</span><br><span class=\"mono\">system.planning · system.fusion</span>"
+   },
+   {
+    "el": "Iso",
+    "h": "View from iso"
+   },
+   {
+    "el": "Top",
+    "h": "View from top"
+   },
+   {
+    "el": "Front",
+    "h": "View from front"
+   },
+   {
+    "el": "Side",
+    "h": "View from side"
+   },
+   {
+    "el": "Fit object",
+    "h": "Show and frame the placed object"
+   },
+   {
+    "el": "Fit hangar",
+    "h": "Return to the full hangar"
+   },
+   {
+    "el": "Object",
+    "h": "Actual placed mesh · evaluation truth only"
+   },
+   {
+    "el": "Cameras",
+    "h": "Installed cameras and fields of view"
+   },
+   {
+    "el": "Camera views",
+    "h": "How many fixed cameras (all 8, roof included) see each 1 m cell of the installation grid. Scan coverage within 3 / 100 mm is in Score."
+   },
+   {
+    "el": "Hangar",
+    "h": "Hangar structure"
+   },
+   {
+    "el": "Targets",
+    "h": "Site treatments: surveyed wall targets the platforms localise on, and notional floor targets"
+   },
+   {
+    "el": "Volume",
+    "h": "Search volume outline"
+   },
+   {
+    "el": "Candidate",
+    "h": "No matching Envelope · Run to generate"
+   },
+   {
+    "el": "Unresolved",
+    "h": "No matching Envelope · Run to generate"
+   },
+   {
+    "el": "Ruled out",
+    "h": "No matching Envelope · Run to generate"
+   },
+   {
+    "el": "Objectdemo-787b787concave-machinemast-gu",
+    "h": "<b>Simulated scenario</b> · truth (D25)<br>The object exists only here; System never reads it."
+   },
+   {
+    "el": "Posea",
+    "h": "<b>Simulated scenario</b> · truth (D25)<br>The object exists only here; System never reads it."
+   },
+   {
+    "el": "Faultsnone",
+    "h": "<b>Faults</b> · experimental P1<br>Inject realistic faults; they propagate into coverage and scores.<br><span class=\"mono\">→ Fault set</span><br><span class=\"mono\">sim.cameras</span>"
+   },
+   {
+    "el": "",
+    "h": "Previous event (,)"
+   },
+   {
+    "el": "",
+    "h": "Play / pause (space): steps through the events"
+   },
+   {
+    "el": "",
+    "h": "Next event (.)"
+   },
+   {
+    "el": "",
+    "h": "Camera 1 · SW Cam · c1"
+   },
+   {
+    "el": "",
+    "h": "Camera 2 · NW Cam · c2"
+   },
+   {
+    "el": "",
+    "h": "Camera 3 · SE Cam · c3"
+   },
+   {
+    "el": "",
+    "h": "Camera 4 · NE Cam · c4"
+   },
+   {
+    "el": "0.5×1×4×",
+    "h": "Time on each event"
+   },
+   {
+    "el": "Live simBackground",
+    "h": "Every measurement here is simulated: the Sim (hangar.sim) renders cameras, scanners and platforms against the hidden object; nothing is measured on real hardware (R16). Watch a run live or leave it in the background (S5) · planned: needs run progress from the backend"
+   }
+  ],
+  "bare": []
+ },
+ "SCORE/": {
+  "text": [
+   "No scan run to score. Pick or run one in Scan › Cloud.",
+   "Coverage is unscored until a run scores each setup on this object.",
+   "No envelope Judge score for the selected case."
+  ],
+  "hints": [
+   {
+    "el": "HSC",
+    "h": "GMR Hangar Scan Challenge"
+   },
+   {
+    "el": "Scene",
+    "h": "<b>Scene</b> · Up to date<br>Load only the hangar map and define the search volume and assumptions every later stage uses."
+   },
+   {
+    "el": "Envelope",
+    "h": "<b>Envelope</b> · Not run yet<br>Find the object with fixed cameras and hand pass 2 a machine-readable envelope, without reading truth."
+   },
+   {
+    "el": "Scan",
+    "h": "<b>Scan</b> · Not run yet<br>Capture the object surface with mobile or fixed scanners guided by the envelope, then register and merge."
+   },
+   {
+    "el": "Score",
+    "h": "<b>Score</b> · Not run yet<br>Score each case against truth on the brief's criteria; nothing feeds back into design."
+   },
+   {
+    "el": "Submit",
+    "h": "<b>Submit</b> · Not run yet<br>Produce every submission item from the frozen design and verify it against the rules."
+   },
+   {
+    "el": "BOM$200",
+    "h": "<b>Bill of materials</b> · Synthetic fixture × 2<br>$200, range $160–$240 · warn<br>Click for lines"
+   },
+   {
+    "el": "Sensors2/20",
+    "h": "<b>Perception sensors</b> (R4: at most 20, fixed and mobile together)<br>2 counted in Synthetic fixture × 2"
+   },
+   {
+    "el": "",
+    "h": "Five steps through the system"
+   },
+   {
+    "el": "",
+    "h": "Rules: search the challenge digest"
+   },
+   {
+    "el": "",
+    "h": "Blueprint: the workflow sheet, modules and roadmap (opens in a new tab)"
+   },
+   {
+    "el": "",
+    "h": "Theme: auto. Click for light"
+   },
+   {
+    "el": "",
+    "h": "<b>Score</b> · experimental P0<br>Score each case against truth on the brief&#39;s criteria; nothing feeds back into design.<br><span class=\"mono\">→ Score report</span><br><span class=\"mono\">judge · judge.cloud</span>"
+   },
+   {
+    "el": "",
+    "h": "Collapse panel ([)"
+   },
+   {
+    "el": "",
+    "h": "<b>Cases</b> · experimental P0<br>Run the suite; held-out placements are never tuned on.<br><span class=\"mono\">→ Case set</span><br><span class=\"mono\">judge · runs</span>"
+   },
+   {
+    "el": "Score",
+    "h": "Order: gates (must pass) first, then score weight (M1 coverage 30 %, M2 hardware 25 %, M3 time 20 %, M5 presentation 15 %, M4 quality 10 %, M6 cost)"
+   },
+   {
+    "el": "",
+    "h": "Collapse panel (])"
+   },
+   {
+    "el": "",
+    "h": "<b>Collisions</b> · experimental P0<br>Report collisions per case; any object contact is flagged.<br><span class=\"mono\">→ Count</span><br><span class=\"mono\">judge</span>"
+   },
+   {
+    "el": "2 gates",
+    "h": "Must pass: R17 Detect every collision · R11 Never touch the object"
+   },
+   {
+    "el": "",
+    "h": "<b>Coverage</b> · experimental P0<br>Report coverage at both thresholds per case, worst first (D22).<br><span class=\"mono\">→ Coverage %</span><br><span class=\"mono\">judge.cloud</span>"
+   },
+   {
+    "el": "",
+    "h": "<b>Time to full scan</b> · experimental P0<br>Report time to full scan per case.<br><span class=\"mono\">→ Time</span><br><span class=\"mono\">judge</span>"
+   },
+   {
+    "el": "",
+    "h": "<b>Output quality</b> · experimental P1<br>Report RMS error per case.<br><span class=\"mono\">→ RMS (mm)</span><br><span class=\"mono\">judge.cloud</span>"
+   },
+   {
+    "el": "",
+    "h": "<b>Cost</b> · experimental P1<br>Report BOM total with price confidence.<br><span class=\"mono\">→ USD</span><br><span class=\"mono\">catalog</span>"
+   },
+   {
+    "el": "M6 cost",
+    "h": "Cost-effectiveness"
+   },
+   {
+    "el": "",
+    "h": "placeholder: 200 USD · 100.0 %"
+   },
+   {
+    "el": "",
+    "h": "<b>Cost-performance curve</b> · planned P2<br>Plot cost against coverage for candidate setups on a given object, to choose the cheapest setup that meets a target (inverse of the challenge brief).<br><span class=\"mono\">→ Curve</span><br><span class=\"mono\">catalog · judge</span>"
+   },
+   {
+    "el": "planned · P2",
+    "h": "<b>Cost-performance curve</b> · planned P2<br>Plot cost against coverage for candidate setups on a given object, to choose the cheapest setup that meets a target (inverse of the challenge brief).<br><span class=\"mono\">→ Curve</span><br><span class=\"mono\">catalog · judge</span>"
+   },
+   {
+    "el": "M6 cost",
+    "h": "Cost-effectiveness"
+   },
+   {
+    "el": "",
+    "h": "<b>Envelope quality</b> · experimental P1<br>Show acceptance checks per case, worst first.<br><span class=\"mono\">→ Checks</span><br><span class=\"mono\">judge</span>"
+   },
+   {
+    "el": "Iso",
+    "h": "View from iso"
+   },
+   {
+    "el": "Top",
+    "h": "View from top"
+   },
+   {
+    "el": "Front",
+    "h": "View from front"
+   },
+   {
+    "el": "Side",
+    "h": "View from side"
+   },
+   {
+    "el": "Fit object",
+    "h": "Show and frame the placed object"
+   },
+   {
+    "el": "Fit hangar",
+    "h": "Return to the full hangar"
+   },
+   {
+    "el": "Object",
+    "h": "Actual placed mesh · evaluation truth only"
+   },
+   {
+    "el": "Cameras",
+    "h": "Installed cameras and fields of view"
+   },
+   {
+    "el": "Camera views",
+    "h": "How many fixed cameras (all 8, roof included) see each 1 m cell of the installation grid. Scan coverage within 3 / 100 mm is in Score."
+   },
+   {
+    "el": "Hangar",
+    "h": "Hangar structure"
+   },
+   {
+    "el": "Targets",
+    "h": "Site treatments: surveyed wall targets the platforms localise on, and notional floor targets"
+   },
+   {
+    "el": "Volume",
+    "h": "Search volume outline"
+   },
+   {
+    "el": "Candidate",
+    "h": "No matching Envelope · Run to generate"
+   },
+   {
+    "el": "Unresolved",
+    "h": "No matching Envelope · Run to generate"
+   },
+   {
+    "el": "Ruled out",
+    "h": "No matching Envelope · Run to generate"
+   },
+   {
+    "el": "Objectdemo-787b787concave-machinemast-gu",
+    "h": "<b>Simulated scenario</b> · truth (D25)<br>The object exists only here; System never reads it."
+   },
+   {
+    "el": "Posea",
+    "h": "<b>Simulated scenario</b> · truth (D25)<br>The object exists only here; System never reads it."
+   },
+   {
+    "el": "Faultsnone",
+    "h": "<b>Faults</b> · experimental P1<br>Inject realistic faults; they propagate into coverage and scores.<br><span class=\"mono\">→ Fault set</span><br><span class=\"mono\">sim.cameras</span>"
+   },
+   {
+    "el": "",
+    "h": "Previous event (,)"
+   },
+   {
+    "el": "",
+    "h": "Play / pause (space): steps through the events"
+   },
+   {
+    "el": "",
+    "h": "Next event (.)"
+   },
+   {
+    "el": "",
+    "h": "Camera 1 · SW Cam · c1"
+   },
+   {
+    "el": "",
+    "h": "Camera 2 · NW Cam · c2"
+   },
+   {
+    "el": "",
+    "h": "Camera 3 · SE Cam · c3"
+   },
+   {
+    "el": "",
+    "h": "Camera 4 · NE Cam · c4"
+   },
+   {
+    "el": "0.5×1×4×",
+    "h": "Time on each event"
+   },
+   {
+    "el": "Live simBackground",
+    "h": "Every measurement here is simulated: the Sim (hangar.sim) renders cameras, scanners and platforms against the hidden object; nothing is measured on real hardware (R16). Watch a run live or leave it in the background (S5) · planned: needs run progress from the backend"
+   }
+  ],
+  "bare": [
+   "Synthetic fixture × 2",
+   "Range",
+   "Sensors counted"
+  ]
+ },
+ "SUBMIT/": {
+  "text": [
+   "uv run --locked python tools/run_scan.py .local/objects/concave-machine/model.stl --x 10 --y -8 --yaw 30 --stage ground-drone --out runs/scan/concave-machine-a",
+   "uv run --locked python -m hangar.lab.server --port 8770",
+   "No write-up in the selected BOM.",
+   "Other objectives: 0 pass · 6 built · 0 warn or fail · 6 open.",
+   "Rows marked · gate must pass. pass/warn/fail: BOM rule checks or live evidence from the selected run. built: every serving section exists, not yet checked. Not requirements: R5, R14, R15 (permissions)."
+  ],
+  "hints": [
+   {
+    "el": "HSC",
+    "h": "GMR Hangar Scan Challenge"
+   },
+   {
+    "el": "Scene",
+    "h": "<b>Scene</b> · Up to date<br>Load only the hangar map and define the search volume and assumptions every later stage uses."
+   },
+   {
+    "el": "Envelope",
+    "h": "<b>Envelope</b> · Not run yet<br>Find the object with fixed cameras and hand pass 2 a machine-readable envelope, without reading truth."
+   },
+   {
+    "el": "Scan",
+    "h": "<b>Scan</b> · Not run yet<br>Capture the object surface with mobile or fixed scanners guided by the envelope, then register and merge."
+   },
+   {
+    "el": "Score",
+    "h": "<b>Score</b> · Not run yet<br>Score each case against truth on the brief's criteria; nothing feeds back into design."
+   },
+   {
+    "el": "Submit",
+    "h": "<b>Submit</b> · Not run yet<br>Produce every submission item from the frozen design and verify it against the rules."
+   },
+   {
+    "el": "BOM$200",
+    "h": "<b>Bill of materials</b> · Synthetic fixture × 2<br>$200, range $160–$240 · warn<br>Click for lines"
+   },
+   {
+    "el": "Sensors2/20",
+    "h": "<b>Perception sensors</b> (R4: at most 20, fixed and mobile together)<br>2 counted in Synthetic fixture × 2"
+   },
+   {
+    "el": "",
+    "h": "Five steps through the system"
+   },
+   {
+    "el": "",
+    "h": "Rules: search the challenge digest"
+   },
+   {
+    "el": "",
+    "h": "Blueprint: the workflow sheet, modules and roadmap (opens in a new tab)"
+   },
+   {
+    "el": "",
+    "h": "Theme: auto. Click for light"
+   },
+   {
+    "el": "",
+    "h": "<b>Submit</b> · experimental P0<br>Produce every submission item from the frozen design and verify it against the rules.<br><span class=\"mono\">→ BOM PDF, config, repo, link, write-up</span><br><span class=\"mono\">service</span>"
+   },
+   {
+    "el": "",
+    "h": "Collapse panel ([)"
+   },
+   {
+    "el": "",
+    "h": "<b>BOM PDF</b> · experimental P0<br>Generate the BOM PDF from the catalog with sources and premium justifications in Notes.<br><span class=\"mono\">→ bom.pdf</span><br><span class=\"mono\">catalog</span>"
+   },
+   {
+    "el": "bom.csv",
+    "h": "Lines as CSV"
+   },
+   {
+    "el": "Assembly",
+    "h": "Generated . Change it in Scan › Platforms."
+   },
+   {
+    "el": "Total",
+    "h": "2 lines"
+   },
+   {
+    "el": "",
+    "h": "<b>Sensor config</b> · experimental P0<br>Generate the sensor config with datasheet links from the catalog.<br><span class=\"mono\">→ Config file</span><br><span class=\"mono\">catalog</span>"
+   },
+   {
+    "el": "sensor-config.json",
+    "h": "Sensor configuration with datasheet links"
+   },
+   {
+    "el": "compliance.json",
+    "h": "Rule checks on this BOM"
+   },
+   {
+    "el": "Sensors counted",
+    "h": "0 unclear, – not counted"
+   },
+   {
+    "el": "",
+    "h": "<b>Local run</b> · experimental P0<br>Run the full simulation locally from the repo.<br><span class=\"mono\">→ PLY</span><br><span class=\"mono\">pipeline · service · runs</span>"
+   },
+   {
+    "el": "",
+    "h": "<b>Hosted link</b> · experimental P0<br>Serve the same pipeline at a shareable link, background or live.<br><span class=\"mono\">→ URL</span><br><span class=\"mono\">service · runs</span>"
+   },
+   {
+    "el": "Hosted service",
+    "h": "Same pipeline: upload STL, download PLY"
+   },
+   {
+    "el": "Local jobs",
+    "h": "Server started with --no-jobs or --demo"
+   },
+   {
+    "el": "",
+    "h": "<b>Write-up</b> · experimental P0<br>Cover architecture, scan strategy, pose estimation, registration and merge.<br><span class=\"mono\">→ Text</span><br><span class=\"mono\">service</span>"
+   },
+   {
+    "el": "Clean public repoP0",
+    "h": "<b>Clean public repo</b> · planned P0<br>Export a clean repo without gated material.<br><span class=\"mono\">→ Public repo</span><br><span class=\"mono\">service</span>"
+   },
+   {
+    "el": "Demo videoP2",
+    "h": "<b>Demo video</b> · planned P2<br>Record if time allows.<br><span class=\"mono\">→ Video</span><br><span class=\"mono\">ui.client</span>"
+   },
+   {
+    "el": "Submit",
+    "h": "Order: gates (must pass) first, then score weight (M1 coverage 30 %, M2 hardware 25 %, M3 time 20 %, M5 presentation 15 %, M4 quality 10 %, M6 cost)"
+   },
+   {
+    "el": "",
+    "h": "Collapse panel (])"
+   },
+   {
+    "el": "",
+    "h": "<b>Readiness checklist</b> · experimental P0<br>Show each S and R item with status and owner; red until verified.<br><span class=\"mono\">→ Checklist</span><br><span class=\"mono\">service · runs</span>"
+   },
+   {
+    "el": "20 gates",
+    "h": "Must pass: R1 Commercial products only · R2 Real, derated specs · R3 Real batteries · R4 At most 20 perception sensors · R6 Sim runs at a link and locally · R7 Only the hangar STL at test time · R8 No ground-truth poses · R9 We stitch the cloud · R10 Fully autonomous · R11 Never touch the object · R12 Code review · R13 Priced BOM · R16 Show the real system · R17 Detect every collision · S1 BOM PDF · S2 Premium justifications in Notes · S3 Sensor config file · S4 Repo with local run to PLY · S5 Shareable sim link · S6 System write-up"
+   },
+   {
+    "el": "7open",
+    "h": "No evidence yet, or a serving section is still planned: R2, R3, R8, R10, R12, S4, S5"
+   },
+   {
+    "el": "R2 Real, derated specs",
+    "h": "13 sections serve it, 3 still planned"
+   },
+   {
+    "el": "R3 Real batteries",
+    "h": "5 sections serve it, 2 still planned"
+   },
+   {
+    "el": "R8 No ground-truth poses",
+    "h": "5 sections serve it, 2 still planned"
+   },
+   {
+    "el": "R10 Fully autonomous",
+    "h": "8 sections serve it, 1 still planned"
+   },
+   {
+    "el": "R12 Code review",
+    "h": "5 sections serve it, 1 still planned"
+   },
+   {
+    "el": "S4 Repo with local run to PLY",
+    "h": "4 sections serve it, 1 still planned"
+   },
+   {
+    "el": "S5 Shareable sim link",
+    "h": "Hosted link not deployed yet"
+   },
+   {
+    "el": "S1 BOM PDF · gate",
+    "h": "Marked met in the plan sheet"
+   },
+   {
+    "el": "S2 Premium justifications in Notes · gat",
+    "h": "Marked met in the plan sheet"
+   },
+   {
+    "el": "S3 Sensor config file · gate",
+    "h": "sensor-config.json generated"
+   },
+   {
+    "el": "S4 Repo with local run to PLY · gate",
+    "h": "4 sections serve it, 1 still planned"
+   },
+   {
+    "el": "S5 Shareable sim link · gate",
+    "h": "Hosted link not deployed yet"
+   },
+   {
+    "el": "S6 System write-up · gate",
+    "h": "Marked met in the plan sheet"
+   },
+   {
+    "el": "S7 Demo video (optional)",
+    "h": "2 sections serve it, 1 still planned"
+   },
+   {
+    "el": "R1 Commercial products only · gate",
+    "h": "9 sections serve it, 0 still planned"
+   },
+   {
+    "el": "R2 Real, derated specs · gate",
+    "h": "13 sections serve it, 3 still planned"
+   },
+   {
+    "el": "R3 Real batteries · gate",
+    "h": "5 sections serve it, 2 still planned"
+   },
+   {
+    "el": "R4 At most 20 perception sensors · gate",
+    "h": "Marked met in the plan sheet"
+   },
+   {
+    "el": "R6 Sim runs at a link and locally · gate",
+    "h": "3 sections serve it, 0 still planned"
+   },
+   {
+    "el": "R7 Only the hangar STL at test time · ga",
+    "h": "10 sections serve it, 0 still planned"
+   },
+   {
+    "el": "R8 No ground-truth poses · gate",
+    "h": "5 sections serve it, 2 still planned"
+   },
+   {
+    "el": "R9 We stitch the cloud · gate",
+    "h": "4 sections serve it, 0 still planned"
+   },
+   {
+    "el": "R10 Fully autonomous · gate",
+    "h": "8 sections serve it, 1 still planned"
+   },
+   {
+    "el": "R11 Never touch the object · gate",
+    "h": "6 sections serve it, 0 still planned"
+   },
+   {
+    "el": "R12 Code review · gate",
+    "h": "5 sections serve it, 1 still planned"
+   },
+   {
+    "el": "R13 Priced BOM · gate",
+    "h": "Marked met in the plan sheet"
+   },
+   {
+    "el": "R16 Show the real system · gate",
+    "h": "7 sections serve it, 0 still planned"
+   },
+   {
+    "el": "R17 Detect every collision · gate",
+    "h": "5 sections serve it, 0 still planned"
+   },
+   {
+    "el": "J1 Realistic tolerances",
+    "h": "5 sections serve it, 1 still planned"
+   },
+   {
+    "el": "J2 Clouds from platforms align",
+    "h": "3 sections serve it, 0 still planned"
+   },
+   {
+    "el": "J3 Plan through unseen geometry",
+    "h": "3 sections serve it, 0 still planned"
+   },
+   {
+    "el": "J4 Unseen objects and layouts",
+    "h": "11 sections serve it, 4 still planned"
+   },
+   {
+    "el": "J5 Prices sourced",
+    "h": "7 sections serve it, 1 still planned"
+   },
+   {
+    "el": "O1 Firewall: System is truth-free",
+    "h": "6 sections serve it, 0 still planned"
+   },
+   {
+    "el": "O2 Repo and agent standards (D8)",
+    "h": "6 sections serve it, 2 still planned"
+   },
+   {
+    "el": "O3 Envelope informs pass 2 (D1)",
+    "h": "7 sections serve it, 0 still planned"
+   },
+   {
+    "el": "O4 Evaluate with truth visible (D25)",
+    "h": "5 sections serve it, 0 still planned"
+   },
+   {
+    "el": "O5 Coverage estimate kept apart from sco",
+    "h": "2 sections serve it, 1 still planned"
+   },
+   {
+    "el": "O6 Reproducible",
+    "h": "1 sections serve it, 0 still planned"
+   },
+   {
+    "el": "Iso",
+    "h": "View from iso"
+   },
+   {
+    "el": "Top",
+    "h": "View from top"
+   },
+   {
+    "el": "Front",
+    "h": "View from front"
+   },
+   {
+    "el": "Side",
+    "h": "View from side"
+   },
+   {
+    "el": "Fit object",
+    "h": "Show and frame the placed object"
+   },
+   {
+    "el": "Fit hangar",
+    "h": "Return to the full hangar"
+   },
+   {
+    "el": "Object",
+    "h": "Actual placed mesh · evaluation truth only"
+   },
+   {
+    "el": "Cameras",
+    "h": "Installed cameras and fields of view"
+   },
+   {
+    "el": "Camera views",
+    "h": "Selected camera-views study, or how many fixed cameras (roof included) see each 1 m cell"
+   },
+   {
+    "el": "Hangar",
+    "h": "Hangar structure"
+   },
+   {
+    "el": "Targets",
+    "h": "Site treatments: surveyed wall targets the platforms localise on, and notional floor targets"
+   },
+   {
+    "el": "Volume",
+    "h": "Search volume outline"
+   },
+   {
+    "el": "Candidate",
+    "h": "No matching Envelope · Run to generate"
+   },
+   {
+    "el": "Unresolved",
+    "h": "No matching Envelope · Run to generate"
+   },
+   {
+    "el": "Ruled out",
+    "h": "No matching Envelope · Run to generate"
+   },
+   {
+    "el": "Objectdemo-787b787concave-machinemast-gu",
+    "h": "<b>Simulated scenario</b> · truth (D25)<br>The object exists only here; System never reads it."
+   },
+   {
+    "el": "Posea",
+    "h": "<b>Simulated scenario</b> · truth (D25)<br>The object exists only here; System never reads it."
+   },
+   {
+    "el": "Faultsnone",
+    "h": "<b>Faults</b> · experimental P1<br>Inject realistic faults; they propagate into coverage and scores.<br><span class=\"mono\">→ Fault set</span><br><span class=\"mono\">sim.cameras</span>"
+   },
+   {
+    "el": "",
+    "h": "Previous event (,)"
+   },
+   {
+    "el": "",
+    "h": "Play / pause (space): steps through the events"
+   },
+   {
+    "el": "",
+    "h": "Next event (.)"
+   },
+   {
+    "el": "",
+    "h": "Camera 1 · SW Cam · c1"
+   },
+   {
+    "el": "",
+    "h": "Camera 2 · NW Cam · c2"
+   },
+   {
+    "el": "",
+    "h": "Camera 3 · SE Cam · c3"
+   },
+   {
+    "el": "",
+    "h": "Camera 4 · NE Cam · c4"
+   },
+   {
+    "el": "0.5×1×4×",
+    "h": "Time on each event"
+   },
+   {
+    "el": "Live simBackground",
+    "h": "Every measurement here is simulated: the Sim (hangar.sim) renders cameras, scanners and platforms against the hidden object; nothing is measured on real hardware (R16). Watch a run live or leave it in the background (S5) · planned: needs run progress from the backend"
+   }
+  ],
+  "bare": [
+   "Selected run",
+   "pass",
+   "built, unchecked",
+   "warn or fail"
+  ]
+ }
+}

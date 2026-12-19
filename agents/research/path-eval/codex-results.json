@@ -1,0 +1,113 @@
+{
+  "cases": {
+    "small": {
+      "baseline": 0.66608,
+      "coverage_3mm": 0.70366,
+      "rms_mm": 2.587,
+      "seconds": 723.3,
+      "contacts": 0,
+      "min_drone_m": null,
+      "min_spot_drone_m": 2.134,
+      "unresolved": 0,
+      "vertical_m": [
+        241.5,
+        0
+      ],
+      "stationary_transit_s": [
+        12.01,
+        0.0
+      ],
+      "pass": true,
+      "launch_head": "0b2d827c7cc7d78f83d516b43d8fe5f81cf0db77"
+    },
+    "concave": {
+      "baseline": 0.69234,
+      "coverage_3mm": 0.69602,
+      "rms_mm": 1.94,
+      "seconds": 916.8,
+      "contacts": 0,
+      "min_drone_m": 2.511,
+      "min_spot_drone_m": 2.279,
+      "unresolved": 0,
+      "vertical_m": [
+        358.9,
+        365.4
+      ],
+      "stationary_transit_s": [
+        62.28,
+        174.29
+      ],
+      "pass": true,
+      "launch_head": "7f039d4f2d9b87dc8a28de9ad09f9a37bc42d507"
+    },
+    "mast": {
+      "baseline": 0.85188,
+      "coverage_3mm": 0.86298,
+      "rms_mm": 2.641,
+      "seconds": 1448.7,
+      "contacts": 0,
+      "min_drone_m": 1.209,
+      "min_spot_drone_m": 1.741,
+      "unresolved": 0,
+      "vertical_m": [
+        262.0,
+        219.3
+      ],
+      "stationary_transit_s": [
+        18.21,
+        140.74
+      ],
+      "pass": true,
+      "launch_head": "fd966b671075be8c8ce2d2635fbceb3e6c83dedf"
+    },
+    "rocket": {
+      "baseline": 0.53566,
+      "coverage_3mm": 0.5705,
+      "rms_mm": 3.255,
+      "seconds": 1084.3,
+      "contacts": 0,
+      "min_drone_m": 2.4,
+      "min_spot_drone_m": 2.254,
+      "unresolved": 0,
+      "vertical_m": [
+        269.3,
+        267.6
+      ],
+      "stationary_transit_s": [
+        190.54,
+        84.15
+      ],
+      "pass": true,
+      "launch_head": "a8c2ec5871612068a68fe51368e07f4571bcbd7f"
+    },
+    "b787": {
+      "baseline": 0.36,
+      "coverage_3mm": 0.36282,
+      "rms_mm": 2.128,
+      "seconds": 1718.9,
+      "contacts": 0,
+      "min_drone_m": 2.509,
+      "min_spot_drone_m": 3.0,
+      "unresolved": 0,
+      "vertical_m": [
+        440.5,
+        446.6
+      ],
+      "stationary_transit_s": [
+        2.25,
+        2.22
+      ],
+      "pass": true,
+      "launch_head": "0b2d827c7cc7d78f83d516b43d8fe5f81cf0db77"
+    }
+  },
+  "saved": {
+    "vertical_m": 273.3,
+    "stationary_transit_s": -116.11
+  },
+  "passed": false,
+  "config": "codex-guard.json",
+  "seed": 7,
+  "placement": "a",
+  "samples": 50000
+}

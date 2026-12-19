@@ -1,0 +1,27 @@
+.sensor-controls {padding:0 0 4px;font-size:12px}
+.sensor-controls h3 {font:600 12px var(--font);margin:4px 0 6px}
+.sensor-controls label {display:flex;justify-content:space-between;align-items:center;gap:8px;padding:4px 0}
+.sensor-controls label>span {flex:0 0 auto}
+.sensor-controls select,.sensor-controls input {font:inherit;color:var(--ink);accent-color:var(--acc);min-width:0}
+.sensor-controls select {background:var(--raise);border:0;border-radius:4px;padding:3px 6px;max-width:170px}
+.sensor-controls input {flex:1}
+.sensor-controls output {font-variant-numeric:tabular-nums;text-align:right}
+.sensor-controls summary {color:var(--dim);cursor:pointer;margin-top:6px}
+.comparison {padding:4px 0 0}
+.trade {width:100%;border-collapse:collapse;font-size:12px;table-layout:auto}
+.trade th {font-weight:500;color:var(--faint);text-align:left;padding:3px 4px;border-bottom:1px solid var(--line);white-space:nowrap;cursor:help}
+.trade td {padding:3px 4px;border-bottom:1px solid color-mix(in srgb,var(--line) 50%,transparent);vertical-align:baseline}
+.trade th:not(:first-child),.trade td:not(:first-child) {text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.trade tbody tr {cursor:pointer}
+.trade tbody tr:hover,.trade tbody tr:focus-visible {background:var(--hover)}
+.trade tr.current {background:var(--raise);box-shadow:inset 2px 0 var(--acc)}
+.trade small {font-size:var(--small);color:var(--faint)}
+.trade .quote {white-space:nowrap}
+.trade .tier {font-size:0}
+.trade .tier::before {margin:0}
+.comparison .note {margin:6px 2px}
+.comparison button {margin:4px 0;color:var(--bad)}
+
+.trade td:first-child {max-width:90px;overflow-wrap:anywhere;white-space:normal}
+.trade .tier::before {display:inline-block}
+.trade tr.chosen td:first-child {color:var(--good)}

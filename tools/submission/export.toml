@@ -1,0 +1,153 @@
+# What goes into the clean public submission repo (D21). Read by export_repo.py.
+#
+# The export is every file tracked at the chosen ref, minus `exclude`, in a fresh repository
+# with one commit. Globs match repo-relative paths (fnmatch; "**" is not special, "*" spans "/").
+
+exclude = [
+  # GMR's site material and the challenge meshes (exceptions in `keep`).
+  ".local/*",
+  # Agent working material: private notes stay private (AGENTS.md).
+  "agents/*",
+  # Generated or dependency folders, in case one is ever tracked by mistake.
+  "runs/*",
+  "*/node_modules/*",
+  "*/.wrangler/*",
+]
+
+# Exceptions to `exclude`. The hangar map: the local run needs it and judges have it.
+# The test-suite meshes: our own picks, licences recorded in each SOURCE.md.
+# The agent ledger and review reports: the agent orchestration is judged too (project lead, 12/17
+# 12:28 PT).
+keep = [
+  ".local/site/assets/Hangar_model.stl",
+  ".local/objects/*",
+  # Agent material, curated (12/18): the ledger, every review report, the live plan files that
+  # code and docs read, the UX test brief, and only the research that an exported file links or
+  # reads, one link deep. Intermediate outputs, scratch scripts, screenshots of earlier builds and
+  # superseded prompts stay in the private repo.
+  "agents/COLLAB.md",
+  "agents/README.md",
+  "agents/audits/*",
+  "agents/plan/README.md",
+  "agents/plan/blueprint.toml",
+  "agents/plan/deployment-playbook.md",
+  "agents/plan/gate-midnight.md",
+  "agents/plan/roi.toml",
+  "agents/plan/workflow.csv",
+  "agents/ux-test/README.md",
+  "agents/ux-test/brief.md",
+  "agents/ux-test/triage.md",
+  "agents/ux-test/codex-prompt.md",
+  "agents/research/demo-video/*",
+  "agents/research/accuracy/README.md",
+  "agents/research/cameras.md",
+  "agents/research/drone-platform/README.md",
+  "agents/research/drone-platform/adversarial-review.md",
+  "agents/research/drone-scan.md",
+  "agents/research/*/layouts/*.installation.json",  # the lab Placement picker lists these
+  "agents/research/edge-cases/floor-ab/README.md",  # linked from COLLAB.md
+  "agents/research/path-eval/floor-trial.json",  # linked from COLLAB.md
+  "agents/research/path-eval/codex-routing-prompt.md",  # linked from COLLAB.md
+  "agents/research/path-eval/codex-planner-review.md",  # linked from COLLAB.md
+  "agents/research/envelope/README.md",
+  "agents/research/envelope/explain_away_prototype.py",
+  "agents/research/envelope/scan-targets.md",
+  "agents/research/envelope/split.json",
+  "agents/research/envelope/split.md",
+  "agents/research/envelope/split.png",
+  "agents/research/envelope/unresolved/README.md",
+  "agents/research/envelope/unresolved/b787-floor-stripes.png",
+  "agents/research/envelope/unresolved/candidate_los.png",
+  "agents/research/envelope/unresolved/candidate_los.py",
+  "agents/research/envelope/unresolved/e8-replan/README.md",
+  "agents/research/envelope/unresolved/exact-window/README.md",
+  "agents/research/fleet/README.md",
+  "agents/research/fusion/README.md",
+  "agents/research/ground-mobile.md",
+  "agents/research/ground-platform/recommendation.md",
+  "agents/research/ground-platform/scanner-speed/README.md",
+  "agents/research/hw-scanner-window.md",
+  "agents/research/joint-runs/README.md",
+  "agents/research/joint-runs/small-a/summary.json",
+  "agents/research/path-eval/README.md",
+  "agents/research/path-eval/codex-balance.json",
+  "agents/research/path-eval/codex-check.py",
+  "agents/research/path-eval/codex-density.json",
+  "agents/research/path-eval/codex-fill.json",
+  "agents/research/path-eval/codex-guard.json",
+  "agents/research/path-eval/codex-policy.json",
+  "agents/research/path-eval/codex-results.json",
+  "agents/research/path-eval/codex-return.json",
+  "agents/research/path-eval/codex-review.md",
+  "agents/research/path-eval/codex-routes.json",
+  "agents/research/path-eval/codex-stagger.json",
+  "agents/research/path-eval/codex-support.json",
+  "agents/research/path-eval/codex-windows.py",
+  "agents/research/path-eval/planner-spec.md",
+  "agents/research/run-report/README.md",
+  "agents/research/run-report/calibrate.py",
+  "agents/research/run-report/compare.py",
+  "agents/research/run-report/hosted-operator.png",
+  "agents/research/run-report/modal-evaluator.png",
+  "agents/research/run-report/modal-operator.png",
+  "agents/research/run-report/residuals.py",
+  "agents/research/run-report/small-part-report.pdf",
+  "agents/research/run-report/verdicts.json",
+  "agents/research/ui-architecture/README.md",
+  "agents/research/ui-architecture/stage-ia.md",
+  "agents/research/ui-fresh/README.md",
+  "agents/research/ui-fresh/build-plan.md",
+  "agents/research/ui-fresh/stage-buttons.md",
+  "agents/research/ui-selection-panels/mockup.html",
+  "agents/research/ui-selection-panels/selection-panels-fr.md",
+  "agents/research/writeup/ground-drone-bom.pdf",
+]
+
+# Never exported, even under `keep`.
+private = [
+  # Run playbacks with local paths.
+  "src/hangar/service/static/examples/*",
+  "agents/research/playback-examples/*",
+  # Private notes stay private (AGENTS.md).
+  "agents/plan/intent.md",
+  "agents/plan/overnight-review.md",
+  "agents/plan/lead-*.md",
+  "agents/plan/hypotheses-cuts-roadmap.md",
+  "agents/audits/final-review-2026-12-18.md",
+  # Older audits that name the private notes.
+  "agents/audits/cruft-audit-repo-2026-12-18-0518.md",
+  "agents/audits/handoff-review-claude-setup-rename-2026-12-18-0948.md",
+  "agents/audits/handoff-review-claude-h1-export-2026-12-18-1531.md",
+  "agents/audits/cruft-audit-repo-2026-12-18-1446.md",
+  # Superseded history (main keeps it): screenshots of earlier UI builds and UX test batches,
+  # early prompts, mockups and briefings that later specs and results replaced. Nothing outside
+  # agents/ links into these.
+  "agents/ux-test/findings/*",
+  "agents/research/ux-test/*",
+  "agents/research/ui-fresh/screens/*",
+  "agents/research/ui-fresh/history/*",
+  "agents/research/ui-fresh/mockup.html",
+  "agents/research/ui-fresh/template.html",
+  "agents/research/ui-fresh/build.py",
+  "agents/research/ui-selection-panels/current/*",
+  "agents/research/ui-selection-panels/codex-prompt.md",
+  "agents/research/ui-selection-panels/bom-view-mockup.html",
+  "agents/research/showcase/*",
+  "agents/research/backend/*",
+  "agents/research/platforms/*",
+  "agents/research/system-map/map.png",
+  "agents/research/system-map/roadmap.png",
+  "agents/plan/snapshots/*",
+  "agents/plan/codex-prompt.md",
+]
+
+# A file matching any of these is never exported; the export fails instead.
+[secrets]
+patterns = [
+  '-----BEGIN [A-Z ]*PRIVATE KEY-----',
+  'AKIA[0-9A-Z]{16}',
+  'ghp_[A-Za-z0-9]{36}',
+  'github_pat_[A-Za-z0-9_]{40,}',
+  'sk-ant-[A-Za-z0-9_-]{20,}',
+  'xox[baprs]-[A-Za-z0-9-]{10,}',
+]

@@ -1,0 +1,649 @@
+{
+ "schema": "hsc.sensor-config/1",
+ "assembly": "ground-drone",
+ "note": "Values are graded as in config/README.md: spec = datasheet, vendor = maker page, third-party, derived (formula in src) or assumption. Datasheet values are best case; simulation derates live in the sim profiles, keyed by ref.",
+ "sensor_count": {
+  "yes": 15.0,
+  "unclear": 0.0,
+  "no": 0.0
+ },
+ "sensors": [
+  {
+   "ref": "axis-q1809-le",
+   "make": "Axis Communications",
+   "model": "AXIS Q1809-LE (24 mm lens variant, 12-24 mm varifocal), MPN 02870-001",
+   "qty": 4.0,
+   "vehicle": "low-*",
+   "role": "search",
+   "datasheet": "https://www.axis.com/dam/public/00/db/b0/datasheet-axis-q1809-le-bullet-camera-en-US-555470.pdf",
+   "model_3d": null,
+   "modality": "area-camera",
+   "counts_toward_20": "yes",
+   "values": {
+    "range_min_m": {
+     "v": 1.5,
+     "grade": "spec",
+     "src": "p.2",
+     "cond": "minimum focus distance, 24 mm lens"
+    },
+    "fov_h_deg": {
+     "v": 87,
+     "grade": "spec",
+     "src": "p.2",
+     "cond": "41 MP mode, 24 mm lens variant at its 12 mm wide end; 90 deg in 8K mode"
+    },
+    "fov_v_deg": {
+     "v": 64,
+     "grade": "spec",
+     "src": "p.2",
+     "cond": "41 MP mode, 12 mm wide end; 49 deg in 8K mode"
+    },
+    "resolution": {
+     "v": "7424x5568 (41 MP, 4:3); 7680x4320 (8K)",
+     "grade": "spec",
+     "src": "p.2"
+    },
+    "pixel_pitch_um": {
+     "v": 2.315,
+     "grade": "spec",
+     "src": "p.2"
+    },
+    "frame_rate_hz": {
+     "v": 15,
+     "grade": "spec",
+     "src": "p.2",
+     "cond": "41 MP mode; 30 in 8K mode"
+    },
+    "mass_kg": {
+     "v": 3.4,
+     "grade": "spec",
+     "src": "p.5",
+     "cond": "24 mm lens camera"
+    },
+    "power_w": {
+     "v": 25.5,
+     "grade": "spec",
+     "src": "p.5",
+     "cond": "max on PoE 802.3at Class 4; typical 18.9 W"
+    },
+    "mounting": {
+     "v": "Bullet with integrated mounting arm; wall or pole; remote zoom and focus",
+     "grade": "spec",
+     "src": "p.1"
+    },
+    "interface": {
+     "v": "RJ45 1000BASE-T PoE; H.264/H.265/MJPEG; NTP, PTP listed",
+     "grade": "spec",
+     "src": "p.3 (PTP), p.5 (RJ45 PoE)"
+    }
+   },
+   "rows": {
+    "footprint": [
+     {
+      "at_m": 40,
+      "w_m": 75.9,
+      "h_m": 50.0,
+      "spacing_mm": 8.2,
+      "grade": "derived",
+      "src": "w = 2R tan(87/2), h = 2R tan(64/2), spacing = 0.2045 mrad x R"
+     },
+     {
+      "at_m": 110,
+      "w_m": 208.8,
+      "h_m": 137.5,
+      "spacing_mm": 22.5,
+      "grade": "derived",
+      "src": "w = 2R tan(87/2), h = 2R tan(64/2), spacing = 0.2045 mrad x R; low-corner worst range 106-110 m"
+     }
+    ]
+   },
+   "derate": null
+  },
+  {
+   "ref": "lucid-trt245s-mc",
+   "make": "LUCID Vision Labs",
+   "model": "Triton2 TRT245S-MC (24.5 MP mono, Sony IMX540) + Edmund Optics #22-834 8 mm UAV lens",
+   "qty": 4.0,
+   "vehicle": "roof-*",
+   "role": "search",
+   "datasheet": "https://dce9ugryut4ao.cloudfront.net/Triton2-Datasheet.pdf",
+   "model_3d": null,
+   "modality": "area-camera",
+   "counts_toward_20": "yes",
+   "values": {
+    "range_min_m": {
+     "v": 0.5,
+     "grade": "vendor",
+     "src": "https://www.edmundoptics.co.uk/p/8mm-focal-length-uav-series-fixed-focal-length-lens/55985/",
+     "cond": "lens working distance 500 mm to infinity"
+    },
+    "fov_h_deg": {
+     "v": 85.8,
+     "grade": "vendor",
+     "src": "https://www.edmundoptics.co.uk/p/8mm-focal-length-uav-series-fixed-focal-length-lens/55985/",
+     "cond": "Edmund #22-834 8 mm on 1.2\" sensor"
+    },
+    "fov_v_deg": {
+     "v": 74.0,
+     "grade": "vendor",
+     "src": "https://www.edmundoptics.co.uk/p/8mm-focal-length-uav-series-fixed-focal-length-lens/55985/",
+     "cond": "Edmund #22-834 8 mm at max sensor format"
+    },
+    "resolution": {
+     "v": "5320x4600",
+     "grade": "spec",
+     "src": "p.1"
+    },
+    "pixel_pitch_um": {
+     "v": 2.74,
+     "grade": "spec",
+     "src": "p.1"
+    },
+    "frame_rate_hz": {
+     "v": 11.3,
+     "grade": "spec",
+     "src": "p.1"
+    },
+    "mass_kg": {
+     "v": 0.265,
+     "grade": "derived",
+     "src": "body 90 g (spec p.2) + lens 175 g (Edmund UK page); excludes tube"
+    },
+    "power_w": {
+     "v": 5,
+     "grade": "spec",
+     "src": "p.2",
+     "cond": "~5 W via PoE, 802.3af"
+    },
+    "mounting": {
+     "v": "C-mount; camera body has tripod/mount threads; hang from roof steel on a strut bracket (bracket is our assumption)",
+     "grade": "assumption",
+     "src": "No mount accessory priced; bracket choice is ours"
+    },
+    "interface": {
+     "v": "2.5GigE M12 X-coded, GigE Vision/GenICam, PoE 802.3af; sync by software trigger, hardware trigger or PTP (IEEE 1588)",
+     "grade": "spec",
+     "src": "p.2"
+    }
+   },
+   "rows": {
+    "footprint": [
+     {
+      "at_m": 40,
+      "w_m": 74.3,
+      "h_m": 60.3,
+      "spacing_mm": 13.7,
+      "grade": "derived",
+      "src": "w = 2R tan(85.8/2), h = 2R tan(74.0/2), spacing = 0.3425 mrad x R"
+     },
+     {
+      "at_m": 86,
+      "w_m": 159.8,
+      "h_m": 129.6,
+      "spacing_mm": 29.5,
+      "grade": "derived",
+      "src": "same formula; 86 m = roof camera (20, 20, 26.7) to the far floor corner"
+     },
+     {
+      "at_m": 110,
+      "w_m": 204.4,
+      "h_m": 165.8,
+      "spacing_mm": 37.7,
+      "grade": "derived",
+      "src": "same formula; exceeds the 35 mm target, so not for low corners"
+     }
+    ]
+   },
+   "derate": null
+  },
+  {
+   "ref": "riegl-vz-600i",
+   "make": "RIEGL",
+   "model": "VZ-600i",
+   "qty": 1.0,
+   "vehicle": "ground-1",
+   "role": "measure",
+   "datasheet": "https://www.riegl.com/fileadmin/media/Products/01_Terrestrial_Scanning/RIEGL_VZ-600i/RIEGL_VZ-600i_Datasheet_2026-11-03.pdf",
+   "model_3d": null,
+   "modality": "tls",
+   "counts_toward_20": "yes",
+   "values": {
+    "range_min_m": {
+     "v": 0.5,
+     "grade": "spec",
+     "src": "p.7",
+     "cond": "2200 kHz peak PRR, 25\u2013130 degree zenith"
+    },
+    "range_max_m": {
+     "v": 100,
+     "grade": "spec",
+     "src": "p.7",
+     "cond": "2200 kHz peak PRR, natural target reflectivity at least 20%, manufacturer test conditions"
+    },
+    "fov_h_deg": {
+     "v": 360,
+     "grade": "spec",
+     "src": "p.7",
+     "cond": "maximum"
+    },
+    "fov_v_deg": {
+     "v": 105,
+     "grade": "spec",
+     "src": "p.7",
+     "cond": "upright"
+    },
+    "beam_divergence_mrad": {
+     "v": 0.35,
+     "grade": "spec",
+     "src": "p.7",
+     "cond": "1/e\u00b2"
+    },
+    "mass_kg": {
+     "v": 6,
+     "grade": "spec",
+     "src": "p.8",
+     "cond": "Strict upper limit without batteries. Validate total load with accessories"
+    },
+    "power_w": {
+     "v": 72,
+     "grade": "spec",
+     "src": "p.8",
+     "cond": "typical without external devices, maximum 85 W"
+    },
+    "battery_h": {
+     "v": 1.5,
+     "grade": "spec",
+     "src": "p.8",
+     "cond": "Up to, per 99 Wh battery. Two hot-swappable packs."
+    },
+    "interface": {
+     "v": "ROS driver, WiFi mobile app",
+     "grade": "spec",
+     "src": "p.8",
+     "cond": "scanner control"
+    }
+   },
+   "rows": {
+    "accuracy": [
+     {
+      "kind": "range",
+      "const_mm": 3,
+      "cond": "1 sigma under manufacturer conditions at up to 50 m. Above 50 m use 5 mm.",
+      "grade": "spec",
+      "src": "p.7"
+     },
+     {
+      "kind": "angle",
+      "arcsec": 10,
+      "cond": "Each axis",
+      "grade": "spec",
+      "src": "p.7"
+     },
+     {
+      "kind": "precision",
+      "mm": 1.5,
+      "at_m": 25,
+      "cond": "Repeated measurements under RIEGL test conditions",
+      "grade": "spec",
+      "src": "p.7"
+     }
+    ],
+    "setting": [
+     {
+      "name": "Panorama_6mm",
+      "spacing_mm_at_10m": 6,
+      "cond": "Scan under 30 s, approximately 30 million measurements. 105\u00b0 vertical.",
+      "grade": "spec",
+      "src": "p.7"
+     }
+    ]
+   },
+   "derate": null
+  },
+  {
+   "ref": "photoneo-motioncam3d-l",
+   "make": "Photoneo (Zebra Technologies)",
+   "model": "MotionCam-3D L",
+   "qty": 2.0,
+   "vehicle": "drone-1, drone-2",
+   "role": "measure",
+   "datasheet": "https://photoneo.com/files/dw/dw/devices/datasheet/MotionCam-3D-L-Datasheet-12-2023.pdf",
+   "model_3d": null,
+   "modality": "structured-light",
+   "counts_toward_20": "yes",
+   "values": {
+    "frame_rate_hz": {
+     "v": 20,
+     "grade": "spec",
+     "src": "p.1",
+     "cond": "camera mode at 0.9 Mpix; 5 fps at 2 Mpix; scanner mode 2 fps"
+    },
+    "work_min_m": {
+     "v": 0.778,
+     "grade": "spec",
+     "src": "p.1"
+    },
+    "work_max_m": {
+     "v": 3.034,
+     "grade": "spec",
+     "src": "p.1",
+     "cond": "sweet spot 1.252 m"
+    },
+    "mass_kg": {
+     "v": 1.1,
+     "grade": "spec",
+     "src": "p.1"
+    },
+    "interface": {
+     "v": "PoE or 24 V",
+     "grade": "spec",
+     "src": "p.1"
+    }
+   },
+   "rows": {
+    "noise": [
+     {
+      "sigma_mm": 0.15,
+      "at_m": 1.252,
+      "cond": "temporal noise 1 sigma, camera mode; 0.10 mm scanner mode",
+      "grade": "spec",
+      "src": "p.1"
+     }
+    ],
+    "accuracy": [
+     {
+      "kind": "point3d",
+      "const_mm": 1.25,
+      "at_m": 1.252,
+      "grade": "spec",
+      "src": "p.1"
+     }
+    ],
+    "footprint": [
+     {
+      "at_m": 1.252,
+      "w_m": 1.027,
+      "h_m": 0.836,
+      "spacing_mm": 0.72,
+      "grade": "spec",
+      "src": "p.1"
+     }
+    ]
+   },
+   "derate": null
+  },
+  {
+   "ref": "lucid-trt245s-mc",
+   "make": "LUCID Vision Labs",
+   "model": "Triton2 TRT245S-MC (24.5 MP mono, Sony IMX540) + Edmund Optics #22-834 8 mm UAV lens",
+   "qty": 2.0,
+   "vehicle": "drone-1, drone-2",
+   "role": "localize",
+   "datasheet": "https://dce9ugryut4ao.cloudfront.net/Triton2-Datasheet.pdf",
+   "model_3d": null,
+   "modality": "area-camera",
+   "counts_toward_20": "yes",
+   "values": {
+    "range_min_m": {
+     "v": 0.5,
+     "grade": "vendor",
+     "src": "https://www.edmundoptics.co.uk/p/8mm-focal-length-uav-series-fixed-focal-length-lens/55985/",
+     "cond": "lens working distance 500 mm to infinity"
+    },
+    "fov_h_deg": {
+     "v": 85.8,
+     "grade": "vendor",
+     "src": "https://www.edmundoptics.co.uk/p/8mm-focal-length-uav-series-fixed-focal-length-lens/55985/",
+     "cond": "Edmund #22-834 8 mm on 1.2\" sensor"
+    },
+    "fov_v_deg": {
+     "v": 74.0,
+     "grade": "vendor",
+     "src": "https://www.edmundoptics.co.uk/p/8mm-focal-length-uav-series-fixed-focal-length-lens/55985/",
+     "cond": "Edmund #22-834 8 mm at max sensor format"
+    },
+    "resolution": {
+     "v": "5320x4600",
+     "grade": "spec",
+     "src": "p.1"
+    },
+    "pixel_pitch_um": {
+     "v": 2.74,
+     "grade": "spec",
+     "src": "p.1"
+    },
+    "frame_rate_hz": {
+     "v": 11.3,
+     "grade": "spec",
+     "src": "p.1"
+    },
+    "mass_kg": {
+     "v": 0.265,
+     "grade": "derived",
+     "src": "body 90 g (spec p.2) + lens 175 g (Edmund UK page); excludes tube"
+    },
+    "power_w": {
+     "v": 5,
+     "grade": "spec",
+     "src": "p.2",
+     "cond": "~5 W via PoE, 802.3af"
+    },
+    "mounting": {
+     "v": "C-mount; camera body has tripod/mount threads; hang from roof steel on a strut bracket (bracket is our assumption)",
+     "grade": "assumption",
+     "src": "No mount accessory priced; bracket choice is ours"
+    },
+    "interface": {
+     "v": "2.5GigE M12 X-coded, GigE Vision/GenICam, PoE 802.3af; sync by software trigger, hardware trigger or PTP (IEEE 1588)",
+     "grade": "spec",
+     "src": "p.2"
+    }
+   },
+   "rows": {
+    "footprint": [
+     {
+      "at_m": 40,
+      "w_m": 74.3,
+      "h_m": 60.3,
+      "spacing_mm": 13.7,
+      "grade": "derived",
+      "src": "w = 2R tan(85.8/2), h = 2R tan(74.0/2), spacing = 0.3425 mrad x R"
+     },
+     {
+      "at_m": 86,
+      "w_m": 159.8,
+      "h_m": 129.6,
+      "spacing_mm": 29.5,
+      "grade": "derived",
+      "src": "same formula; 86 m = roof camera (20, 20, 26.7) to the far floor corner"
+     },
+     {
+      "at_m": 110,
+      "w_m": 204.4,
+      "h_m": 165.8,
+      "spacing_mm": 37.7,
+      "grade": "derived",
+      "src": "same formula; exceeds the 35 mm target, so not for low corners"
+     }
+    ]
+   },
+   "derate": null
+  },
+  {
+   "ref": "lightware-sf45b",
+   "make": "LightWare LiDAR",
+   "model": "SF45/B 320 deg scanning microLiDAR (50 m)",
+   "qty": 2.0,
+   "vehicle": "drone-1, drone-2",
+   "role": "avoid",
+   "datasheet": "https://www.digikey.com/en/product-highlight/l/lightware-lidar/sf45-b-microlidar-distance-sensor",
+   "model_3d": null,
+   "modality": "distance-laser",
+   "counts_toward_20": "yes",
+   "values": {
+    "range_min_m": {
+     "v": 0.2,
+     "grade": "vendor",
+     "src": "https://www.digikey.com/en/product-highlight/l/lightware-lidar/sf45-b-microlidar-distance-sensor"
+    },
+    "range_max_m": {
+     "v": 50,
+     "grade": "vendor",
+     "src": "https://www.digikey.com/en/product-highlight/l/lightware-lidar/sf45-b-microlidar-distance-sensor",
+     "cond": "no reflectivity stated; the Sim uses 20 m"
+    },
+    "fov_h_deg": {
+     "v": 320,
+     "grade": "vendor",
+     "src": "https://www.digikey.com/en/product-highlight/l/lightware-lidar/sf45-b-microlidar-distance-sensor",
+     "cond": "single scanning plane; scan arc adjustable"
+    },
+    "point_rate_hz": {
+     "v": 388,
+     "grade": "vendor",
+     "src": "https://www.digikey.com/en/product-highlight/l/lightware-lidar/sf45-b-microlidar-distance-sensor",
+     "cond": "48-388 readings/s, customisable"
+    },
+    "mass_kg": {
+     "v": 0.058,
+     "grade": "vendor",
+     "src": "https://www.digikey.com/en/product-highlight/l/lightware-lidar/sf45-b-microlidar-distance-sensor"
+    }
+   },
+   "rows": {
+    "accuracy": [
+     {
+      "kind": "range",
+      "const_mm": 50,
+      "cond": "+/-5 cm below 500 readings/s; +/-10 cm above",
+      "grade": "vendor",
+      "src": "https://www.digikey.com/en/product-highlight/l/lightware-lidar/sf45-b-microlidar-distance-sensor"
+     }
+    ]
+   },
+   "derate": null
+  }
+ ],
+ "platforms": [
+  {
+   "ref": "boston-dynamics-spot",
+   "make": "Boston Dynamics",
+   "model": "Spot",
+   "qty": 1.0,
+   "vehicle": "ground-1",
+   "role": "carrier",
+   "datasheet": "https://bostondynamics.com/wp-content/uploads/2020/10/spot-specifications.pdf",
+   "model_3d": {
+    "url": "https://github.com/rai-opensource/spot_description",
+    "license": "MIT (RAI Institute LICENSE file; GitHub reports NOASSERTION); meshes depict Boston Dynamics' product, so BD rights in the geometry are not cleared by the MIT text",
+    "note": "ROS 2 URDF/xacro with meshes: spot, spot_simple, standalone_arm"
+   },
+   "kind": "legged",
+   "values": {
+    "payload_kg": {
+     "v": 20.43,
+     "grade": "spec",
+     "src": "p.2"
+    },
+    "speed_max_mps": {
+     "v": 1.6,
+     "grade": "spec",
+     "src": "p.2"
+    },
+    "mass_kg": {
+     "v": 32.7,
+     "grade": "spec",
+     "src": "p.2",
+     "cond": "with battery; web page says 33.8 kg"
+    },
+    "footprint_l_m": {
+     "v": 1.1,
+     "grade": "spec",
+     "src": "p.2"
+    },
+    "footprint_w_m": {
+     "v": 0.5,
+     "grade": "spec",
+     "src": "p.2"
+    },
+    "footprint_h_m": {
+     "v": 0.61,
+     "grade": "spec",
+     "src": "p.2",
+     "cond": "default walking height; 0.52-0.70 m walking, 0.191 m sitting"
+    },
+    "battery_h": {
+     "v": 1.5,
+     "grade": "spec",
+     "src": "p.2",
+     "cond": "average runtime; varies with payload and environment"
+    },
+    "charge_h": {
+     "v": 2.0,
+     "grade": "spec",
+     "src": "p.2",
+     "cond": "Spot Dock to 100% at 25 C (50 min to 80%); 3.5 h at 35 C; battery charger 60 min"
+    },
+    "battery_wh": {
+     "v": 564,
+     "grade": "spec",
+     "src": "p.2"
+    },
+    "interface": {
+     "v": "Python SDK and software API; hardware interface control document; Wi-Fi 2.4/5 GHz, Ethernet",
+     "grade": "spec",
+     "src": "p.1-p.2"
+    }
+   },
+   "joints": []
+  },
+  {
+   "ref": "ascent-spirit",
+   "make": "Ascent AeroSystems",
+   "model": "Spirit (coaxial)",
+   "qty": 2.0,
+   "vehicle": "drone-1, drone-2",
+   "role": "carrier",
+   "datasheet": "https://www.unmannedsystemstechnology.com/wp-content/uploads/2022/04/2025_Spirit_CompatibilitySpecs.pdf",
+   "model_3d": null,
+   "kind": "drone",
+   "values": {
+    "payload_kg": {
+     "v": 3.0,
+     "grade": "vendor",
+     "src": "https://www.unmannedsystemstechnology.com/wp-content/uploads/2022/04/2025_Spirit_CompatibilitySpecs.pdf"
+    },
+    "mass_kg": {
+     "v": 1.8,
+     "grade": "vendor",
+     "src": "https://www.unmannedsystemstechnology.com/wp-content/uploads/2022/04/2025_Spirit_CompatibilitySpecs.pdf",
+     "cond": "core vehicle without battery or payload"
+    },
+    "footprint_h_m": {
+     "v": 0.305,
+     "grade": "vendor",
+     "src": "https://www.unmannedsystemstechnology.com/wp-content/uploads/2022/04/2025_Spirit_CompatibilitySpecs.pdf",
+     "cond": "core, without batteries or payloads"
+    },
+    "battery_h": {
+     "v": 0.633,
+     "grade": "derived",
+     "src": "vendor 53 min empty / 32 min at 3 kg with 2 batteries, linear at ~2.1 kg",
+     "cond": "38 min, 2 batteries, no reserve"
+    },
+    "charge_h": {
+     "v": 1.5,
+     "grade": "assumption",
+     "src": "Ascent publishes no charge time or capacity (spec sheets 2023/2025: 12S 44.4 V Li-ion smart battery only, https://ascentaerosystems.com/wp-content/uploads/2023/01/Spirit-Specs_.pdf); assumed 1.5 h per battery pair at ~0.7C on a standard smart charger",
+     "cond": "not used by the scan: one sortie per job, no dock (D37/D38); sets job turnaround only. Confirm with Ascent before ordering"
+    },
+    "interface": {
+     "v": "Pixhawk Cube, MAVLink; top/bottom payload quick-connects with power and data",
+     "grade": "vendor",
+     "src": "https://www.unmannedsystemstechnology.com/wp-content/uploads/2022/04/2025_Spirit_CompatibilitySpecs.pdf"
+    }
+   },
+   "joints": []
+  }
+ ]
+}

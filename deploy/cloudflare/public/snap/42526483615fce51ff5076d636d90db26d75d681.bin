@@ -1,0 +1,96 @@
+{
+ "schema": "hsc.envelope_score/2",
+ "metric_version": "envelope/2",
+ "threshold_version": "envelope/1",
+ "thresholds": {
+  "retain_min": 0.999,
+  "open_max_exclusive": 0.5,
+  "candidate_min": 0.5
+ },
+ "volumes_m3": {
+  "excluded": 20622.375,
+  "ruled_out": 156498.5,
+  "candidate": 8.75,
+  "unresolved": 1430.375
+ },
+ "search_volume_m3": 157937.625,
+ "open_fraction": 0.00911198329087195,
+ "regions": 1,
+ "recovery_reason": null,
+ "sampling": {
+  "samples": 50000,
+  "seed": 3831650445
+ },
+ "components": [
+  {
+   "component": 0,
+   "samples": 23378,
+   "retained": 1.0,
+   "pass": true
+  },
+  {
+   "component": 1,
+   "samples": 3851,
+   "retained": 1.0,
+   "pass": true
+  },
+  {
+   "component": 2,
+   "samples": 2048,
+   "retained": 1.0,
+   "pass": true
+  },
+  {
+   "component": 3,
+   "samples": 7151,
+   "retained": 1.0,
+   "pass": true
+  },
+  {
+   "component": 4,
+   "samples": 5970,
+   "retained": 1.0,
+   "pass": true
+  },
+  {
+   "component": 5,
+   "samples": 7476,
+   "retained": 1.0,
+   "pass": true
+  },
+  {
+   "component": 6,
+   "samples": 2048,
+   "retained": 1.0,
+   "pass": true
+  },
+  {
+   "component": 7,
+   "samples": 1627,
+   "retained": 1.0,
+   "pass": true
+  }
+ ],
+ "thin_features": {},
+ "surface_share": {
+  "candidate": 1.0,
+  "unresolved": 0.0,
+  "ruled_out": 0.0,
+  "excluded": 0.0,
+  "outside_grid": 0.0
+ },
+ "surface_below_floor": 0.0,
+ "surface_retained": 1.0,
+ "true_cells": 38,
+ "candidate_precision": 0.5428571428571428,
+ "candidate_to_surface_cells": 1.8421052631578947,
+ "regions_touching_object": 1,
+ "checks": {
+  "E3_surface_retained": true,
+  "E5_useful": true
+ },
+ "timing_s": {
+  "sim": 1.2,
+  "system": 11.5
+ }
+}

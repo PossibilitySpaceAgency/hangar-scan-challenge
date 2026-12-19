@@ -1,0 +1,1542 @@
+{
+ "schema": "hsc.envelope_score/2",
+ "metric_version": "envelope/2",
+ "threshold_version": "envelope/1",
+ "thresholds": {
+  "retain_min": 0.999,
+  "open_max_exclusive": 0.5,
+  "candidate_min": 0.5
+ },
+ "volumes_m3": {
+  "excluded": 20622.375,
+  "ruled_out": 156489.125,
+  "candidate": 5.125,
+  "unresolved": 1443.375
+ },
+ "search_volume_m3": 157937.625,
+ "open_fraction": 0.00917134216751708,
+ "regions": 1,
+ "recovery_reason": null,
+ "sampling": {
+  "samples": 50000,
+  "seed": 3831650445
+ },
+ "components": [
+  {
+   "component": 0,
+   "samples": 1388,
+   "retained": 1.0,
+   "pass": true
+  },
+  {
+   "component": 1,
+   "samples": 14953,
+   "retained": 1.0,
+   "pass": true
+  },
+  {
+   "component": 2,
+   "samples": 1962,
+   "retained": 1.0,
+   "pass": true
+  },
+  {
+   "component": 3,
+   "samples": 5506,
+   "retained": 1.0,
+   "pass": true
+  },
+  {
+   "component": 4,
+   "samples": 2048,
+   "retained": 1.0,
+   "pass": true
+  },
+  {
+   "component": 5,
+   "samples": 2571,
+   "retained": 1.0,
+   "pass": true
+  },
+  {
+   "component": 6,
+   "samples": 2048,
+   "retained": 1.0,
+   "pass": true
+  },
+  {
+   "component": 7,
+   "samples": 2048,
+   "retained": 1.0,
+   "pass": true
+  },
+  {
+   "component": 8,
+   "samples": 2048,
+   "retained": 1.0,
+   "pass": true
+  },
+  {
+   "component": 9,
+   "samples": 2048,
+   "retained": 1.0,
+   "pass": true
+  },
+  {
+   "component": 10,
+   "samples": 2048,
+   "retained": 1.0,
+   "pass": true
+  },
+  {
+   "component": 11,
+   "samples": 2048,
+   "retained": 1.0,
+   "pass": true
+  },
+  {
+   "component": 12,
+   "samples": 2048,
+   "retained": 1.0,
+   "pass": true
+  },
+  {
+   "component": 13,
+   "samples": 1353,
+   "retained": 1.0,
+   "pass": true
+  },
+  {
+   "component": 14,
+   "samples": 2048,
+   "retained": 1.0,
+   "pass": true
+  },
+  {
+   "component": 15,
+   "samples": 2048,
+   "retained": 1.0,
+   "pass": true
+  },
+  {
+   "component": 16,
+   "samples": 2048,
+   "retained": 1.0,
+   "pass": true
+  },
+  {
+   "component": 17,
+   "samples": 2048,
+   "retained": 1.0,
+   "pass": true
+  },
+  {
+   "component": 18,
+   "samples": 2048,
+   "retained": 1.0,
+   "pass": true
+  },
+  {
+   "component": 19,
+   "samples": 2048,
+   "retained": 1.0,
+   "pass": true
+  },
+  {
+   "component": 20,
+   "samples": 2048,
+   "retained": 1.0,
+   "pass": true
+  },
+  {
+   "component": 21,
+   "samples": 2048,
+   "retained": 1.0,
+   "pass": true
+  },
+  {
+   "component": 22,
+   "samples": 2048,
+   "retained": 1.0,
+   "pass": true
+  },
+  {
+   "component": 23,
+   "samples": 2048,
+   "retained": 1.0,
+   "pass": true
+  },
+  {
+   "component": 24,
+   "samples": 2048,
+   "retained": 1.0,
+   "pass": true
+  },
+  {
+   "component": 25,
+   "samples": 2048,
+   "retained": 1.0,
+   "pass": true
+  },
+  {
+   "component": 26,
+   "samples": 2048,
+   "retained": 1.0,
+   "pass": true
+  },
+  {
+   "component": 27,
+   "samples": 2048,
+   "retained": 1.0,
+   "pass": true
+  },
+  {
+   "component": 28,
+   "samples": 2048,
+   "retained": 1.0,
+   "pass": true
+  },
+  {
+   "component": 29,
+   "samples": 1329,
+   "retained": 1.0,
+   "pass": true
+  },
+  {
+   "component": 30,
+   "samples": 2048,
+   "retained": 1.0,
+   "pass": true
+  },
+  {
+   "component": 31,
+   "samples": 2048,
+   "retained": 1.0,
+   "pass": true
+  },
+  {
+   "component": 32,
+   "samples": 2048,
+   "retained": 1.0,
+   "pass": true
+  },
+  {
+   "component": 33,
+   "samples": 2048,
+   "retained": 1.0,
+   "pass": true
+  },
+  {
+   "component": 34,
+   "samples": 2048,
+   "retained": 1.0,
+   "pass": true
+  },
+  {
+   "component": 35,
+   "samples": 2048,
+   "retained": 1.0,
+   "pass": true
+  },
+  {
+   "component": 36,
+   "samples": 2048,
+   "retained": 1.0,
+   "pass": true
+  },
+  {
+   "component": 37,
+   "samples": 2048,
+   "retained": 1.0,
+   "pass": true
+  },
+  {
+   "component": 38,
+   "samples": 2048,
+   "retained": 1.0,
+   "pass": true
+  },
+  {
+   "component": 39,
+   "samples": 2048,
+   "retained": 1.0,
+   "pass": true
+  },
+  {
+   "component": 40,
+   "samples": 2048,
+   "retained": 1.0,
+   "pass": true
+  },
+  {
+   "component": 41,
+   "samples": 2048,
+   "retained": 1.0,
+   "pass": true
+  },
+  {
+   "component": 42,
+   "samples": 2048,
+   "retained": 1.0,
+   "pass": true
+  },
+  {
+   "component": 43,
+   "samples": 2048,
+   "retained": 1.0,
+   "pass": true
+  },
+  {
+   "component": 44,
+   "samples": 2048,
+   "retained": 1.0,
+   "pass": true
+  },
+  {
+   "component": 45,
+   "samples": 2048,
+   "retained": 1.0,
+   "pass": true
+  },
+  {
+   "component": 46,
+   "samples": 2048,
+   "retained": 1.0,
+   "pass": true
+  },
+  {
+   "component": 47,
+   "samples": 2048,
+   "retained": 1.0,
+   "pass": true
+  },
+  {
+   "component": 48,
+   "samples": 2048,
+   "retained": 1.0,
+   "pass": true
+  },
+  {
+   "component": 49,
+   "samples": 2048,
+   "retained": 1.0,
+   "pass": true
+  },
+  {
+   "component": 50,
+   "samples": 2048,
+   "retained": 1.0,
+   "pass": true
+  },
+  {
+   "component": 51,
+   "samples": 2048,
+   "retained": 1.0,
+   "pass": true
+  },
+  {
+   "component": 52,
+   "samples": 2048,
+   "retained": 1.0,
+   "pass": true
+  },
+  {
+   "component": 53,
+   "samples": 2048,
+   "retained": 1.0,
+   "pass": true
+  },
+  {
+   "component": 54,
+   "samples": 2048,
+   "retained": 1.0,
+   "pass": true
+  },
+  {
+   "component": 55,
+   "samples": 2048,
+   "retained": 1.0,
+   "pass": true
+  },
+  {
+   "component": 56,
+   "samples": 1177,
+   "retained": 1.0,
+   "pass": true
+  },
+  {
+   "component": 57,
+   "samples": 2048,
+   "retained": 1.0,
+   "pass": true
+  },
+  {
+   "component": 58,
+   "samples": 2048,
+   "retained": 1.0,
+   "pass": true
+  },
+  {
+   "component": 59,
+   "samples": 2048,
+   "retained": 1.0,
+   "pass": true
+  },
+  {
+   "component": 60,
+   "samples": 2048,
+   "retained": 1.0,
+   "pass": true
+  },
+  {
+   "component": 61,
+   "samples": 2048,
+   "retained": 1.0,
+   "pass": true
+  },
+  {
+   "component": 62,
+   "samples": 2048,
+   "retained": 1.0,
+   "pass": true
+  },
+  {
+   "component": 63,
+   "samples": 2048,
+   "retained": 1.0,
+   "pass": true
+  },
+  {
+   "component": 64,
+   "samples": 2048,
+   "retained": 1.0,
+   "pass": true
+  },
+  {
+   "component": 65,
+   "samples": 2048,
+   "retained": 1.0,
+   "pass": true
+  },
+  {
+   "component": 66,
+   "samples": 2048,
+   "retained": 1.0,
+   "pass": true
+  },
+  {
+   "component": 67,
+   "samples": 2048,
+   "retained": 1.0,
+   "pass": true
+  },
+  {
+   "component": 68,
+   "samples": 2048,
+   "retained": 1.0,
+   "pass": true
+  },
+  {
+   "component": 69,
+   "samples": 2048,
+   "retained": 1.0,
+   "pass": true
+  },
+  {
+   "component": 70,
+   "samples": 2048,
+   "retained": 1.0,
+   "pass": true
+  },
+  {
+   "component": 71,
+   "samples": 2048,
+   "retained": 1.0,
+   "pass": true
+  },
+  {
+   "component": 72,
+   "samples": 2048,
+   "retained": 1.0,
+   "pass": true
+  },
+  {
+   "component": 73,
+   "samples": 2048,
+   "retained": 1.0,
+   "pass": true
+  },
+  {
+   "component": 74,
+   "samples": 2048,
+   "retained": 1.0,
+   "pass": true
+  },
+  {
+   "component": 75,
+   "samples": 2048,
+   "retained": 1.0,
+   "pass": true
+  },
+  {
+   "component": 76,
+   "samples": 2048,
+   "retained": 1.0,
+   "pass": true
+  },
+  {
+   "component": 77,
+   "samples": 2048,
+   "retained": 1.0,
+   "pass": true
+  },
+  {
+   "component": 78,
+   "samples": 2048,
+   "retained": 1.0,
+   "pass": true
+  },
+  {
+   "component": 79,
+   "samples": 2048,
+   "retained": 1.0,
+   "pass": true
+  },
+  {
+   "component": 80,
+   "samples": 2048,
+   "retained": 1.0,
+   "pass": true
+  },
+  {
+   "component": 81,
+   "samples": 2048,
+   "retained": 1.0,
+   "pass": true
+  },
+  {
+   "component": 82,
+   "samples": 2048,
+   "retained": 1.0,
+   "pass": true
+  },
+  {
+   "component": 83,
+   "samples": 1748,
+   "retained": 1.0,
+   "pass": true
+  },
+  {
+   "component": 84,
+   "samples": 2048,
+   "retained": 1.0,
+   "pass": true
+  },
+  {
+   "component": 85,
+   "samples": 2048,
+   "retained": 1.0,
+   "pass": true
+  },
+  {
+   "component": 86,
+   "samples": 2048,
+   "retained": 1.0,
+   "pass": true
+  },
+  {
+   "component": 87,
+   "samples": 2048,
+   "retained": 1.0,
+   "pass": true
+  },
+  {
+   "component": 88,
+   "samples": 2048,
+   "retained": 1.0,
+   "pass": true
+  },
+  {
+   "component": 89,
+   "samples": 2048,
+   "retained": 1.0,
+   "pass": true
+  },
+  {
+   "component": 90,
+   "samples": 2048,
+   "retained": 1.0,
+   "pass": true
+  },
+  {
+   "component": 91,
+   "samples": 2048,
+   "retained": 1.0,
+   "pass": true
+  },
+  {
+   "component": 92,
+   "samples": 2048,
+   "retained": 1.0,
+   "pass": true
+  },
+  {
+   "component": 93,
+   "samples": 2048,
+   "retained": 1.0,
+   "pass": true
+  },
+  {
+   "component": 94,
+   "samples": 2048,
+   "retained": 1.0,
+   "pass": true
+  },
+  {
+   "component": 95,
+   "samples": 2048,
+   "retained": 1.0,
+   "pass": true
+  },
+  {
+   "component": 96,
+   "samples": 2048,
+   "retained": 1.0,
+   "pass": true
+  },
+  {
+   "component": 97,
+   "samples": 2048,
+   "retained": 1.0,
+   "pass": true
+  },
+  {
+   "component": 98,
+   "samples": 2048,
+   "retained": 1.0,
+   "pass": true
+  },
+  {
+   "component": 99,
+   "samples": 2048,
+   "retained": 1.0,
+   "pass": true
+  },
+  {
+   "component": 100,
+   "samples": 2048,
+   "retained": 1.0,
+   "pass": true
+  },
+  {
+   "component": 101,
+   "samples": 2048,
+   "retained": 1.0,
+   "pass": true
+  },
+  {
+   "component": 102,
+   "samples": 2048,
+   "retained": 1.0,
+   "pass": true
+  },
+  {
+   "component": 103,
+   "samples": 2048,
+   "retained": 1.0,
+   "pass": true
+  },
+  {
+   "component": 104,
+   "samples": 2048,
+   "retained": 1.0,
+   "pass": true
+  },
+  {
+   "component": 105,
+   "samples": 2048,
+   "retained": 1.0,
+   "pass": true
+  },
+  {
+   "component": 106,
+   "samples": 2048,
+   "retained": 1.0,
+   "pass": true
+  },
+  {
+   "component": 107,
+   "samples": 2048,
+   "retained": 1.0,
+   "pass": true
+  },
+  {
+   "component": 108,
+   "samples": 2048,
+   "retained": 1.0,
+   "pass": true
+  },
+  {
+   "component": 109,
+   "samples": 2048,
+   "retained": 1.0,
+   "pass": true
+  },
+  {
+   "component": 110,
+   "samples": 2048,
+   "retained": 1.0,
+   "pass": true
+  },
+  {
+   "component": 111,
+   "samples": 2048,
+   "retained": 1.0,
+   "pass": true
+  },
+  {
+   "component": 112,
+   "samples": 2048,
+   "retained": 1.0,
+   "pass": true
+  },
+  {
+   "component": 113,
+   "samples": 2048,
+   "retained": 1.0,
+   "pass": true
+  },
+  {
+   "component": 114,
+   "samples": 2048,
+   "retained": 1.0,
+   "pass": true
+  },
+  {
+   "component": 115,
+   "samples": 2048,
+   "retained": 1.0,
+   "pass": true
+  },
+  {
+   "component": 116,
+   "samples": 2048,
+   "retained": 1.0,
+   "pass": true
+  },
+  {
+   "component": 117,
+   "samples": 2048,
+   "retained": 1.0,
+   "pass": true
+  },
+  {
+   "component": 118,
+   "samples": 2048,
+   "retained": 1.0,
+   "pass": true
+  },
+  {
+   "component": 119,
+   "samples": 2048,
+   "retained": 1.0,
+   "pass": true
+  },
+  {
+   "component": 120,
+   "samples": 2048,
+   "retained": 1.0,
+   "pass": true
+  },
+  {
+   "component": 121,
+   "samples": 2048,
+   "retained": 1.0,
+   "pass": true
+  },
+  {
+   "component": 122,
+   "samples": 2048,
+   "retained": 1.0,
+   "pass": true
+  },
+  {
+   "component": 123,
+   "samples": 2048,
+   "retained": 1.0,
+   "pass": true
+  },
+  {
+   "component": 124,
+   "samples": 2048,
+   "retained": 1.0,
+   "pass": true
+  },
+  {
+   "component": 125,
+   "samples": 2048,
+   "retained": 1.0,
+   "pass": true
+  },
+  {
+   "component": 126,
+   "samples": 2048,
+   "retained": 1.0,
+   "pass": true
+  },
+  {
+   "component": 127,
+   "samples": 2048,
+   "retained": 1.0,
+   "pass": true
+  },
+  {
+   "component": 128,
+   "samples": 2048,
+   "retained": 1.0,
+   "pass": true
+  },
+  {
+   "component": 129,
+   "samples": 2048,
+   "retained": 1.0,
+   "pass": true
+  },
+  {
+   "component": 130,
+   "samples": 2048,
+   "retained": 1.0,
+   "pass": true
+  },
+  {
+   "component": 131,
+   "samples": 1437,
+   "retained": 1.0,
+   "pass": true
+  },
+  {
+   "component": 132,
+   "samples": 2048,
+   "retained": 1.0,
+   "pass": true
+  },
+  {
+   "component": 133,
+   "samples": 2048,
+   "retained": 1.0,
+   "pass": true
+  },
+  {
+   "component": 134,
+   "samples": 1100,
+   "retained": 1.0,
+   "pass": true
+  },
+  {
+   "component": 135,
+   "samples": 2048,
+   "retained": 1.0,
+   "pass": true
+  },
+  {
+   "component": 136,
+   "samples": 2048,
+   "retained": 1.0,
+   "pass": true
+  },
+  {
+   "component": 137,
+   "samples": 2048,
+   "retained": 1.0,
+   "pass": true
+  },
+  {
+   "component": 138,
+   "samples": 2048,
+   "retained": 1.0,
+   "pass": true
+  },
+  {
+   "component": 139,
+   "samples": 2048,
+   "retained": 1.0,
+   "pass": true
+  },
+  {
+   "component": 140,
+   "samples": 2048,
+   "retained": 1.0,
+   "pass": true
+  },
+  {
+   "component": 141,
+   "samples": 2048,
+   "retained": 1.0,
+   "pass": true
+  },
+  {
+   "component": 142,
+   "samples": 2048,
+   "retained": 1.0,
+   "pass": true
+  },
+  {
+   "component": 143,
+   "samples": 2048,
+   "retained": 1.0,
+   "pass": true
+  },
+  {
+   "component": 144,
+   "samples": 2048,
+   "retained": 1.0,
+   "pass": true
+  },
+  {
+   "component": 145,
+   "samples": 2048,
+   "retained": 1.0,
+   "pass": true
+  },
+  {
+   "component": 146,
+   "samples": 2048,
+   "retained": 1.0,
+   "pass": true
+  },
+  {
+   "component": 147,
+   "samples": 2048,
+   "retained": 1.0,
+   "pass": true
+  },
+  {
+   "component": 148,
+   "samples": 2048,
+   "retained": 1.0,
+   "pass": true
+  },
+  {
+   "component": 149,
+   "samples": 1042,
+   "retained": 1.0,
+   "pass": true
+  },
+  {
+   "component": 150,
+   "samples": 2048,
+   "retained": 1.0,
+   "pass": true
+  },
+  {
+   "component": 151,
+   "samples": 2048,
+   "retained": 1.0,
+   "pass": true
+  },
+  {
+   "component": 152,
+   "samples": 2048,
+   "retained": 1.0,
+   "pass": true
+  },
+  {
+   "component": 153,
+   "samples": 2048,
+   "retained": 1.0,
+   "pass": true
+  },
+  {
+   "component": 154,
+   "samples": 2048,
+   "retained": 1.0,
+   "pass": true
+  },
+  {
+   "component": 155,
+   "samples": 2048,
+   "retained": 1.0,
+   "pass": true
+  },
+  {
+   "component": 156,
+   "samples": 2048,
+   "retained": 1.0,
+   "pass": true
+  },
+  {
+   "component": 157,
+   "samples": 2048,
+   "retained": 1.0,
+   "pass": true
+  },
+  {
+   "component": 158,
+   "samples": 2048,
+   "retained": 1.0,
+   "pass": true
+  },
+  {
+   "component": 159,
+   "samples": 2048,
+   "retained": 1.0,
+   "pass": true
+  },
+  {
+   "component": 160,
+   "samples": 2048,
+   "retained": 1.0,
+   "pass": true
+  },
+  {
+   "component": 161,
+   "samples": 2048,
+   "retained": 1.0,
+   "pass": true
+  },
+  {
+   "component": 162,
+   "samples": 2048,
+   "retained": 1.0,
+   "pass": true
+  },
+  {
+   "component": 163,
+   "samples": 2048,
+   "retained": 1.0,
+   "pass": true
+  },
+  {
+   "component": 164,
+   "samples": 2048,
+   "retained": 1.0,
+   "pass": true
+  },
+  {
+   "component": 165,
+   "samples": 1134,
+   "retained": 1.0,
+   "pass": true
+  },
+  {
+   "component": 166,
+   "samples": 2048,
+   "retained": 1.0,
+   "pass": true
+  },
+  {
+   "component": 167,
+   "samples": 2048,
+   "retained": 1.0,
+   "pass": true
+  },
+  {
+   "component": 168,
+   "samples": 2048,
+   "retained": 1.0,
+   "pass": true
+  },
+  {
+   "component": 169,
+   "samples": 2048,
+   "retained": 1.0,
+   "pass": true
+  },
+  {
+   "component": 170,
+   "samples": 2048,
+   "retained": 1.0,
+   "pass": true
+  },
+  {
+   "component": 171,
+   "samples": 2048,
+   "retained": 1.0,
+   "pass": true
+  },
+  {
+   "component": 172,
+   "samples": 2048,
+   "retained": 1.0,
+   "pass": true
+  },
+  {
+   "component": 173,
+   "samples": 2048,
+   "retained": 1.0,
+   "pass": true
+  },
+  {
+   "component": 174,
+   "samples": 2048,
+   "retained": 1.0,
+   "pass": true
+  },
+  {
+   "component": 175,
+   "samples": 2048,
+   "retained": 1.0,
+   "pass": true
+  },
+  {
+   "component": 176,
+   "samples": 2048,
+   "retained": 1.0,
+   "pass": true
+  },
+  {
+   "component": 177,
+   "samples": 2048,
+   "retained": 1.0,
+   "pass": true
+  },
+  {
+   "component": 178,
+   "samples": 2048,
+   "retained": 1.0,
+   "pass": true
+  },
+  {
+   "component": 179,
+   "samples": 2048,
+   "retained": 1.0,
+   "pass": true
+  },
+  {
+   "component": 180,
+   "samples": 2048,
+   "retained": 1.0,
+   "pass": true
+  },
+  {
+   "component": 181,
+   "samples": 2048,
+   "retained": 1.0,
+   "pass": true
+  },
+  {
+   "component": 182,
+   "samples": 2048,
+   "retained": 1.0,
+   "pass": true
+  },
+  {
+   "component": 183,
+   "samples": 2048,
+   "retained": 1.0,
+   "pass": true
+  },
+  {
+   "component": 184,
+   "samples": 2048,
+   "retained": 1.0,
+   "pass": true
+  },
+  {
+   "component": 185,
+   "samples": 2048,
+   "retained": 1.0,
+   "pass": true
+  },
+  {
+   "component": 186,
+   "samples": 2048,
+   "retained": 1.0,
+   "pass": true
+  },
+  {
+   "component": 187,
+   "samples": 2048,
+   "retained": 1.0,
+   "pass": true
+  },
+  {
+   "component": 188,
+   "samples": 2048,
+   "retained": 1.0,
+   "pass": true
+  },
+  {
+   "component": 189,
+   "samples": 2048,
+   "retained": 1.0,
+   "pass": true
+  },
+  {
+   "component": 190,
+   "samples": 2048,
+   "retained": 1.0,
+   "pass": true
+  },
+  {
+   "component": 191,
+   "samples": 2048,
+   "retained": 1.0,
+   "pass": true
+  },
+  {
+   "component": 192,
+   "samples": 2048,
+   "retained": 1.0,
+   "pass": true
+  },
+  {
+   "component": 193,
+   "samples": 2048,
+   "retained": 1.0,
+   "pass": true
+  },
+  {
+   "component": 194,
+   "samples": 2048,
+   "retained": 1.0,
+   "pass": true
+  },
+  {
+   "component": 195,
+   "samples": 2048,
+   "retained": 1.0,
+   "pass": true
+  },
+  {
+   "component": 196,
+   "samples": 2048,
+   "retained": 1.0,
+   "pass": true
+  },
+  {
+   "component": 197,
+   "samples": 2048,
+   "retained": 1.0,
+   "pass": true
+  },
+  {
+   "component": 198,
+   "samples": 2048,
+   "retained": 1.0,
+   "pass": true
+  },
+  {
+   "component": 199,
+   "samples": 2048,
+   "retained": 1.0,
+   "pass": true
+  },
+  {
+   "component": 200,
+   "samples": 2048,
+   "retained": 1.0,
+   "pass": true
+  },
+  {
+   "component": 201,
+   "samples": 2048,
+   "retained": 1.0,
+   "pass": true
+  },
+  {
+   "component": 202,
+   "samples": 2048,
+   "retained": 1.0,
+   "pass": true
+  },
+  {
+   "component": 203,
+   "samples": 2048,
+   "retained": 1.0,
+   "pass": true
+  },
+  {
+   "component": 204,
+   "samples": 2048,
+   "retained": 1.0,
+   "pass": true
+  },
+  {
+   "component": 205,
+   "samples": 2048,
+   "retained": 1.0,
+   "pass": true
+  },
+  {
+   "component": 206,
+   "samples": 2048,
+   "retained": 1.0,
+   "pass": true
+  },
+  {
+   "component": 207,
+   "samples": 2048,
+   "retained": 1.0,
+   "pass": true
+  },
+  {
+   "component": 208,
+   "samples": 2048,
+   "retained": 1.0,
+   "pass": true
+  },
+  {
+   "component": 209,
+   "samples": 2048,
+   "retained": 1.0,
+   "pass": true
+  },
+  {
+   "component": 210,
+   "samples": 2048,
+   "retained": 1.0,
+   "pass": true
+  },
+  {
+   "component": 211,
+   "samples": 2048,
+   "retained": 1.0,
+   "pass": true
+  },
+  {
+   "component": 212,
+   "samples": 2048,
+   "retained": 1.0,
+   "pass": true
+  },
+  {
+   "component": 213,
+   "samples": 2048,
+   "retained": 1.0,
+   "pass": true
+  },
+  {
+   "component": 214,
+   "samples": 2048,
+   "retained": 1.0,
+   "pass": true
+  },
+  {
+   "component": 215,
+   "samples": 2048,
+   "retained": 1.0,
+   "pass": true
+  },
+  {
+   "component": 216,
+   "samples": 2048,
+   "retained": 1.0,
+   "pass": true
+  },
+  {
+   "component": 217,
+   "samples": 2048,
+   "retained": 1.0,
+   "pass": true
+  },
+  {
+   "component": 218,
+   "samples": 2048,
+   "retained": 1.0,
+   "pass": true
+  },
+  {
+   "component": 219,
+   "samples": 2048,
+   "retained": 1.0,
+   "pass": true
+  },
+  {
+   "component": 220,
+   "samples": 2048,
+   "retained": 1.0,
+   "pass": true
+  },
+  {
+   "component": 221,
+   "samples": 2048,
+   "retained": 1.0,
+   "pass": true
+  },
+  {
+   "component": 222,
+   "samples": 2048,
+   "retained": 1.0,
+   "pass": true
+  },
+  {
+   "component": 223,
+   "samples": 2048,
+   "retained": 1.0,
+   "pass": true
+  },
+  {
+   "component": 224,
+   "samples": 2048,
+   "retained": 1.0,
+   "pass": true
+  },
+  {
+   "component": 225,
+   "samples": 2048,
+   "retained": 1.0,
+   "pass": true
+  },
+  {
+   "component": 226,
+   "samples": 2048,
+   "retained": 1.0,
+   "pass": true
+  },
+  {
+   "component": 227,
+   "samples": 2048,
+   "retained": 1.0,
+   "pass": true
+  },
+  {
+   "component": 228,
+   "samples": 2048,
+   "retained": 1.0,
+   "pass": true
+  },
+  {
+   "component": 229,
+   "samples": 2048,
+   "retained": 1.0,
+   "pass": true
+  },
+  {
+   "component": 230,
+   "samples": 2048,
+   "retained": 1.0,
+   "pass": true
+  },
+  {
+   "component": 231,
+   "samples": 2048,
+   "retained": 1.0,
+   "pass": true
+  },
+  {
+   "component": 232,
+   "samples": 2048,
+   "retained": 1.0,
+   "pass": true
+  },
+  {
+   "component": 233,
+   "samples": 2048,
+   "retained": 1.0,
+   "pass": true
+  },
+  {
+   "component": 234,
+   "samples": 2048,
+   "retained": 1.0,
+   "pass": true
+  },
+  {
+   "component": 235,
+   "samples": 2048,
+   "retained": 1.0,
+   "pass": true
+  },
+  {
+   "component": 236,
+   "samples": 2048,
+   "retained": 1.0,
+   "pass": true
+  },
+  {
+   "component": 237,
+   "samples": 2048,
+   "retained": 1.0,
+   "pass": true
+  },
+  {
+   "component": 238,
+   "samples": 2048,
+   "retained": 1.0,
+   "pass": true
+  },
+  {
+   "component": 239,
+   "samples": 2048,
+   "retained": 1.0,
+   "pass": true
+  },
+  {
+   "component": 240,
+   "samples": 2048,
+   "retained": 1.0,
+   "pass": true
+  },
+  {
+   "component": 241,
+   "samples": 2048,
+   "retained": 1.0,
+   "pass": true
+  },
+  {
+   "component": 242,
+   "samples": 2048,
+   "retained": 1.0,
+   "pass": true
+  },
+  {
+   "component": 243,
+   "samples": 2048,
+   "retained": 1.0,
+   "pass": true
+  },
+  {
+   "component": 244,
+   "samples": 2048,
+   "retained": 1.0,
+   "pass": true
+  },
+  {
+   "component": 245,
+   "samples": 2048,
+   "retained": 1.0,
+   "pass": true
+  },
+  {
+   "component": 246,
+   "samples": 2048,
+   "retained": 1.0,
+   "pass": true
+  },
+  {
+   "component": 247,
+   "samples": 2048,
+   "retained": 1.0,
+   "pass": true
+  },
+  {
+   "component": 248,
+   "samples": 2048,
+   "retained": 1.0,
+   "pass": true
+  }
+ ],
+ "thin_features": {},
+ "surface_share": {
+  "candidate": 1.0,
+  "unresolved": 0.0,
+  "ruled_out": 0.0,
+  "excluded": 0.0,
+  "outside_grid": 0.0
+ },
+ "surface_below_floor": 0.0,
+ "surface_retained": 1.0,
+ "true_cells": 22,
+ "candidate_precision": 0.5365853658536586,
+ "candidate_to_surface_cells": 1.8636363636363635,
+ "regions_touching_object": 1,
+ "checks": {
+  "E3_surface_retained": true,
+  "E5_useful": true
+ },
+ "timing_s": {
+  "sim": 1.5,
+  "system": 11.5
+ }
+}

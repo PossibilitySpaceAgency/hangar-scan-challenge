@@ -1,0 +1,1 @@
+{"id":"placement.blockers","title":"Blockers","stage":"Placement","sub_stage":"coverage","slot":"results","order":30,"status":"fixed","tooltip":"Structure parts that make cells unseen or short of views, with the number of cells each accounts for."}

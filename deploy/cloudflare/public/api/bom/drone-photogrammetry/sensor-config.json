@@ -1,0 +1,261 @@
+{
+ "schema": "hsc.sensor-config/1",
+ "assembly": "drone-photogrammetry",
+ "note": "Values are graded as in config/README.md: spec = datasheet, vendor = maker page, third-party, derived (formula in src) or assumption. Datasheet values are best case; simulation derates live in the sim profiles, keyed by ref.",
+ "sensor_count": {
+  "yes": 10.0,
+  "unclear": 0.0,
+  "no": 0.0
+ },
+ "sensors": [
+  {
+   "ref": "axis-q1809-le",
+   "make": "Axis Communications",
+   "model": "AXIS Q1809-LE (24 mm lens variant, 12-24 mm varifocal), MPN 02870-001",
+   "qty": 8.0,
+   "vehicle": "cam-*",
+   "role": "search",
+   "datasheet": "https://www.axis.com/dam/public/00/db/b0/datasheet-axis-q1809-le-bullet-camera-en-US-555470.pdf",
+   "model_3d": null,
+   "modality": "area-camera",
+   "counts_toward_20": "yes",
+   "values": {
+    "range_min_m": {
+     "v": 1.5,
+     "grade": "spec",
+     "src": "p.2",
+     "cond": "minimum focus distance, 24 mm lens"
+    },
+    "fov_h_deg": {
+     "v": 87,
+     "grade": "spec",
+     "src": "p.2",
+     "cond": "41 MP mode, 24 mm lens variant at its 12 mm wide end; 90 deg in 8K mode"
+    },
+    "fov_v_deg": {
+     "v": 64,
+     "grade": "spec",
+     "src": "p.2",
+     "cond": "41 MP mode, 12 mm wide end; 49 deg in 8K mode"
+    },
+    "resolution": {
+     "v": "7424x5568 (41 MP, 4:3); 7680x4320 (8K)",
+     "grade": "spec",
+     "src": "p.2"
+    },
+    "pixel_pitch_um": {
+     "v": 2.315,
+     "grade": "spec",
+     "src": "p.2"
+    },
+    "frame_rate_hz": {
+     "v": 15,
+     "grade": "spec",
+     "src": "p.2",
+     "cond": "41 MP mode; 30 in 8K mode"
+    },
+    "mass_kg": {
+     "v": 3.4,
+     "grade": "spec",
+     "src": "p.5",
+     "cond": "24 mm lens camera"
+    },
+    "power_w": {
+     "v": 25.5,
+     "grade": "spec",
+     "src": "p.5",
+     "cond": "max on PoE 802.3at Class 4; typical 18.9 W"
+    },
+    "mounting": {
+     "v": "Bullet with integrated mounting arm; wall or pole; remote zoom and focus",
+     "grade": "spec",
+     "src": "p.1"
+    },
+    "interface": {
+     "v": "RJ45 1000BASE-T PoE; H.264/H.265/MJPEG; NTP, PTP listed",
+     "grade": "spec",
+     "src": "p.3 (PTP), p.5 (RJ45 PoE)"
+    }
+   },
+   "rows": {
+    "footprint": [
+     {
+      "at_m": 40,
+      "w_m": 75.9,
+      "h_m": 50.0,
+      "spacing_mm": 8.2,
+      "grade": "derived",
+      "src": "w = 2R tan(87/2), h = 2R tan(64/2), spacing = 0.2045 mrad x R"
+     },
+     {
+      "at_m": 110,
+      "w_m": 208.8,
+      "h_m": 137.5,
+      "spacing_mm": 22.5,
+      "grade": "derived",
+      "src": "w = 2R tan(87/2), h = 2R tan(64/2), spacing = 0.2045 mrad x R; low-corner worst range 106-110 m"
+     }
+    ]
+   },
+   "derate": null
+  },
+  {
+   "ref": "dji-zenmuse-p1",
+   "make": "DJI",
+   "model": "Zenmuse P1 (35 mm lens)",
+   "qty": 2.0,
+   "vehicle": "drone-*",
+   "role": "measure",
+   "datasheet": "https://enterprise.dji.com/zenmuse-p1/specs",
+   "model_3d": null,
+   "modality": "photogrammetry-camera",
+   "counts_toward_20": "yes",
+   "values": {
+    "fov_h_deg": {
+     "v": 63.5,
+     "grade": "vendor",
+     "src": "https://enterprise.dji.com/zenmuse-p1/specs",
+     "cond": "35 mm lens (diagonal FOV per DJI)"
+    },
+    "resolution": {
+     "v": "8192x5460 (45 MP, 3:2)",
+     "grade": "vendor",
+     "src": "https://enterprise.dji.com/zenmuse-p1/specs",
+     "cond": "photo size 3:2"
+    },
+    "pixel_pitch_um": {
+     "v": 4.4,
+     "grade": "vendor",
+     "src": "https://enterprise.dji.com/zenmuse-p1/specs"
+    },
+    "capture_s": {
+     "v": 0.7,
+     "grade": "vendor",
+     "src": "https://enterprise.dji.com/zenmuse-p1/specs",
+     "cond": "minimum photo interval"
+    },
+    "mass_kg": {
+     "v": 0.8,
+     "grade": "vendor",
+     "src": "https://enterprise.dji.com/zenmuse-p1/specs",
+     "cond": "approx."
+    },
+    "power_w": {
+     "v": 20,
+     "grade": "vendor",
+     "src": "https://enterprise.dji.com/zenmuse-p1/specs"
+    }
+   },
+   "rows": {
+    "footprint": [
+     {
+      "at_m": 5,
+      "w_m": 5.13,
+      "h_m": 3.42,
+      "spacing_mm": 0.63,
+      "grade": "derived",
+      "src": "w = 5 m x 35.9/35; h = 5 m x 24/35; spacing = 5 m x 4.4 um / 35 mm"
+     },
+     {
+      "at_m": 3,
+      "w_m": 3.08,
+      "h_m": 2.06,
+      "spacing_mm": 0.38,
+      "grade": "derived",
+      "src": "same formulas at 3 m"
+     }
+    ]
+   },
+   "derate": null
+  }
+ ],
+ "platforms": [
+  {
+   "ref": "dji-matrice-400",
+   "make": "DJI",
+   "model": "Matrice 400",
+   "qty": 2.0,
+   "vehicle": "drone-*",
+   "role": "carrier",
+   "datasheet": "https://enterprise.dji.com/matrice-400/specs",
+   "model_3d": {
+    "url": "https://enterprise.dji.com/matrice-400/downloads",
+    "license": "not stated (DJI download centre terms); geometry rights not cleared",
+    "note": "Official STP: 'DJI Matrice 400 - 3D Model' (2025-06-12) plus dual- and third-gimbal-connector models (2025-08-29). No URDF found."
+   },
+   "kind": "drone",
+   "values": {
+    "payload_kg": {
+     "v": 6,
+     "grade": "vendor",
+     "src": "https://enterprise.dji.com/matrice-400/specs",
+     "cond": "third gimbal connector, screw lock, sea level; 3 kg quick-release; single gimbal 1.4 kg; L3 connector 2.1 kg"
+    },
+    "speed_max_mps": {
+     "v": 25,
+     "grade": "vendor",
+     "src": "https://enterprise.dji.com/matrice-400/specs",
+     "cond": "horizontal; ascent 10, descent 8 m/s"
+    },
+    "mass_kg": {
+     "v": 9.74,
+     "grade": "vendor",
+     "src": "https://enterprise.dji.com/matrice-400/specs",
+     "cond": "with propellers and one TB100; 5.02 kg without battery"
+    },
+    "footprint_l_m": {
+     "v": 0.98,
+     "grade": "vendor",
+     "src": "https://enterprise.dji.com/matrice-400/specs",
+     "cond": "unfolded, with landing gear, propellers excluded"
+    },
+    "footprint_w_m": {
+     "v": 0.76,
+     "grade": "vendor",
+     "src": "https://enterprise.dji.com/matrice-400/specs",
+     "cond": "unfolded, propellers excluded"
+    },
+    "footprint_h_m": {
+     "v": 0.48,
+     "grade": "vendor",
+     "src": "https://enterprise.dji.com/matrice-400/specs"
+    },
+    "battery_h": {
+     "v": 0.883,
+     "grade": "vendor",
+     "src": "https://enterprise.dji.com/matrice-400/specs",
+     "cond": "53 min max hover, no wind, with H30T only (10.67 kg); 59 min forward flight"
+    },
+    "charge_h": {
+     "v": 0.75,
+     "grade": "vendor",
+     "src": "https://enterprise.dji.com/matrice-400/specs",
+     "cond": "TB100 0-100% on BS100 at 220 V fast mode; 70 min at 110 V; 110 min silent"
+    },
+    "battery_wh": {
+     "v": 977,
+     "grade": "vendor",
+     "src": "https://enterprise.dji.com/matrice-400/specs",
+     "cond": "TB100, 4.72 kg, 13S Li-ion, 400 cycles"
+    },
+    "hover_time_h": {
+     "v": 0.883,
+     "grade": "vendor",
+     "src": "https://enterprise.dji.com/matrice-400/specs",
+     "cond": "53 min, H30T only"
+    },
+    "indoor_positioning": {
+     "v": "vision positioning only (needs texture and light); no published lidar-SLAM localisation output",
+     "grade": "vendor",
+     "src": "https://enterprise.dji.com/matrice-400/specs"
+    },
+    "interface": {
+     "v": "MSDK 5.21 (Matrice 400 supported), PSDK via E-Port V2 x4 (120 W each), Cloud API; Manifold 3 companion",
+     "grade": "vendor",
+     "src": "https://developer.dji.com/doc/mobile-sdk-tutorial/en"
+    }
+   },
+   "joints": []
+  }
+ ]
+}

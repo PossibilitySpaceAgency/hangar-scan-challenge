@@ -1,0 +1,26 @@
+/* Hosted replay (src/hangar/service/static/replay): a job's motion.json in the parametric scene. */
+:root { --cam:var(--violet) }
+html, body { margin:0; height:100%; background:var(--canvas); color:var(--ink); font:14px/1.4 var(--font) }
+.rp { display:grid; grid-template-rows:44px 1fr 52px; height:100vh; position:relative }
+.rp header, .rp footer { display:flex; align-items:center; gap:12px; padding:0 14px; background:var(--panel); border-bottom:1px solid var(--line) }
+.rp footer { border-top:1px solid var(--line); border-bottom:0 }
+.rp header a { color:var(--acc); text-decoration:none; font-weight:600 }
+.rp .id, .rp .mono { font-size:12px; font-family:var(--mono); color:var(--dim) }
+.rp .grow { flex:1 }
+#facts { font-size:13px; color:var(--dim) } #facts b { color:var(--ink); font-weight:500 }
+.vp { position:relative; overflow:hidden } .vp canvas { display:block }
+.msg { position:absolute; inset:0; display:grid; place-items:center; margin:0; color:var(--dim) }
+.legend { position:absolute; left:14px; bottom:64px; background:var(--panel); border-radius:8px; box-shadow:var(--shadow); padding:8px 12px; font-size:12px; color:var(--dim); display:flex; flex-direction:column; gap:3px; max-width:340px }
+.legend i { display:inline-block; width:10px; height:10px; border-radius:50%; margin-right:6px; vertical-align:-1px }
+.legend p { margin:4px 0 0; font-size:11px }
+#play { width:34px; height:34px; border:0; border-radius:50%; background:var(--acc); color:var(--contrast); cursor:pointer; font-size:13px }
+#scrub { flex:1; accent-color:var(--acc) }
+.rp select, .rp label { font:inherit; font-size:13px; color:var(--dim) }
+.rp select { border:1px solid var(--line); border-radius:6px; padding:4px 6px; background:var(--panel); color:var(--ink) }
+.rp header,.rp footer { overflow-x:auto; white-space:nowrap }
+.rp [hidden] { display:none }
+.rp.setup { grid-template-rows:44px 1fr }
+.rp.setup .legend { bottom:14px }
+.rp label { display:inline-flex; align-items:center; gap:3px }
+.rp input { accent-color:var(--acc) }
+@media(max-width:700px) { .legend { max-width:70vw; max-height:25vh; overflow:auto } }

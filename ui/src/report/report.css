@@ -1,0 +1,75 @@
+/* Run report: modal on screen, all three views on paper (print to PDF). Theme tokens only. */
+dialog.rr { width:min(1080px,95vw); height:min(860px,92vh); max-height:none; padding:0; display:flex; flex-direction:column; overflow:hidden }
+dialog.rr:not([open]) { display:none }
+body.rr-page { margin:0; background:var(--bg); font-family:var(--font) }
+body.rr-page dialog.rr { position:static; margin:24px auto; height:auto; min-height:80vh; border:1px solid var(--line); border-radius:var(--radius); background:var(--panel); color:var(--ink) }
+body.rr-page .rr-body { overflow:visible }
+.rr-bar a.rr-btn { text-decoration:none; color:var(--ink) }
+dialog.rr::backdrop { background:var(--scrim); backdrop-filter:blur(3px) }
+.rr-bar { display:flex; align-items:center; gap:8px; padding:10px 14px; border-bottom:1px solid var(--line) }
+.rr-bar .grow { flex:1 }
+.rr-tabs { display:flex; gap:4px }
+.rr-tabs button, .rr-bar .rr-btn { padding:6px 14px; border-radius:999px; border:1px solid var(--line); background:none; color:var(--dim); font:inherit; font-weight:500; cursor:pointer }
+.rr-tabs button[aria-selected=true] { background:var(--acc); border-color:var(--acc); color:var(--contrast); font-weight:600 }
+.rr-bar .rr-btn.primary { background:var(--gold); border-color:var(--gold); color:var(--on-gold); font-weight:600 }
+.rr-bar .ib svg { width:16px; height:16px }
+.rr-body { flex:1; min-height:0; overflow:auto; padding:18px 26px 30px; color:var(--ink) }
+.rr-body .rr-view:not(.on) { display:none }
+.rr-head { display:block; padding:0; background:none; border:0 }
+.rr-head h2 { margin:2px 0 4px; font-size:24px; line-height:1.15 }
+.rr-eyebrow { margin:0; text-transform:uppercase; letter-spacing:.12em; font-size:var(--small); color:var(--acc); font-weight:600 }
+.rr-meta { margin:0 0 14px; color:var(--dim); font-size:var(--small) }
+.rr-ph { display:none }
+.rr-verdict { display:flex; gap:16px; align-items:center; padding:12px 16px; border:1px solid var(--line); border-left-width:6px; border-radius:var(--radius); background:var(--raise); margin-bottom:14px }
+.rr-verdict > span { font-size:22px; font-weight:700; min-width:90px }
+.rr-verdict p { margin:0; line-height:1.45 }
+.rr-verdict[data-s=pass] { border-left-color:var(--good) } .rr-verdict[data-s=pass] > span { color:var(--good) }
+.rr-verdict[data-s=review] { border-left-color:var(--warn) } .rr-verdict[data-s=review] > span { color:var(--warn) }
+.rr-verdict[data-s=fail] { border-left-color:var(--bad) } .rr-verdict[data-s=fail] > span { color:var(--bad) }
+.rr-figs { display:grid; grid-template-columns:repeat(auto-fit,minmax(130px,1fr)); gap:8px; margin:0 0 6px }
+.rr-figs > div { border:1px solid var(--line); border-radius:var(--radius); padding:8px 10px }
+.rr-figs b { font-size:22px; font-variant-numeric:tabular-nums } .rr-figs span { margin-left:3px; color:var(--dim) }
+.rr-figs em { display:block; font-style:normal; color:var(--dim); font-size:var(--small) }
+.rr-figs [data-s=pass] b { color:var(--good) } .rr-figs [data-s=warn] b { color:var(--warn) } .rr-figs [data-s=fail] b { color:var(--bad) }
+.rr-sec { margin:18px 0 0; break-inside:avoid-page }
+.rr-sec h3 { margin:0 0 8px; font-size:15px }
+.rr-note { margin:6px 0 0; color:var(--dim); font-size:var(--small); line-height:1.45 }
+.rr-truth { margin:0 0 12px; padding:8px 12px; border-radius:var(--radius); background:var(--tint); color:var(--violet); font-size:var(--small); font-weight:600 }
+.rr-t { width:100%; border-collapse:collapse; font-size:var(--small) }
+.rr-t th { text-align:left; color:var(--dim); font-weight:600; border-bottom:1px solid var(--line); padding:4px 8px 4px 0 }
+.rr-t td { border-bottom:1px solid var(--line); padding:5px 8px 5px 0; vertical-align:top; text-align:left }
+.rr-t th { text-align:left }
+.rr-num td, .rr-num th { text-align:right } .rr-num td:first-child, .rr-num th:first-child, .rr-num td:nth-child(2), .rr-num th:nth-child(2) { text-align:left }
+.rr-num td { font-variant-numeric:tabular-nums }
+.rr-chip { display:inline-block; padding:1px 8px; border-radius:999px; font-size:var(--small); font-weight:600; border:1px solid currentColor; white-space:nowrap }
+.rr-chip[data-s=pass] { color:var(--good) } .rr-chip[data-s=warn], .rr-chip[data-s=unknown] { color:var(--warn) } .rr-chip[data-s=fail] { color:var(--bad) }
+.rr-cmd { background:var(--raise); border:1px solid var(--line); border-radius:var(--radius); padding:8px 10px; font-family:var(--mono); font-size:var(--small); white-space:pre-wrap }
+.rr-map { width:100%; max-width:640px; max-height:420px; display:block; border:1px solid var(--line); border-radius:var(--radius); background:var(--canvas) }
+.rr-map .rr-verified, .rr-legend .rr-verified { fill:var(--good); background:var(--good) }
+.rr-map .rr-coarse, .rr-legend .rr-coarse { fill:var(--warn); background:var(--warn) }
+.rr-map .rr-sparse, .rr-legend .rr-sparse { fill:var(--bad); background:var(--bad) }
+.rr-map rect { fill-opacity:.55; stroke:var(--panel); stroke-width:.5 }
+.rr-zone circle { fill:none; stroke:var(--violet); stroke-width:2 } .rr-zone text { fill:var(--violet); font-size:11px }
+.rr-dot { fill:var(--violet); opacity:.5 }
+.rr-hit path { stroke:var(--bad); stroke-width:2.5 }
+.rr-act { fill:none; stroke:var(--ink); stroke-width:2; stroke-dasharray:4 3 }
+.rr-scale path { stroke:var(--ink); stroke-width:2 } .rr-scale text { fill:var(--dim); font-size:11px }
+.rr-legend { display:flex; flex-wrap:wrap; gap:12px; margin:6px 0 10px; font-size:var(--small); color:var(--dim) }
+.rr-legend i { display:inline-block; width:10px; height:10px; border-radius:2px; margin-right:5px; vertical-align:-1px }
+.rr-legend .rr-ring { border:2px solid var(--violet); border-radius:50%; background:none }
+.rr-legend .rr-ring.rr-big { border:2px dashed var(--ink) }
+.rr-legend .rr-x { background:var(--bad); transform:rotate(45deg); width:3px }
+
+@media print {
+  @page { margin:14mm }
+  body.rr-printing > *:not(dialog.rr) { display:none !important }
+  body.rr-printing { background:var(--panel) }
+  dialog.rr { -webkit-print-color-adjust:exact; print-color-adjust:exact; position:static; width:auto; height:auto; max-height:none; border:0; overflow:visible; display:block; color:var(--ink); background:var(--panel) }
+  dialog.rr::backdrop { display:none }
+  .rr-bar { display:none }
+  .rr-body { overflow:visible; padding:0 }
+  .rr-body .rr-view:not(.on) { display:block }
+  .rr-ph { display:block; margin:0 0 8px; font-size:18px }
+  .rr-view + .rr-view { break-before:page }
+  .rr-verdict, .rr-figs > div, .rr-cmd, .rr-map { background:none }
+}

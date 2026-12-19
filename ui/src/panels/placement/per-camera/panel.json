@@ -1,0 +1,1 @@
+{"id":"placement.per-camera","title":"Per camera","stage":"Placement","sub_stage":"assignment","slot":"results","order":20,"status":"fixed","tooltip":"Cells each camera sees, out of the search-volume denominator. Click a row to select the camera."}

@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hangar Scan · replay</title>
+<link rel="icon" href="data:,">
+</head>
+<body>
+<div class="rp">
+  <header>
+    <a id="back" href="../">← Results</a>
+    <b id="mode">Replay</b><span class="id" id="jobid"></span>
+    <label><input type="checkbox" checked data-layer="structure">Hangar</label>
+    <label><input type="checkbox" checked data-layer="targets">Targets</label>
+    <label><input type="checkbox" checked data-layer="cameras">Cameras</label>
+    <label hidden id="coverage"><input type="checkbox" checked data-layer="object">Coverage</label>
+    <span class="grow"></span>
+    <span id="facts"></span>
+  </header>
+  <div class="vp" id="vp"><p class="msg" id="msg">Loading…</p></div>
+  <aside class="legend" id="legend"></aside>
+  <footer>
+    <button id="play" aria-label="Play">▶</button>
+    <input id="scrub" type="range" min="0" max="1000" value="0" aria-label="Time">
+    <span id="clock" class="mono">0:00</span>
+    <select id="speed" aria-label="Speed"><option value="10">10×</option><option value="60" selected>60×</option><option value="240">240×</option></select>
+    <select id="bots" aria-label="Paths"><option value="all">All paths</option></select>
+    <label title="Models drawn 3× size so they read from afar; sensor fans and frusta stay true size"><input type="checkbox" id="big" checked> Vehicles ×3</label>
+  </footer>
+</div>
+<script type="module" src="/src/replay/main.js"></script>
+</body>
+</html>

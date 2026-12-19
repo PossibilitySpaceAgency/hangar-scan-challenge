@@ -1,0 +1,29 @@
+:root { --panel-head:45px }
+.phead, #tools.toolbar { height:var(--panel-head) }
+#tools.toolbar { align-items:center; padding:6px; top:var(--gap); bottom:auto; white-space:nowrap }
+#tools.toolbar.below { top:auto; bottom:var(--gap); z-index:3 }
+#tools .sep { height:20px }
+#tools select, #tools #m-size { height:32px; padding:0 6px; border-radius:6px; border:1px solid var(--line); background:var(--panel); color:var(--ink); font:500 12px var(--font); cursor:pointer }
+#tools select:hover { background:var(--hover) }
+#tools button { gap:6px; height:32px; padding:0 6px }
+#tools [popovertarget] span { font-variant-numeric:tabular-nums }
+#tools [popovertarget] svg:last-child { transform:rotate(90deg); width:12px }
+#tools [data-orbit][aria-pressed=true], #tools .view-warning { color:var(--acc) }
+#tools .view-warning { padding:4px }
+#view-source .obody { overflow-wrap:anywhere }
+#view-layers { margin:0; padding:6px; width:248px; background:var(--panel); color:var(--ink); border:1px solid var(--line); border-radius:var(--radius); box-shadow:var(--shadow); overflow:auto }
+#view-layers section { display:flex; flex-direction:column; align-items:flex-start; padding:5px 0; border-bottom:1px solid var(--line) }
+#view-layers strong { display:block; padding:3px 7px; font:600 var(--small) var(--font); color:var(--dim) }
+#tools #view-layers button { width:100%; justify-content:flex-start; gap:9px; margin:1px 0 }
+#view-layers .vm > section:last-of-type { border-bottom:0 }
+#view-layers section.here strong { color:var(--acc) }
+#view-layers .seg { display:flex; flex-wrap:wrap; gap:2px; margin:3px 7px 4px; width:calc(100% - 14px) }
+#tools #view-layers .seg button { width:auto; flex:1 1 auto; height:26px; justify-content:center; padding:0 7px; margin:0; font-size:11px }
+#view-layers .vfoot { display:flex; flex-direction:column; align-items:stretch; gap:4px; padding-top:6px; border-top:1px solid var(--line) }
+#view-layers .vfoot small { padding:0 7px 2px; color:var(--faint); font-size:11px; overflow-wrap:anywhere }
+#tools #height-band { margin:3px 0 2px 23px }
+#tools select:disabled { opacity:.5; cursor:default }
+@media(max-width:360px) {
+  #tools button { padding:0 3px }
+  #tools .sep { margin:0 }
+}

@@ -1,0 +1,80 @@
+# Two Matrice 400 drones with Zenmuse P1 cameras, registered to the surveyed target network.
+# Research candidate for the drone exploration thread; nothing here is selected.
+schema = "hsc.assembly/1"
+extends = "_cameras-best8"
+id = "drone-photogrammetry"
+title = "Drone photogrammetry (2 x Matrice 400 + Zenmuse P1)"
+stage = "research"
+date = "2026-12-17"
+summary = "Eight fixed cameras find the object and bound it. Two Matrice 400 drones then fly close photogrammetry passes 3-5 m from the surface with Zenmuse P1 full-frame cameras, and every image is registered to the surveyed AprilTag and target network."
+
+assumptions = [
+  "The Matrice 400 is flown by an onboard companion computer through the DJI SDK with an external pose estimate; DJI publishes no satellite-free mission mode, so indoor autonomy is the main open risk.",
+  "P1 flight time on the M400 is not published; planning uses about 40 min usable per TB100 battery (drone research notes).",
+  "Open risk: challenge surfaces are plain and matte, so passive photogrammetry may find no texture to match on the object itself. The drone thread's alternative carries an active structured-light camera (Photoneo MotionCam-3D) tracked by a robotic total station.",
+]
+
+[[group]]
+id = "air"
+title = "Air system"
+
+[[line]]
+group = "air"
+item = "Industrial drone"
+ref = "dji-matrice-400"
+qty = 2
+role = "carrier"
+vehicle = "drone-*"
+justification = "The M400 is the only current DJI airframe with the payload port for the P1 and a 977 Wh battery, which gives the longest hover in the catalogue for a 3 mm-class camera. Two aircraft halve the wall-clock time of the roughly 80 min of close photogrammetry flight that the largest sample object (about 2,250 m2 of surface) needs."
+
+[[line]]
+group = "air"
+item = "Full-frame photogrammetry camera"
+ref = "dji-zenmuse-p1"
+qty = 2
+role = "measure"
+vehicle = "drone-*"
+justification = "A 45 MP full-frame sensor with a 35 mm lens gives about 0.6 mm per pixel at 5 m, so one image covers about 17 m2 at a resolution that supports 3 mm surface reconstruction. A smaller 20 MP drone camera needs about four times as many images and flight minutes for the same ground sample distance."
+
+[[line]]
+group = "air"
+item = "Flight battery (TB100) and battery station"
+ref = "dji-tb100-bs100"
+qty = 4
+note = "Two batteries per aircraft; one station charges three at once in about 45 min, so flying is continuous."
+
+[[line]]
+group = "air"
+item = "Mesh radio, one per drone plus ground"
+ref = "doodle-labs-mini-oem-2450"
+qty = 3
+
+[[line]]
+group = "air"
+item = "Companion computer (pose and mission control)"
+ref = "nvidia-jetson-agx-orin-64gb-devkit"
+qty = 2
+vehicle = "drone-*"
+note = "Mass and mount on the M400 payload port unverified; a Manifold-class computer may replace it."
+
+[[line]]
+group = "air"
+item = "Landing pad"
+ref = "hoodman-hdlp-5"
+qty = 2
+
+[[line]]
+group = "safety"
+item = "Li-ion charging cabinet"
+ref = "justrite-li-ion-charging-cabinet"
+qty = 1
+
+[[line]]
+group = "safety"
+item = "Lithium battery fire extinguisher"
+ref = "avd-6l-extinguisher"
+qty = 2
+
+[[writeup]]
+heading = "Architecture (draft)"
+body = """Draft for review; the system lead owns the final write-up. Fixed cameras on the 12 m catwalk find the object and carve a conservative envelope. A planner lays out photogrammetry passes on that envelope, and two drones fly them in parallel. Images are registered to the surveyed target network, then fused into one object-only cloud."""

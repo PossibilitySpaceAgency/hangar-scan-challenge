@@ -1,0 +1,365 @@
+# ROI vs today's process: the sourced assumptions behind arch/roi.html.
+# Edit here, then run `python tools/roi.py` (rerun tools/system_map.py only when arch/roi.html is first
+# added or removed: the Blueprint links it when it exists). Every number is a range (low, point, high)
+# with a basis: "source" (a public figure, `src` names it), "derived" (computed from a source,
+# `note` shows how) or "assumption" (an engineering estimate with no public figure found).
+# Our own system's cycle times and 3 mm coverage come from README § Results; its capital cost
+# from the `ground-drone` BOM. Nothing here is a quote or a measurement of a real crew.
+schema = "hsc.roi/1"
+title = "What one scan costs: robots in the hangar vs today's scanning crew"
+as_of = "2026-12-18"
+assembly = "ground-drone"
+currency = "USD"
+
+[story]
+# {c3_range} and {c3_stress} are filled in from README § Results (weighted objects, and weight-0 stress cases).
+pitch = "Today an object in the hangar is laser-scanned by a two-person tripod crew or an outside survey firm: hours on site, hours more of registration in the office, and gaps found only after the crew has left. The robots scan it in about half an hour with one operator watching, and the merged cloud is ready before they are back at the charger."
+honest = "Same deliverable, not the same coverage yet. Our simulated runs on the four ground-friendly objects reach {c3_range} of the true surface at 3 mm ({c3_stress} on the 787 stress case); a skilled crew with lifts and enough hours can usually see more, but nobody has measured a crew on these objects. The comparison below is cost and time per scan at today's coverage, and the coverage column stays on every table."
+
+# --- The process we replace -----------------------------------------------------------------
+
+[baseline]
+name = "In-house tripod TLS crew"
+how = "Two technicians move a tripod laser scanner around the object, placing targets, then register the scans in the office. Field time below is per object, including targets and moves; office time is a share of field time."
+
+[[param]]
+id = "crew_size"
+label = "Crew size (people on site)"
+group = "crew"
+unit = "people"
+low = 1
+point = 2
+high = 3
+step = 1
+basis = "assumption"
+note = "Two is the usual tripod crew (one runs the scanner, one moves targets and watches the object); one-person crews exist for small jobs. The bizjet case below does not state its crew."
+
+[[param]]
+id = "wage"
+label = "Technician base wage"
+group = "crew"
+unit = "$/h"
+low = 18.04
+point = 26.08
+high = 39.25
+step = 0.5
+basis = "source"
+src = "https://www.bls.gov/ooh/architecture-and-engineering/surveying-and-mapping-technicians.htm"
+note = "BLS surveying and mapping technicians, May 2025: median $26.08/h; 10th and 90th percentiles $37,520 and $81,630 a year, divided by 2,080 h."
+
+[[param]]
+id = "burden"
+label = "Labour burden on base wage (multiplier)"
+group = "crew"
+unit = "x"
+low = 1.5
+point = 1.75
+high = 2.0
+step = 0.05
+basis = "source"
+src = "https://www.faa.gov/regulations_policies/policy_guidance/benefit_cost/econ-value-section-7-labor-cost-factors.pdf"
+note = "FAA benefit-cost guidance § 7: overhead has ranged from about 50 to 100 % of total compensation, so multiply by 1.5 to 2.0 (stated for aircraft manufacturing, on total compensation). Applied here to the BLS base wage, so it also stands in for benefits: a simplification. Same multiplier for our operator."
+
+[[param]]
+id = "office_ratio"
+label = "Office registration time per field hour"
+group = "crew"
+unit = "h/h"
+low = 0.5
+point = 0.75
+high = 1.0
+step = 0.05
+basis = "source"
+src = "https://arrival3d.com/registration-the-new-3d-laser-scanning-bottleneck/"
+note = "Arrival 3D: the old rule was half a day of registration per day of scanning, their rule now is 8 h per scanning day (1:1). NavVis assumes static-TLS office time is about half of field time (https://navvis.com/industry/surveying/economics)."
+
+[[param]]
+id = "mobilize_h"
+label = "On-site setup and teardown per visit"
+group = "crew"
+unit = "h"
+low = 0.5
+point = 1.0
+high = 2.0
+step = 0.25
+basis = "assumption"
+note = "Unload, control targets, safety briefing, pack up. No public figure found."
+
+[[param]]
+id = "tls_kit_usd"
+label = "Tripod scanner kit (scanner + software + targets)"
+group = "crew"
+unit = "$"
+low = 89000
+point = 96000
+high = 106000
+step = 1000
+basis = "derived"
+src = "config/sensors.toml (leica-rtc700)"
+note = "Leica RTC700 distributor starting price $80,992 (catalog) plus $8-25k assumed for registration software, tripod, targets and spares."
+
+[[param]]
+id = "tls_support_pct"
+label = "Tripod kit service + software per year"
+group = "crew"
+unit = "% of kit"
+low = 5
+point = 8
+high = 12
+step = 1
+basis = "assumption"
+note = "Annual calibration and software maintenance; vendors quote it. No public figure found."
+
+[[param]]
+id = "rework_pct"
+label = "Scans that need a return visit"
+group = "crew"
+unit = "%"
+low = 0
+point = 10
+high = 25
+step = 1
+basis = "assumption"
+note = "Gaps found during office registration, after the crew has left. No public rate found; the same rate is applied to our system, where a rerun is one more half-hour cycle instead of a new visit."
+
+[[param]]
+id = "rework_share"
+label = "Field time a return visit takes"
+group = "crew"
+unit = "% of field"
+low = 20
+point = 35
+high = 60
+step = 5
+basis = "assumption"
+note = "A return visit rescans only the gaps but pays full setup."
+
+[outsourced]
+name = "Outsourced scanning service"
+how = "A survey firm scans and registers. Billed in field days plus travel; registration and a standard point cloud are usually in the price."
+
+[[param]]
+id = "day_rate"
+label = "Service day rate (field day, registration included)"
+group = "service"
+unit = "$/day"
+low = 1000
+point = 3000
+high = 6000
+step = 250
+basis = "source"
+src = "https://www.cadcrowd.com/blog/?p=40354"
+note = "Cad Crowd: $1,000-3,000 a day for multi-day on-site scanning; Trimble: 'as much as $6,000 per day' for an outsourced service (https://constructible.trimble.com/blog/is-it-time-to-invest-in-your-own-3d-scanning-solution)."
+
+[[param]]
+id = "travel_usd"
+label = "Mobilisation and travel per visit"
+group = "service"
+unit = "$"
+low = 0
+point = 750
+high = 3000
+step = 250
+basis = "source"
+src = "https://www.thefuture3d.com/blog/3d-laser-scanning-cost-guide-2026/"
+note = "The Future 3D 2026 guide: none within 100 miles, $500-1,500 at 100-300 miles, $1,000-3,000+ out of state."
+
+[[param]]
+id = "service_lead_days"
+label = "Days from scan to delivered cloud"
+group = "service"
+unit = "days"
+low = 2
+point = 5
+high = 10
+step = 1
+basis = "derived"
+src = "https://www.aerospacemanufacturinganddesign.com/article/bizjet-emerges-from-laser-made-data-cloud"
+note = "Bizjet case: six hours of scanning from eight positions, then lab work 'over the next few days'. The 2-10 day bounds are our reading of that, not a published range."
+
+# --- Our system -----------------------------------------------------------------------------
+
+[ours]
+name = "Spot + two Spirits (ground-drone)"
+how = "One operator starts the job and watches; Spot with a VZ-600i and two Spirit drones scan at once inside one drone battery, then the pipeline merges the cloud on the hangar's compute."
+
+[[param]]
+id = "capex_usd"
+label = "Hardware (ground-drone BOM)"
+group = "ours"
+unit = "$"
+from_bom = true
+step = 5000
+basis = "derived"
+src = "config/assemblies/ground-drone.toml"
+note = "Point and range from `python tools/bom.py ground-drone` (price confidence tiers). Spot and the VZ-600i are quote-only, so the range is wide."
+
+[[param]]
+id = "integration_usd"
+label = "Integration and commissioning (one-time)"
+group = "ours"
+unit = "$"
+low = 25000
+point = 60000
+high = 150000
+step = 5000
+basis = "assumption"
+note = "Site survey, wall targets, empty-hangar baseline, acceptance tests and operator training (deployment playbook). Engineering estimate, not a quote."
+
+[[param]]
+id = "life_years"
+label = "Depreciation life"
+group = "ours"
+unit = "years"
+low = 3
+point = 5
+high = 7
+step = 1
+basis = "assumption"
+note = "Straight line, no salvage. Also used for the tripod kit."
+
+[[param]]
+id = "support_pct"
+label = "Service, spares and software per year"
+group = "ours"
+unit = "% of hardware"
+low = 8
+point = 12
+high = 20
+step = 1
+basis = "assumption"
+note = "Robot and scanner service plans, battery and rotor-guard replacement, licences. Vendors quote these; no public figure found."
+
+[[param]]
+id = "operator_count"
+label = "Operators on shift per scan"
+group = "ours"
+unit = "people"
+low = 1
+point = 1
+high = 2
+step = 1
+basis = "assumption"
+note = "One trained operator starts, watches and signs off; a second for a visual observer where site rules need one for drones."
+
+[[param]]
+id = "prep_min"
+label = "Operator time before and after each run"
+group = "ours"
+unit = "min"
+low = 10
+point = 25
+high = 45
+step = 5
+basis = "assumption"
+note = "Pre-flight checks, clear the floor, review the coverage report, sign off."
+
+[[param]]
+id = "compute_min"
+label = "Pipeline time to merged cloud"
+group = "ours"
+unit = "min"
+low = 3
+point = 6
+high = 15
+step = 1
+basis = "derived"
+src = "agents/COLLAB.md (PERF claim and handoff, 12/17)"
+note = "Measured joint-run wall time on a 4-core cloud box: 185 s on the concave machine (before the PERF fixes), 787 684 s before and 537 s after them. Simulation included, so a real site runs only the System half."
+
+[[param]]
+id = "reset_min"
+label = "Turnaround between scans (recharge, swap)"
+group = "ours"
+unit = "min"
+low = 15
+point = 45
+high = 90
+step = 5
+basis = "assumption"
+note = "Spirit charge time is unpublished (catalog gap); Spot's Dock takes about 50 min to 80 %. Spare packs shorten this."
+
+[[param]]
+id = "shift_hours"
+label = "Robot hours available per day"
+group = "ours"
+unit = "h"
+low = 8
+point = 8
+high = 24
+step = 1
+basis = "assumption"
+note = "One shift. The robots can run at night with one operator on call."
+
+# --- Shared ---------------------------------------------------------------------------------
+
+[[param]]
+id = "scans_per_year"
+label = "Scans per year"
+group = "volume"
+unit = "scans"
+low = 25
+point = 250
+high = 2000
+step = 5
+log = true
+basis = "assumption"
+note = "The customer's demand: one a working day by default. The payback depends on this more than on anything else."
+
+[[param]]
+id = "downtime_usd_h"
+label = "Value of an hour the object is held for scanning"
+group = "volume"
+unit = "$/h"
+low = 0
+point = 0
+high = 5000
+step = 50
+basis = "assumption"
+note = "Zero by default: the customer sets it. An aircraft or test article that waits for a crew costs its owner money each hour; we have no public figure we trust for a given object."
+
+# --- Objects ---------------------------------------------------------------------------------
+# `result` matches the Object cell in README § Results (case-insensitive prefix).
+# `field_h` is the tripod crew's on-site scanning time for one 3 mm scan of the object, excluding
+# setup (mobilize_h). Scaled from the bizjet case (eight positions, more than 50 scans, about six
+# hours for a whole aircraft) by size and how much of it needs a lift or a high tripod.
+
+[[object]]
+id = "small"
+result = "Small part"
+label = "Small part (drill press)"
+weight = 1
+field_h = [1.0, 1.5, 2.5]
+note = "Four to eight setups around a machine-sized object."
+
+[[object]]
+id = "concave"
+result = "Concave machine"
+label = "Concave machine (rover)"
+weight = 1
+field_h = [1.5, 2.5, 4.0]
+note = "Concave pockets and undersides need extra low setups."
+
+[[object]]
+id = "mast"
+result = "Guyed mast"
+label = "Guyed mast, 20 m"
+weight = 1
+field_h = [4.0, 6.0, 10.0]
+note = "Tall: upper sections need a lift or a high tripod; guy wires cost extra setups."
+
+[[object]]
+id = "rocket"
+result = "Rocket stage"
+label = "Rocket stage by a wall"
+weight = 1
+field_h = [3.0, 4.5, 7.0]
+note = "The wall side is a narrow corridor with many close setups."
+
+[[object]]
+id = "b787"
+result = "Boeing 787"
+label = "787 (stress case)"
+weight = 0
+field_h = [10.0, 16.0, 30.0]
+note = "Scaled from the bizjet's six hours by size; tops of wings and fuselage need a lift. Weight 0: real targets are expected to be ground-friendly (D36)."

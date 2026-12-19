@@ -1,0 +1,18 @@
+#rules { padding:0; width:min(760px,94vw); max-height:88vh; box-shadow:var(--shadow) }
+#rules[open] { display:flex; flex-direction:column }
+#rules::backdrop { backdrop-filter:blur(3px) }
+.rules-search { padding:14px 20px 0 }
+#rules .rules-body { overflow:auto; padding:0 20px 18px; line-height:1.55; overflow-wrap:anywhere }
+#rules .readiness { padding:12px 0; border-bottom:1px solid var(--line); max-height:none; overflow:visible }
+#rules #rules-list { max-height:none; overflow:visible; font-size:var(--narrative) }
+#rules #rules-list p { margin:8px 0; padding:0; border:0; white-space:normal }
+#rules-list h3 { font-size:17px; margin:22px 0 6px }
+#rules-list h4 { color:var(--acc); font-size:var(--heading); margin:18px 0 6px }
+#rules-list ol,#rules-list ul { margin:6px 0; padding-left:24px }
+#rules-list li { margin:5px 0 }
+#rules-list li::marker { color:var(--acc); font-weight:600 }
+#rules-list table { width:100%; border-collapse:collapse; font-variant-numeric:tabular-nums }
+#rules-list :is(th,td) { padding:6px 8px; text-align:left; border-bottom:1px solid var(--line) }
+#rules-list th { background:var(--raise); color:var(--dim) }
+#rules-list code { color:var(--dim); font-family:var(--mono) }
+#rules-list .note { color:var(--dim); font-size:var(--caption) }

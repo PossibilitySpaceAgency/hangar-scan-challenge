@@ -1,0 +1,7 @@
+**
+!pyproject.toml
+!uv.lock
+!src/
+!config/
+!tools/
+!.local/site/assets/Hangar_model.stl

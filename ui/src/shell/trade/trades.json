@@ -1,0 +1,2211 @@
+{
+ "schema": "hsc.trades/1",
+ "method": "NASA/SP-2016-6105 Rev 2 § 6.8 Decision Analysis and INCOSE SE Handbook Decision Management: Kepner-Tregoe musts, weighted-sum matrix with ratio scaling, one-at-a-time weight sensitivity, lo/hi uncertainty check.",
+ "assembly": "ground-drone",
+ "weights": {
+  "brief": {
+   "label": "Challenge score card",
+   "note": "Points as the brief scores them: coverage 30, creative hardware 25 (read here as cost, the part hardware choice moves), time to full scan 20, output quality 10. Presentation (15) is not moved by hardware and is left out. Versatility and maturity get no points in the brief.",
+   "coverage": 30,
+   "cost": 25,
+   "time": 20,
+   "quality": 10,
+   "versatility": 0,
+   "maturity": 0
+  },
+  "customer": {
+   "label": "Customer fleet ops",
+   "note": "D27: the submission is justified by real-world versatility beyond the spec, not by score alone. Coverage and accuracy still lead; versatility and integration risk take points from cost and time. Our proposal, not the project lead's numbers.",
+   "coverage": 25,
+   "cost": 15,
+   "time": 10,
+   "quality": 10,
+   "versatility": 25,
+   "maturity": 15
+  }
+ },
+ "trades": [
+  {
+   "id": "fleet",
+   "title": "Is the drone worth it?",
+   "question": "Spot alone, Spot + one Spirit, or Spot + two Spirits, in the same 32 min box?",
+   "decision": "D27, D33, D39 (preference); two Spirits per the project lead's 12/17 20:07 PT drone-thread message, no Decisions row",
+   "case": "Mean of the four ground-friendly gate objects at placement a (small part, guyed mast, concave machine, rocket stage by the wall); the 787 is reported separately (D36).",
+   "pick": "spot-2",
+   "note": "Spot alone is GP v2 (VZ-600i, 32 min box, agents/research/ground-platform/recommendation.md); the two-Spirit row is the joint runs at c72d0dd and the one-Spirit coverage is the bracketed 58531aa column (agents/research/joint-runs/README.md); one-Spirit time and RMS were not measured and reuse the two-Spirit values. A second Spirit adds nothing on the concave machine in the fleet study (59.9 %) and finishes the mast plan (docs/engineering.md). Different commits: Spot's scanner timing changed in between, so the gap is indicative to about ±2 pp.",
+   "criteria": [
+    {
+     "id": "coverage",
+     "label": "3 mm coverage",
+     "unit": "%",
+     "better": "higher",
+     "help": "Share of the object's surface with a measured point within 3 mm (the challenge's coverage score). Each trade says which case or share it is measured on."
+    },
+    {
+     "id": "cost",
+     "label": "Hardware cost",
+     "unit": "USD",
+     "better": "lower",
+     "help": "Purchase price of the hardware this alternative adds, from the catalogue or BOM line (point price; the range is its uncertainty)."
+    },
+    {
+     "id": "time",
+     "label": "Time",
+     "unit": "min",
+     "better": "lower",
+     "help": "Scan time or mission time for the job, as measured or derived; each trade says which."
+    },
+    {
+     "id": "quality",
+     "label": "Point accuracy",
+     "unit": "mm RMS",
+     "better": "lower",
+     "help": "RMS distance of the points to the true surface (the Judge's output-quality figure)."
+    },
+    {
+     "id": "versatility",
+     "label": "Versatility",
+     "unit": "0-10",
+     "better": "higher",
+     "help": "Judgment rubric. 0: bolted to one hangar. 3: one site type, flat floors. 5: moves between indoor sites, needs prepared floors. 8: stairs, ramps, outdoor, any hangar. 10: any site, any object class, no site prep."
+    },
+    {
+     "id": "maturity",
+     "label": "Integration maturity",
+     "unit": "0-10",
+     "better": "higher",
+     "help": "Judgment rubric, higher is lower risk. 0: no vendor path to autonomy. 3: product exists, key interface unpublished. 5: commercial parts, our own integration. 8: open SDK used as published, others ship this combination. 10: turnkey product doing this job today."
+    }
+   ],
+   "musts": [],
+   "alts": [
+    {
+     "id": "spot",
+     "label": "Spot + VZ-600i alone",
+     "products": [
+      {
+       "id": "boston-dynamics-spot",
+       "label": "Boston Dynamics Spot",
+       "status": "selected"
+      },
+      {
+       "id": "riegl-vz-600i",
+       "label": "RIEGL VZ-600i",
+       "status": "selected"
+      }
+     ],
+     "feasible": true,
+     "musts": {},
+     "values": {
+      "coverage": {
+       "v": 61.3,
+       "lo": 59.3,
+       "hi": 63.3,
+       "grade": "measured",
+       "src": "recommendation.md GP v2: small 66.2, mast 79.9, concave 53.0, rocket 46.1 % (mean)"
+      },
+      "cost": {
+       "v": 210500.0,
+       "lo": 172050.0,
+       "hi": 271950.0,
+       "grade": "estimate",
+       "src": "Boston Dynamics Spot $74,500 (list); RIEGL VZ-600i $111,000 (estimate); Boston Dynamics Spot Dock $25,000 (estimate)"
+      },
+      "time": {
+       "v": 26.2,
+       "grade": "measured",
+       "src": "GP v2 stops time: 19.9, 31.0, 31.5, 22.3 min (mean)"
+      },
+      "quality": {
+       "v": 2.43,
+       "grade": "measured",
+       "src": "GP v2 RMS 2.5, 2.5, 2.3, 2.4 mm (mean)"
+      },
+      "versatility": {
+       "v": 6,
+       "grade": "judgment",
+       "why": "Goes anywhere Spot walks, but sees nothing above about 6 m on tall objects: tops of rockets and towers are out of reach."
+      },
+      "maturity": {
+       "v": 8,
+       "grade": "judgment",
+       "why": "Spot SDK and RIEGL ROS 2 windowed scans are published; TLS-on-Spot kits ship today."
+      }
+     },
+     "scores": {
+      "coverage": 8.9359,
+      "cost": 10.0,
+      "time": 9.771,
+      "quality": 7.7366,
+      "versatility": 6.0,
+      "maturity": 8.0
+     }
+    },
+    {
+     "id": "spot-1",
+     "label": "Spot + one Spirit",
+     "products": [
+      {
+       "id": "boston-dynamics-spot",
+       "label": "Boston Dynamics Spot",
+       "status": "selected"
+      },
+      {
+       "id": "riegl-vz-600i",
+       "label": "RIEGL VZ-600i",
+       "status": "selected"
+      },
+      {
+       "id": "ascent-spirit",
+       "label": "Ascent AeroSystems Spirit (coaxial)",
+       "status": "selected"
+      },
+      {
+       "id": "photoneo-motioncam3d-l",
+       "label": "Photoneo (Zebra Technologies) MotionCam-3D L",
+       "status": "selected"
+      }
+     ],
+     "feasible": true,
+     "musts": {},
+     "values": {
+      "coverage": {
+       "v": 68.3,
+       "lo": 67.3,
+       "hi": 69.3,
+       "grade": "measured",
+       "src": "joint-runs README, one-Spirit column (58531aa): small 66.3, mast 83.5, concave 66.2, rocket 57.3 %"
+      },
+      "cost": {
+       "v": 271515.5,
+       "lo": 217553.03,
+       "hi": 355217.97,
+       "grade": "estimate",
+       "src": "Boston Dynamics Spot $74,500 (list); RIEGL VZ-600i $111,000 (estimate); Boston Dynamics Spot Dock $25,000 (estimate); half of BOM group Drones: 2 x Ascent Spirit + MotionCam-3D L $61,016"
+      },
+      "time": {
+       "v": 25.6,
+       "lo": 24,
+       "hi": 30,
+       "grade": "assumption",
+       "src": "Not measured: the two-Spirit mean (c72d0dd) reused. One Spirit is likely slower on the mast (one pack flies 502 of 653 captures), inside the same 30 min box"
+      },
+      "quality": {
+       "v": 1.9,
+       "lo": 1.7,
+       "hi": 2.3,
+       "grade": "assumption",
+       "src": "Not measured for one Spirit: the two-Spirit RMS mean (c72d0dd, 1.88 mm) reused"
+      },
+      "versatility": {
+       "v": 9,
+       "grade": "judgment",
+       "why": "Ground robot for undersides and sides, drone for tops and tall faces: covers machines, vehicles, towers and rocket stages."
+      },
+      "maturity": {
+       "v": 5,
+       "grade": "judgment",
+       "why": "Two vendors' autonomy stacks plus our own coordination, wall-target resection and fusion."
+      }
+     },
+     "scores": {
+      "coverage": 9.9563,
+      "cost": 7.7528,
+      "time": 10.0,
+      "quality": 9.8947,
+      "versatility": 9.0,
+      "maturity": 5.0
+     }
+    },
+    {
+     "id": "spot-2",
+     "label": "Spot + two Spirits",
+     "products": [
+      {
+       "id": "boston-dynamics-spot",
+       "label": "Boston Dynamics Spot",
+       "status": "selected"
+      },
+      {
+       "id": "riegl-vz-600i",
+       "label": "RIEGL VZ-600i",
+       "status": "selected"
+      },
+      {
+       "id": "ascent-spirit",
+       "label": "Ascent AeroSystems Spirit (coaxial)",
+       "status": "selected"
+      },
+      {
+       "id": "photoneo-motioncam3d-l",
+       "label": "Photoneo (Zebra Technologies) MotionCam-3D L",
+       "status": "selected"
+      }
+     ],
+     "feasible": true,
+     "musts": {},
+     "values": {
+      "coverage": {
+       "v": 68.6,
+       "lo": 67.6,
+       "hi": 69.6,
+       "grade": "measured",
+       "src": "joint-runs README (c72d0dd): small 66.6, mast 85.2, concave 69.2, rocket 53.6 %"
+      },
+      "cost": {
+       "v": 332531.0,
+       "lo": 263056.06,
+       "hi": 438485.94,
+       "grade": "estimate",
+       "src": "Boston Dynamics Spot $74,500 (list); RIEGL VZ-600i $111,000 (estimate); Boston Dynamics Spot Dock $25,000 (estimate); BOM group Drones: 2 x Ascent Spirit + MotionCam-3D L $122,031"
+      },
+      "time": {
+       "v": 25.6,
+       "grade": "measured",
+       "src": "joint runs (c72d0dd): 16.9, 28.6, 30.0, 26.9 min (mean)"
+      },
+      "quality": {
+       "v": 1.88,
+       "grade": "measured",
+       "src": "joint runs (c72d0dd) RMS 1.69, 2.17, 1.39, 2.27 mm (mean)"
+      },
+      "versatility": {
+       "v": 9,
+       "grade": "judgment",
+       "why": "As one Spirit, plus a spare airframe: one drone down still delivers a scan."
+      },
+      "maturity": {
+       "v": 5,
+       "grade": "judgment",
+       "why": "As one Spirit, plus drone-to-drone separation (deconflict) to keep safe."
+      }
+     },
+     "scores": {
+      "coverage": 10.0,
+      "cost": 6.3302,
+      "time": 10.0,
+      "quality": 10.0,
+      "versatility": 9.0,
+      "maturity": 5.0
+     }
+    }
+   ],
+   "results": {
+    "brief": {
+     "totals": {
+      "spot": 9.304,
+      "spot-1": 9.311,
+      "spot-2": 8.921
+     },
+     "rank": [
+      "spot-1",
+      "spot",
+      "spot-2"
+     ],
+     "winner": "spot-1",
+     "agrees": false,
+     "sensitivity": [
+      {
+       "criterion": "coverage",
+       "weight": 30.0,
+       "holds_from": 29.42,
+       "below_wins": "spot",
+       "holds_to": 789.75,
+       "above_wins": "spot-2"
+      },
+      {
+       "criterion": "cost",
+       "weight": 25.0,
+       "holds_from": 1.66,
+       "below_wins": "spot-2",
+       "holds_to": 25.26,
+       "above_wins": "spot"
+      },
+      {
+       "criterion": "time",
+       "weight": 20.0,
+       "holds_from": 17.41,
+       "below_wins": "spot",
+       "holds_to": null,
+       "above_wins": null
+      },
+      {
+       "criterion": "quality",
+       "weight": 10.0,
+       "holds_from": 9.73,
+       "below_wins": "spot",
+       "holds_to": 325.3,
+       "above_wins": "spot-2"
+      },
+      {
+       "criterion": "versatility",
+       "weight": 0.0,
+       "holds_from": 0.0,
+       "below_wins": null,
+       "holds_to": null,
+       "above_wins": null
+      },
+      {
+       "criterion": "maturity",
+       "weight": 0.0,
+       "holds_from": 0.0,
+       "below_wins": null,
+       "holds_to": 0.2,
+       "above_wins": "spot"
+      }
+     ],
+     "uncertainty": {
+      "robust": false,
+      "flips_to": "spot",
+      "margin": 1.551
+     },
+     "evidence_share": 0.377
+    },
+    "customer": {
+     "totals": {
+      "spot": 8.185,
+      "spot-1": 8.641,
+      "spot-2": 8.45
+     },
+     "rank": [
+      "spot-1",
+      "spot-2",
+      "spot"
+     ],
+     "winner": "spot-1",
+     "agrees": false,
+     "sensitivity": [
+      {
+       "criterion": "coverage",
+       "weight": 25.0,
+       "holds_from": 0.0,
+       "below_wins": null,
+       "holds_to": 464.21,
+       "above_wins": "spot-2"
+      },
+      {
+       "criterion": "cost",
+       "weight": 15.0,
+       "holds_from": 1.51,
+       "below_wins": "spot-2",
+       "holds_to": 35.32,
+       "above_wins": "spot"
+      },
+      {
+       "criterion": "time",
+       "weight": 10.0,
+       "holds_from": 0.0,
+       "below_wins": null,
+       "holds_to": null,
+       "above_wins": null
+      },
+      {
+       "criterion": "quality",
+       "weight": 10.0,
+       "holds_from": 0.0,
+       "below_wins": null,
+       "holds_to": 192.27,
+       "above_wins": "spot-2"
+      },
+      {
+       "criterion": "versatility",
+       "weight": 25.0,
+       "holds_from": 9.78,
+       "below_wins": "spot",
+       "holds_to": null,
+       "above_wins": null
+      },
+      {
+       "criterion": "maturity",
+       "weight": 15.0,
+       "holds_from": 0.0,
+       "below_wins": null,
+       "holds_to": 30.22,
+       "above_wins": "spot"
+      }
+     ],
+     "uncertainty": {
+      "robust": false,
+      "flips_to": "spot",
+      "margin": 0.408
+     },
+     "evidence_share": 0.288
+    }
+   }
+  },
+  {
+   "id": "architecture",
+   "title": "Fixed scanners or mobile robots?",
+   "question": "Twelve fixed TLS stations, Spot alone, or Spot + drones?",
+   "decision": "D27 (one ground robot + one drone type), D36 (787 is a stress case)",
+   "case": "The 787 at placement a: the only case on which all three were run. D36 says the 787 does not size the system, so read this as the stress test, not the design case.",
+   "pick": "joint",
+   "note": "Fixed TLS is engineering § Fixed-TLS fallback (F1, 12 Leica RTC700 on bollards, catwalk corners and roof drops); its time spans 33 min (area scans) to 17 h (full domes) because RTC700 area-scan timing is unpublished.",
+   "criteria": [
+    {
+     "id": "coverage",
+     "label": "3 mm coverage",
+     "unit": "%",
+     "better": "higher",
+     "help": "Share of the object's surface with a measured point within 3 mm (the challenge's coverage score). Each trade says which case or share it is measured on."
+    },
+    {
+     "id": "cost",
+     "label": "Hardware cost",
+     "unit": "USD",
+     "better": "lower",
+     "help": "Purchase price of the hardware this alternative adds, from the catalogue or BOM line (point price; the range is its uncertainty)."
+    },
+    {
+     "id": "time",
+     "label": "Time",
+     "unit": "min",
+     "better": "lower",
+     "help": "Scan time or mission time for the job, as measured or derived; each trade says which."
+    },
+    {
+     "id": "quality",
+     "label": "Point accuracy",
+     "unit": "mm RMS",
+     "better": "lower",
+     "help": "RMS distance of the points to the true surface (the Judge's output-quality figure)."
+    },
+    {
+     "id": "versatility",
+     "label": "Versatility",
+     "unit": "0-10",
+     "better": "higher",
+     "help": "Judgment rubric. 0: bolted to one hangar. 3: one site type, flat floors. 5: moves between indoor sites, needs prepared floors. 8: stairs, ramps, outdoor, any hangar. 10: any site, any object class, no site prep."
+    },
+    {
+     "id": "maturity",
+     "label": "Integration maturity",
+     "unit": "0-10",
+     "better": "higher",
+     "help": "Judgment rubric, higher is lower risk. 0: no vendor path to autonomy. 3: product exists, key interface unpublished. 5: commercial parts, our own integration. 8: open SDK used as published, others ship this combination. 10: turnkey product doing this job today."
+    }
+   ],
+   "musts": [],
+   "alts": [
+    {
+     "id": "fixed",
+     "label": "12 fixed TLS (RTC700)",
+     "products": [
+      {
+       "id": "leica-rtc700",
+       "label": "Leica Geosystems RTC700",
+       "status": "candidate"
+      }
+     ],
+     "feasible": true,
+     "musts": {},
+     "values": {
+      "coverage": {
+       "v": 85.2,
+       "lo": 58.2,
+       "hi": 85.2,
+       "grade": "measured",
+       "src": "docs/engineering.md F1: 85.2 % at the 2.5 mm plan; 58.2 % at the 12 mm plan that fits the host"
+      },
+      "cost": {
+       "v": 1031904.0,
+       "lo": 856118.3999999999,
+       "hi": 1237689.6,
+       "grade": "estimate",
+       "src": "Leica Geosystems RTC700 $80,992 (distributor, x12); Bollards, catwalk brackets, roof drops, power and network for 12 stations: engineer estimate $60,000"
+      },
+      "time": {
+       "v": 33,
+       "lo": 33,
+       "hi": 1020,
+       "grade": "derived",
+       "src": "engineering F1: 33 min with area scans, 17 h with full domes (RTC700 area-scan timing unpublished)"
+      },
+      "quality": {
+       "v": 2.3,
+       "lo": 2.3,
+       "hi": 2.87,
+       "grade": "measured",
+       "src": "docs/engineering.md F1: RMS 2.30 mm at the 2.5 mm plan (the 85.2 % row); 2.87 mm at the 12 mm plan"
+      },
+      "versatility": {
+       "v": 1,
+       "grade": "judgment",
+       "why": "Installed in one hangar; a second site needs a second installation. Cannot see under a low object beyond the bollard views."
+      },
+      "maturity": {
+       "v": 7,
+       "grade": "judgment",
+       "why": "Commercial TLS on fixed mounts with targets is standard practice; remote area-scan triggering is the unpublished part."
+      }
+     },
+     "scores": {
+      "coverage": 10.0,
+      "cost": 2.0399,
+      "time": 9.1818,
+      "quality": 9.4348,
+      "versatility": 1.0,
+      "maturity": 7.0
+     }
+    },
+    {
+     "id": "ground",
+     "label": "Spot + VZ-600i alone",
+     "products": [
+      {
+       "id": "boston-dynamics-spot",
+       "label": "Boston Dynamics Spot",
+       "status": "selected"
+      },
+      {
+       "id": "riegl-vz-600i",
+       "label": "RIEGL VZ-600i",
+       "status": "selected"
+      }
+     ],
+     "feasible": true,
+     "musts": {},
+     "values": {
+      "coverage": {
+       "v": 34.1,
+       "lo": 32.1,
+       "hi": 36.1,
+       "grade": "measured",
+       "src": "recommendation.md GP v2: 787 34.1 % at 3 mm, 85.8 % at 100 mm"
+      },
+      "cost": {
+       "v": 210500.0,
+       "lo": 172050.0,
+       "hi": 271950.0,
+       "grade": "estimate",
+       "src": "Boston Dynamics Spot $74,500 (list); RIEGL VZ-600i $111,000 (estimate); Boston Dynamics Spot Dock $25,000 (estimate)"
+      },
+      "time": {
+       "v": 30.8,
+       "grade": "measured",
+       "src": "GP v2: 9 stops, 30.8 min"
+      },
+      "quality": {
+       "v": 3.7,
+       "grade": "measured",
+       "src": "GP v2: RMS 3.7 mm on the 787 (long ranges)"
+      },
+      "versatility": {
+       "v": 6,
+       "grade": "judgment",
+       "why": "Any site Spot walks; no tops above about 6 m."
+      },
+      "maturity": {
+       "v": 8,
+       "grade": "judgment",
+       "why": "Published SDKs; TLS-on-Spot kits ship."
+      }
+     },
+     "scores": {
+      "coverage": 4.0023,
+      "cost": 10.0,
+      "time": 9.8377,
+      "quality": 5.8649,
+      "versatility": 6.0,
+      "maturity": 8.0
+     }
+    },
+    {
+     "id": "joint",
+     "label": "Spot + two Spirits",
+     "products": [
+      {
+       "id": "boston-dynamics-spot",
+       "label": "Boston Dynamics Spot",
+       "status": "selected"
+      },
+      {
+       "id": "riegl-vz-600i",
+       "label": "RIEGL VZ-600i",
+       "status": "selected"
+      },
+      {
+       "id": "ascent-spirit",
+       "label": "Ascent AeroSystems Spirit (coaxial)",
+       "status": "selected"
+      },
+      {
+       "id": "photoneo-motioncam3d-l",
+       "label": "Photoneo (Zebra Technologies) MotionCam-3D L",
+       "status": "selected"
+      }
+     ],
+     "feasible": true,
+     "musts": {},
+     "values": {
+      "coverage": {
+       "v": 36.0,
+       "lo": 32.8,
+       "hi": 36.0,
+       "grade": "measured",
+       "src": "joint-runs README b787-a 36.0 % (c72d0dd); 32.8 % after the fc1d42d scanner timing (agents/research/ground-platform/scanner-speed/README.md)"
+      },
+      "cost": {
+       "v": 332531.0,
+       "lo": 263056.06,
+       "hi": 438485.94,
+       "grade": "estimate",
+       "src": "Boston Dynamics Spot $74,500 (list); RIEGL VZ-600i $111,000 (estimate); Boston Dynamics Spot Dock $25,000 (estimate); BOM group Drones: 2 x Ascent Spirit + MotionCam-3D L $122,031"
+      },
+      "time": {
+       "v": 30.3,
+       "grade": "measured",
+       "src": "joint-runs README b787-a: 30.3 min"
+      },
+      "quality": {
+       "v": 2.17,
+       "grade": "measured",
+       "src": "joint-runs README b787-a: RMS 2.17 mm"
+      },
+      "versatility": {
+       "v": 9,
+       "grade": "judgment",
+       "why": "Ground and air: any hangar, any object class, no site install beyond wall targets."
+      },
+      "maturity": {
+       "v": 5,
+       "grade": "judgment",
+       "why": "Two vendors' stacks plus our coordination, resection and fusion."
+      }
+     },
+     "scores": {
+      "coverage": 4.2254,
+      "cost": 6.3302,
+      "time": 10.0,
+      "quality": 10.0,
+      "versatility": 9.0,
+      "maturity": 5.0
+     }
+    }
+   ],
+   "results": {
+    "brief": {
+     "totals": {
+      "fixed": 7.4,
+      "ground": 7.358,
+      "joint": 6.883
+     },
+     "rank": [
+      "fixed",
+      "ground",
+      "joint"
+     ],
+     "winner": "fixed",
+     "agrees": false,
+     "sensitivity": [
+      {
+       "criterion": "coverage",
+       "weight": 30.0,
+       "holds_from": 29.41,
+       "below_wins": "ground",
+       "holds_to": null,
+       "above_wins": null
+      },
+      {
+       "criterion": "cost",
+       "weight": 25.0,
+       "holds_from": 0.0,
+       "below_wins": null,
+       "holds_to": 25.44,
+       "above_wins": "ground"
+      },
+      {
+       "criterion": "time",
+       "weight": 20.0,
+       "holds_from": 0.0,
+       "below_wins": null,
+       "holds_to": 25.35,
+       "above_wins": "ground"
+      },
+      {
+       "criterion": "quality",
+       "weight": 10.0,
+       "holds_from": 9.02,
+       "below_wins": "ground",
+       "holds_to": 87.79,
+       "above_wins": "joint"
+      },
+      {
+       "criterion": "versatility",
+       "weight": 0.0,
+       "holds_from": 0.0,
+       "below_wins": null,
+       "holds_to": 0.7,
+       "above_wins": "ground"
+      },
+      {
+       "criterion": "maturity",
+       "weight": 0.0,
+       "holds_from": 0.0,
+       "below_wins": null,
+       "holds_to": 3.51,
+       "above_wins": "ground"
+      }
+     ],
+     "uncertainty": {
+      "robust": false,
+      "flips_to": "ground",
+      "margin": 3.237
+     },
+     "evidence_share": 0.627
+    },
+    "customer": {
+     "totals": {
+      "fixed": 5.968,
+      "ground": 6.771,
+      "joint": 7.006
+     },
+     "rank": [
+      "joint",
+      "ground",
+      "fixed"
+     ],
+     "winner": "joint",
+     "agrees": true,
+     "sensitivity": [
+      {
+       "criterion": "coverage",
+       "weight": 25.0,
+       "holds_from": 0.0,
+       "below_wins": null,
+       "holds_to": 42.98,
+       "above_wins": "fixed"
+      },
+      {
+       "criterion": "cost",
+       "weight": 15.0,
+       "holds_from": 0.0,
+       "below_wins": null,
+       "holds_to": 21.4,
+       "above_wins": "ground"
+      },
+      {
+       "criterion": "time",
+       "weight": 10.0,
+       "holds_from": 0.0,
+       "below_wins": null,
+       "holds_to": null,
+       "above_wins": null
+      },
+      {
+       "criterion": "quality",
+       "weight": 10.0,
+       "holds_from": 4.32,
+       "below_wins": "ground",
+       "holds_to": null,
+       "above_wins": null
+      },
+      {
+       "criterion": "versatility",
+       "weight": 25.0,
+       "holds_from": 17.17,
+       "below_wins": "ground",
+       "holds_to": null,
+       "above_wins": null
+      },
+      {
+       "criterion": "maturity",
+       "weight": 15.0,
+       "holds_from": 0.0,
+       "below_wins": null,
+       "holds_to": 22.83,
+       "above_wins": "ground"
+      }
+     ],
+     "uncertainty": {
+      "robust": false,
+      "flips_to": "ground",
+      "margin": 0.279
+     },
+     "evidence_share": 0.436
+    }
+   }
+  },
+  {
+   "id": "ground-platform",
+   "title": "Which ground robot?",
+   "question": "Boston Dynamics Spot, Clearpath Husky A300 with a 1.6 m post, or MiR600 with a lifting mast?",
+   "decision": "D32: \"Spot.\" (project lead 12/17 18:15 PT)",
+   "case": "787 at placement a, the share only the ground robot can see (down-facing, and sides below 6 m), same scanner model on all three.",
+   "pick": "spot",
+   "note": "agents/research/ground-platform/recommendation.md § Measured. The scanner was the same TLS proxy for all three, so the scanner cost is left out here (it is the next trade).",
+   "criteria": [
+    {
+     "id": "coverage",
+     "label": "3 mm coverage",
+     "unit": "%",
+     "better": "higher",
+     "help": "Share of the object's surface with a measured point within 3 mm (the challenge's coverage score). Each trade says which case or share it is measured on."
+    },
+    {
+     "id": "cost",
+     "label": "Hardware cost",
+     "unit": "USD",
+     "better": "lower",
+     "help": "Purchase price of the hardware this alternative adds, from the catalogue or BOM line (point price; the range is its uncertainty)."
+    },
+    {
+     "id": "time",
+     "label": "Time",
+     "unit": "min",
+     "better": "lower",
+     "help": "Scan time or mission time for the job, as measured or derived; each trade says which."
+    },
+    {
+     "id": "quality",
+     "label": "Point accuracy",
+     "unit": "mm RMS",
+     "better": "lower",
+     "help": "RMS distance of the points to the true surface (the Judge's output-quality figure)."
+    },
+    {
+     "id": "versatility",
+     "label": "Versatility",
+     "unit": "0-10",
+     "better": "higher",
+     "help": "Judgment rubric. 0: bolted to one hangar. 3: one site type, flat floors. 5: moves between indoor sites, needs prepared floors. 8: stairs, ramps, outdoor, any hangar. 10: any site, any object class, no site prep."
+    },
+    {
+     "id": "maturity",
+     "label": "Integration maturity",
+     "unit": "0-10",
+     "better": "higher",
+     "help": "Judgment rubric, higher is lower risk. 0: no vendor path to autonomy. 3: product exists, key interface unpublished. 5: commercial parts, our own integration. 8: open SDK used as published, others ship this combination. 10: turnkey product doing this job today."
+    }
+   ],
+   "musts": [
+    {
+     "id": "payload",
+     "label": "Carries a survey TLS (6-7 kg) at scan height",
+     "law": false,
+     "src": "catalogue payload_kg"
+    },
+    {
+     "id": "autonomy",
+     "label": "Runs a mission with no operator (Rule 10)",
+     "law": true,
+     "src": "Rule 10, challenge brief"
+    }
+   ],
+   "alts": [
+    {
+     "id": "spot",
+     "label": "Spot (head 1.0 m)",
+     "products": [
+      {
+       "id": "boston-dynamics-spot",
+       "label": "Boston Dynamics Spot",
+       "status": "selected"
+      }
+     ],
+     "feasible": true,
+     "musts": {
+      "payload": {
+       "text": "20 kg payload rails",
+       "pass": true
+      },
+      "autonomy": {
+       "text": "Autowalk missions, Python SDK, Dock",
+       "pass": true
+      }
+     },
+     "values": {
+      "coverage": {
+       "v": 76.5,
+       "grade": "measured",
+       "src": "recommendation.md G1: ground-owned 76.5 % at 3 mm, 99.6 % at 100 mm"
+      },
+      "cost": {
+       "v": 99500.0,
+       "lo": 82050.0,
+       "hi": 121950.0,
+       "grade": "estimate",
+       "src": "Boston Dynamics Spot $74,500 (list); Boston Dynamics Spot Dock $25,000 (estimate)"
+      },
+      "time": {
+       "v": 27,
+       "grade": "measured",
+       "src": "G1: 13 stations, 27 min"
+      },
+      "quality": {
+       "v": 1.44,
+       "grade": "measured",
+       "src": "G1: RMS 1.44 mm"
+      },
+      "versatility": {
+       "v": 9,
+       "grade": "judgment",
+       "why": "Stairs, 300 mm steps, 30 degree ramps, outdoors; sold for site scanning today."
+      },
+      "maturity": {
+       "v": 8,
+       "grade": "judgment",
+       "why": "Trimble sells a turnkey TLS-on-Spot kit; open SDK."
+      }
+     },
+     "scores": {
+      "coverage": 9.9093,
+      "cost": 2.8141,
+      "time": 10.0,
+      "quality": 9.2361,
+      "versatility": 9.0,
+      "maturity": 8.0
+     }
+    },
+    {
+     "id": "husky",
+     "label": "Husky A300 + 1.6 m post",
+     "products": [
+      {
+       "id": "clearpath-husky-a300",
+       "label": "Clearpath Robotics (Rockwell Automation / OTTO) Husky A300",
+       "status": "candidate"
+      }
+     ],
+     "feasible": true,
+     "musts": {
+      "payload": {
+       "text": "100 kg payload",
+       "pass": true
+      },
+      "autonomy": {
+       "text": "ROS 2 Nav2",
+       "pass": true
+      }
+     },
+     "values": {
+      "coverage": {
+       "v": 77.2,
+       "grade": "measured",
+       "src": "recommendation.md A: ground-owned 77.2 % at 3 mm, 99.7 % at 100 mm"
+      },
+      "cost": {
+       "v": 28000,
+       "lo": 22000,
+       "hi": 36000,
+       "grade": "estimate",
+       "src": "recommendation.md: Husky about $25k (EUR 22.5k) plus post and integration; catalogue is quote-only"
+      },
+      "time": {
+       "v": 34,
+       "grade": "measured",
+       "src": "A: 16 stations, 34 min"
+      },
+      "quality": {
+       "v": 1.33,
+       "grade": "measured",
+       "src": "A: RMS 1.33 mm"
+      },
+      "versatility": {
+       "v": 5,
+       "grade": "judgment",
+       "why": "Rugged wheeled base, outdoors, but no stairs or steps."
+      },
+      "maturity": {
+       "v": 5,
+       "grade": "judgment",
+       "why": "ROS 2 base; mount, power and scan trigger are our own integration."
+      }
+     },
+     "scores": {
+      "coverage": 10.0,
+      "cost": 10.0,
+      "time": 7.9412,
+      "quality": 10.0,
+      "versatility": 5.0,
+      "maturity": 5.0
+     }
+    },
+    {
+     "id": "mir-mast",
+     "label": "MiR600 + lifting mast",
+     "products": [
+      {
+       "id": "mir-mir600",
+       "label": "Mobile Industrial Robots (MiR) MiR600",
+       "status": "candidate"
+      },
+      {
+       "id": "ewellix-liftkit-ur-601-e00",
+       "label": "Ewellix LIFTKIT-UR-601, E00 stroke",
+       "status": "candidate"
+      }
+     ],
+     "feasible": true,
+     "musts": {
+      "payload": {
+       "text": "600 kg payload",
+       "pass": true
+      },
+      "autonomy": {
+       "text": "MiR fleet missions",
+       "pass": true
+      }
+     },
+     "values": {
+      "coverage": {
+       "v": 49.4,
+       "grade": "measured",
+       "src": "recommendation.md G2: ground-owned 49.4 % at 3 mm, 90.6 % at 100 mm"
+      },
+      "cost": {
+       "v": 60000,
+       "lo": 42000,
+       "hi": 85000,
+       "grade": "estimate",
+       "src": "Engineer estimate: MiR600 and mast are quote-only in the catalogue"
+      },
+      "time": {
+       "v": 33,
+       "grade": "measured",
+       "src": "G2: 11 stations, 33 min"
+      },
+      "quality": {
+       "v": 1.34,
+       "grade": "measured",
+       "src": "G2: RMS 1.34 mm"
+      },
+      "versatility": {
+       "v": 3,
+       "grade": "judgment",
+       "why": "Flat indoor floors only; mast stability on an AMR is unknown."
+      },
+      "maturity": {
+       "v": 4,
+       "grade": "judgment",
+       "why": "Both commercial; mast-on-AMR stability and trigger are untested integration."
+      }
+     },
+     "scores": {
+      "coverage": 6.399,
+      "cost": 4.6667,
+      "time": 8.1818,
+      "quality": 9.9254,
+      "versatility": 3.0,
+      "maturity": 4.0
+     }
+    }
+   ],
+   "results": {
+    "brief": {
+     "totals": {
+      "spot": 7.765,
+      "husky": 9.516,
+      "mir-mast": 6.724
+     },
+     "rank": [
+      "husky",
+      "spot",
+      "mir-mast"
+     ],
+     "winner": "husky",
+     "agrees": false,
+     "sensitivity": [
+      {
+       "criterion": "coverage",
+       "weight": 30.0,
+       "holds_from": 0.0,
+       "below_wins": null,
+       "holds_to": null,
+       "above_wins": null
+      },
+      {
+       "criterion": "cost",
+       "weight": 25.0,
+       "holds_from": 4.29,
+       "below_wins": "spot",
+       "holds_to": null,
+       "above_wins": null
+      },
+      {
+       "criterion": "time",
+       "weight": 20.0,
+       "holds_from": 0.0,
+       "below_wins": null,
+       "holds_to": 92.29,
+       "above_wins": "spot"
+      },
+      {
+       "criterion": "quality",
+       "weight": 10.0,
+       "holds_from": 0.0,
+       "below_wins": null,
+       "holds_to": null,
+       "above_wins": null
+      },
+      {
+       "criterion": "versatility",
+       "weight": 0.0,
+       "holds_from": 0.0,
+       "below_wins": null,
+       "holds_to": 37.21,
+       "above_wins": "spot"
+      },
+      {
+       "criterion": "maturity",
+       "weight": 0.0,
+       "holds_from": 0.0,
+       "below_wins": null,
+       "holds_to": 49.61,
+       "above_wins": "spot"
+      }
+     ],
+     "uncertainty": {
+      "robust": true,
+      "flips_to": null,
+      "margin": null
+     },
+     "evidence_share": 0.691
+    },
+    "customer": {
+     "totals": {
+      "spot": 8.273,
+      "husky": 7.794,
+      "mir-mast": 5.46
+     },
+     "rank": [
+      "spot",
+      "husky",
+      "mir-mast"
+     ],
+     "winner": "spot",
+     "agrees": true,
+     "sensitivity": [
+      {
+       "criterion": "coverage",
+       "weight": 25.0,
+       "holds_from": 0.0,
+       "below_wins": null,
+       "holds_to": 553.04,
+       "above_wins": "husky"
+      },
+      {
+       "criterion": "cost",
+       "weight": 15.0,
+       "holds_from": 0.0,
+       "below_wins": null,
+       "holds_to": 21.66,
+       "above_wins": "husky"
+      },
+      {
+       "criterion": "time",
+       "weight": 10.0,
+       "holds_from": 0.0,
+       "below_wins": null,
+       "holds_to": null,
+       "above_wins": null
+      },
+      {
+       "criterion": "quality",
+       "weight": 10.0,
+       "holds_from": 0.0,
+       "below_wins": null,
+       "holds_to": 72.7,
+       "above_wins": "husky"
+      },
+      {
+       "criterion": "versatility",
+       "weight": 25.0,
+       "holds_from": 13.03,
+       "below_wins": "husky",
+       "holds_to": null,
+       "above_wins": null
+      },
+      {
+       "criterion": "maturity",
+       "weight": 15.0,
+       "holds_from": 0.0,
+       "below_wins": null,
+       "holds_to": null,
+       "above_wins": null
+      }
+     ],
+     "uncertainty": {
+      "robust": true,
+      "flips_to": null,
+      "margin": null
+     },
+     "evidence_share": 0.532
+    }
+   }
+  },
+  {
+   "id": "ground-scanner",
+   "title": "Which scanner on Spot?",
+   "question": "RIEGL VZ-600i windowed scans, or Trimble X9 full domes, inside the 32 min box?",
+   "decision": "Ground platform thread 12/17 19:35 PT (VZ-600i swap), no Decisions row; GP v2 numbers predate the 12/18 09:33 PT stop-time change",
+   "case": "Mean of the four ground-friendly objects, whole object, Spot alone in a 32 min box (GP v2). Time is the box for both, so it does not separate them and is left out.",
+   "pick": "vz600i",
+   "note": "agents/research/ground-platform/recommendation.md § Current answer. Leica RTC360 is in the catalogue as rejected and fails the screen.",
+   "criteria": [
+    {
+     "id": "coverage",
+     "label": "3 mm coverage",
+     "unit": "%",
+     "better": "higher",
+     "help": "Share of the object's surface with a measured point within 3 mm (the challenge's coverage score). Each trade says which case or share it is measured on."
+    },
+    {
+     "id": "cost",
+     "label": "Hardware cost",
+     "unit": "USD",
+     "better": "lower",
+     "help": "Purchase price of the hardware this alternative adds, from the catalogue or BOM line (point price; the range is its uncertainty)."
+    },
+    {
+     "id": "quality",
+     "label": "Point accuracy",
+     "unit": "mm RMS",
+     "better": "lower",
+     "help": "RMS distance of the points to the true surface (the Judge's output-quality figure)."
+    },
+    {
+     "id": "maturity",
+     "label": "Integration maturity",
+     "unit": "0-10",
+     "better": "higher",
+     "help": "Judgment rubric, higher is lower risk. 0: no vendor path to autonomy. 3: product exists, key interface unpublished. 5: commercial parts, our own integration. 8: open SDK used as published, others ship this combination. 10: turnkey product doing this job today."
+    }
+   ],
+   "musts": [
+    {
+     "id": "windows",
+     "label": "Scans a window, not only full domes, from an API",
+     "law": false,
+     "src": "agents/research/hw-scanner-window.md: inside one drone sortie, full domes fit 3 stops"
+    },
+    {
+     "id": "spot",
+     "label": "Fits Spot's 20 kg payload with its mount",
+     "law": false,
+     "src": "catalogue payload_kg"
+    }
+   ],
+   "alts": [
+    {
+     "id": "vz600i",
+     "label": "RIEGL VZ-600i (windowed)",
+     "products": [
+      {
+       "id": "riegl-vz-600i",
+       "label": "RIEGL VZ-600i",
+       "status": "selected"
+      }
+     ],
+     "feasible": true,
+     "musts": {
+      "windows": {
+       "text": "RIEGL ROS 2 driver scan_pattern",
+       "pass": true
+      },
+      "spot": {
+       "text": "under 6.5 kg",
+       "pass": true
+      }
+     },
+     "values": {
+      "coverage": {
+       "v": 61.3,
+       "grade": "measured",
+       "src": "GP v2: 66.2, 79.9, 53.0, 46.1 % (mean)"
+      },
+      "cost": {
+       "v": 111000.0,
+       "lo": 90000.0,
+       "hi": 150000.0,
+       "grade": "estimate",
+       "src": "RIEGL VZ-600i $111,000 (estimate)"
+      },
+      "quality": {
+       "v": 2.43,
+       "grade": "measured",
+       "src": "GP v2: RMS 2.3-2.5 mm (3 mm datasheet accuracy as per-setup bias)"
+      },
+      "maturity": {
+       "v": 6,
+       "grade": "judgment",
+       "why": "Windowed scan API is published (ROS 2); not yet a turnkey Spot payload."
+      }
+     },
+     "scores": {
+      "coverage": 10.0,
+      "cost": 10.0,
+      "quality": 10.0,
+      "maturity": 6.0
+     }
+    },
+    {
+     "id": "x9",
+     "label": "Trimble X9 (full domes)",
+     "products": [
+      {
+       "id": "trimble-x9-premium",
+       "label": "Trimble X9 (Premium licence; Core and Core LT are licence tiers of the same hardware)",
+       "status": "candidate"
+      }
+     ],
+     "feasible": false,
+     "musts": {
+      "windows": {
+       "text": "fail: FieldLink full domes only; no scan-window API found",
+       "pass": false
+      },
+      "spot": {
+       "text": "6 kg",
+       "pass": true
+      }
+     },
+     "values": {
+      "coverage": {
+       "v": 49.75,
+       "grade": "measured",
+       "src": "GP v2 X9 column: 58.3, 65.6, 32.2, 42.9 % (mean)"
+      },
+      "cost": {
+       "v": 50400.0,
+       "lo": 42840.0,
+       "hi": 55440.0,
+       "grade": "list",
+       "src": "Trimble X9 (Premium licence; Core and Core LT are licence tiers of the same hardware) $50,400 (list)"
+      },
+      "quality": {
+       "v": 1.08,
+       "grade": "measured",
+       "src": "GP v2 X9: RMS 0.8-1.3 mm"
+      },
+      "maturity": {
+       "v": 8,
+       "grade": "judgment",
+       "why": "Trimble sells a TLS-on-Spot kit (X7); X9 needs confirmation."
+      }
+     },
+     "scores": null
+    },
+    {
+     "id": "rtc360",
+     "label": "Leica RTC360",
+     "products": [
+      {
+       "id": "leica-rtc360",
+       "label": "Leica Geosystems RTC360",
+       "status": "rejected"
+      }
+     ],
+     "feasible": false,
+     "musts": {
+      "windows": {
+       "text": "fail: only a Cyclone 3DR scripting trigger",
+       "pass": false
+      },
+      "spot": {
+       "text": "5.8 kg",
+       "pass": true
+      }
+     },
+     "values": {
+      "coverage": {
+       "grade": "measured",
+       "src": "not run: rejected in the catalogue"
+      },
+      "cost": {
+       "v": 75000.0,
+       "lo": 60000.0,
+       "hi": 87292.0,
+       "grade": "estimate",
+       "src": "Leica Geosystems RTC360 $75,000 (secondhand)"
+      },
+      "quality": {
+       "grade": "measured",
+       "src": "not run"
+      },
+      "maturity": {
+       "v": 6,
+       "grade": "judgment",
+       "why": "Mature scanner, closed trigger."
+      }
+     },
+     "scores": null
+    }
+   ],
+   "results": {
+    "brief": {
+     "totals": {
+      "vz600i": 10.0
+     },
+     "rank": [
+      "vz600i"
+     ],
+     "winner": "vz600i",
+     "agrees": true,
+     "sensitivity": [
+      {
+       "criterion": "coverage",
+       "weight": 30.0,
+       "holds_from": 0.0,
+       "below_wins": null,
+       "holds_to": null,
+       "above_wins": null
+      },
+      {
+       "criterion": "cost",
+       "weight": 25.0,
+       "holds_from": 0.0,
+       "below_wins": null,
+       "holds_to": null,
+       "above_wins": null
+      },
+      {
+       "criterion": "quality",
+       "weight": 10.0,
+       "holds_from": 0.0,
+       "below_wins": null,
+       "holds_to": null,
+       "above_wins": null
+      },
+      {
+       "criterion": "maturity",
+       "weight": 0.0,
+       "holds_from": 0.0,
+       "below_wins": null,
+       "holds_to": null,
+       "above_wins": null
+      }
+     ],
+     "uncertainty": {
+      "robust": true,
+      "flips_to": null,
+      "margin": null
+     },
+     "evidence_share": 0.615
+    },
+    "customer": {
+     "totals": {
+      "vz600i": 9.077
+     },
+     "rank": [
+      "vz600i"
+     ],
+     "winner": "vz600i",
+     "agrees": true,
+     "sensitivity": [
+      {
+       "criterion": "coverage",
+       "weight": 25.0,
+       "holds_from": 0.0,
+       "below_wins": null,
+       "holds_to": null,
+       "above_wins": null
+      },
+      {
+       "criterion": "cost",
+       "weight": 15.0,
+       "holds_from": 0.0,
+       "below_wins": null,
+       "holds_to": null,
+       "above_wins": null
+      },
+      {
+       "criterion": "quality",
+       "weight": 10.0,
+       "holds_from": 0.0,
+       "below_wins": null,
+       "holds_to": null,
+       "above_wins": null
+      },
+      {
+       "criterion": "maturity",
+       "weight": 15.0,
+       "holds_from": 0.0,
+       "below_wins": null,
+       "holds_to": null,
+       "above_wins": null
+      }
+     ],
+     "uncertainty": {
+      "robust": true,
+      "flips_to": null,
+      "margin": null
+     },
+     "evidence_share": 0.593
+    }
+   }
+  },
+  {
+   "id": "drone-platform",
+   "title": "Which drone?",
+   "question": "Ascent Spirit, DJI Matrice 400, Flyability Elios 3 or Freefly Astro Max?",
+   "decision": "Project lead 12/17 20:07 PT: \"2+ ascent spirits\"; D33 no tether, D38 no dock",
+   "case": "Airframes against each other. On the concave machine the Spirit and the M400 scanned within 1 pp of each other (43.4 vs 42.5 % drone share), so coverage does not separate airframes and is left out; size and endurance do.",
+   "pick": "spirit",
+   "note": "agents/research/drone-platform/README.md and hw-drones.md. Time here is usable flight time with the ~2.1 kg scan payload, so higher is better.",
+   "criteria": [
+    {
+     "id": "cost",
+     "label": "Hardware cost",
+     "unit": "USD",
+     "better": "lower",
+     "help": "Purchase price of the hardware this alternative adds, from the catalogue or BOM line (point price; the range is its uncertainty)."
+    },
+    {
+     "id": "time",
+     "label": "Flight time with payload",
+     "unit": "min",
+     "better": "higher",
+     "help": "Scan time or mission time for the job, as measured or derived; each trade says which."
+    },
+    {
+     "id": "versatility",
+     "label": "Versatility",
+     "unit": "0-10",
+     "better": "higher",
+     "help": "Judgment rubric. 0: bolted to one hangar. 3: one site type, flat floors. 5: moves between indoor sites, needs prepared floors. 8: stairs, ramps, outdoor, any hangar. 10: any site, any object class, no site prep."
+    },
+    {
+     "id": "maturity",
+     "label": "Integration maturity",
+     "unit": "0-10",
+     "better": "higher",
+     "help": "Judgment rubric, higher is lower risk. 0: no vendor path to autonomy. 3: product exists, key interface unpublished. 5: commercial parts, our own integration. 8: open SDK used as published, others ship this combination. 10: turnkey product doing this job today."
+    }
+   ],
+   "musts": [
+    {
+     "id": "blue",
+     "label": "Blue UAS cleared or NDAA-compliant (GMR's Navy contracts)",
+     "law": false,
+     "src": "Project lead 12/17 (drone thread): wants Blue UAS. A preference, not a Decisions row."
+    },
+    {
+     "id": "auto",
+     "label": "Flies autonomous missions indoors from an external pose (Rule 10)",
+     "law": true,
+     "src": "Rule 10, challenge brief"
+    },
+    {
+     "id": "payload",
+     "label": "Lifts the ~2.1 kg scan payload",
+     "law": false,
+     "src": "drone-platform README: MotionCam-L 1.1 + nav camera 0.27 + Orin NX 0.2 + mount and guard 0.5 kg"
+    }
+   ],
+   "alts": [
+    {
+     "id": "spirit",
+     "label": "Ascent Spirit",
+     "products": [
+      {
+       "id": "ascent-spirit",
+       "label": "Ascent AeroSystems Spirit (coaxial)",
+       "status": "selected"
+      }
+     ],
+     "feasible": true,
+     "musts": {
+      "blue": {
+       "text": "Blue UAS cleared 2022, Framework 2025",
+       "pass": true
+      },
+      "auto": {
+       "text": "Pixhawk Cube, MAVLink external position",
+       "pass": true
+      },
+      "payload": {
+       "text": "3.0 kg",
+       "pass": true
+      }
+     },
+     "values": {
+      "cost": {
+       "v": 30000.0,
+       "lo": 20000.0,
+       "hi": 45000.0,
+       "grade": "estimate",
+       "src": "Ascent AeroSystems Spirit (coaxial) $30,000 (estimate)"
+      },
+      "time": {
+       "v": 38,
+       "lo": 32,
+       "hi": 42,
+       "grade": "derived",
+       "src": "Two batteries, vendor 53 min empty / 32 min at 3 kg, linear at 2.1 kg"
+      },
+      "versatility": {
+       "v": 8,
+       "grade": "judgment",
+       "why": "0.65 m rotor span; two coaxial rotors are easy to guard, so it can work close to the object."
+      },
+      "maturity": {
+       "v": 5,
+       "grade": "judgment",
+       "why": "Open autopilot; rotor guard and obstacle sensor are our additions; price is quote-only."
+      }
+     },
+     "scores": {
+      "cost": 7.665,
+      "time": 10.0,
+      "versatility": 8.0,
+      "maturity": 5.0
+     }
+    },
+    {
+     "id": "m400",
+     "label": "DJI Matrice 400",
+     "products": [
+      {
+       "id": "dji-matrice-400",
+       "label": "DJI Matrice 400",
+       "status": "candidate"
+      }
+     ],
+     "feasible": false,
+     "musts": {
+      "blue": {
+       "text": "fail: DJI is not Blue UAS",
+       "pass": false
+      },
+      "auto": {
+       "text": "MSDK virtual stick only (no GNSS-denied missions)",
+       "pass": true
+      },
+      "payload": {
+       "text": "6 kg",
+       "pass": true
+      }
+     },
+     "values": {
+      "cost": {
+       "v": 13388.0,
+       "lo": 11379.8,
+       "hi": 15396.2,
+       "grade": "list",
+       "src": "DJI Matrice 400 $13,388 (distributor)"
+      },
+      "time": {
+       "v": 46,
+       "lo": 40,
+       "hi": 49,
+       "grade": "derived",
+       "src": "Catalogue hover_time_1p5kg_h, ~46 min at 2.0 kg"
+      },
+      "versatility": {
+       "v": 5,
+       "grade": "judgment",
+       "why": "1.07 m wheelbase plus 25 in props: 0.85 m collision radius keeps it far from the skin."
+      },
+      "maturity": {
+       "v": 6,
+       "grade": "judgment",
+       "why": "Mature airframe and SDK; indoor autonomy needs our own pose feed."
+      }
+     },
+     "scores": null
+    },
+    {
+     "id": "elios3",
+     "label": "Flyability Elios 3",
+     "products": [
+      {
+       "id": "flyability-elios-3",
+       "label": "Flyability Elios 3",
+       "status": "candidate"
+      }
+     ],
+     "feasible": false,
+     "musts": {
+      "blue": {
+       "text": "not listed",
+       "pass": true
+      },
+      "auto": {
+       "text": "fail: no public autonomy SDK; piloted with assistance",
+       "pass": false
+      },
+      "payload": {
+       "text": "surveying payload only",
+       "pass": true
+      }
+     },
+     "values": {
+      "cost": {
+       "grade": "estimate",
+       "src": "quote-required; not priced"
+      },
+      "time": {
+       "v": 9,
+       "grade": "vendor",
+       "src": "9:10 with the Rev 6 lidar, standard battery"
+      },
+      "versatility": {
+       "v": 9,
+       "grade": "judgment",
+       "why": "Caged, collision tolerant, built for confined interiors."
+      },
+      "maturity": {
+       "v": 2,
+       "grade": "judgment",
+       "why": "No autonomy SDK."
+      }
+     },
+     "scores": null
+    },
+    {
+     "id": "astro",
+     "label": "Freefly Astro Max",
+     "products": [
+      {
+       "id": "freefly-astro-max",
+       "label": "Freefly Systems Astro Max",
+       "status": "candidate"
+      }
+     ],
+     "feasible": true,
+     "musts": {
+      "blue": {
+       "text": "Astro Max Blue variant (Hovermap Cortex 4.0.2 notes)",
+       "pass": true
+      },
+      "auto": {
+       "text": "PX4/Auterion, MAVLink; Hovermap for GNSS-denied",
+       "pass": true
+      },
+      "payload": {
+       "text": "3.0 kg",
+       "pass": true
+      }
+     },
+     "values": {
+      "cost": {
+       "v": 22995.0,
+       "lo": 20695.5,
+       "hi": 25294.5,
+       "grade": "list",
+       "src": "Freefly Systems Astro Max $22,995 (list)"
+      },
+      "time": {
+       "v": 30,
+       "lo": 24,
+       "hi": 35,
+       "grade": "derived",
+       "src": "39 min empty, no payload curve published; ~30 min at 2.1 kg is our scaling"
+      },
+      "versatility": {
+       "v": 4,
+       "grade": "judgment",
+       "why": "1.41 m prop diameter: needs a wide berth around the object."
+      },
+      "maturity": {
+       "v": 7,
+       "grade": "judgment",
+       "why": "Open PX4 stack; Emesent ships Hovermap autonomy on it."
+      }
+     },
+     "scores": {
+      "cost": 10.0,
+      "time": 7.8947,
+      "versatility": 4.0,
+      "maturity": 7.0
+     }
+    }
+   ],
+   "results": {
+    "brief": {
+     "totals": {
+      "spirit": 8.703,
+      "astro": 9.064
+     },
+     "rank": [
+      "astro",
+      "spirit"
+     ],
+     "winner": "astro",
+     "agrees": false,
+     "sensitivity": [
+      {
+       "criterion": "cost",
+       "weight": 25.0,
+       "holds_from": 18.03,
+       "below_wins": "spirit",
+       "holds_to": null,
+       "above_wins": null
+      },
+      {
+       "criterion": "time",
+       "weight": 20.0,
+       "holds_from": 0.0,
+       "below_wins": null,
+       "holds_to": 27.73,
+       "above_wins": "spirit"
+      },
+      {
+       "criterion": "versatility",
+       "weight": 0.0,
+       "holds_from": 0.0,
+       "below_wins": null,
+       "holds_to": 4.07,
+       "above_wins": "spirit"
+      },
+      {
+       "criterion": "maturity",
+       "weight": 0.0,
+       "holds_from": 0.0,
+       "below_wins": null,
+       "holds_to": null,
+       "above_wins": null
+      }
+     ],
+     "uncertainty": {
+      "robust": false,
+      "flips_to": "spirit",
+      "margin": 3.068
+     },
+     "evidence_share": 0.613
+    },
+    "customer": {
+     "totals": {
+      "spirit": 7.538,
+      "astro": 6.676
+     },
+     "rank": [
+      "spirit",
+      "astro"
+     ],
+     "winner": "spirit",
+     "agrees": true,
+     "sensitivity": [
+      {
+       "criterion": "cost",
+       "weight": 15.0,
+       "holds_from": 0.0,
+       "below_wins": null,
+       "holds_to": 38.99,
+       "above_wins": "astro"
+      },
+      {
+       "criterion": "time",
+       "weight": 10.0,
+       "holds_from": 0.0,
+       "below_wins": null,
+       "holds_to": null,
+       "above_wins": null
+      },
+      {
+       "criterion": "versatility",
+       "weight": 25.0,
+       "holds_from": 10.99,
+       "below_wins": "astro",
+       "holds_to": null,
+       "above_wins": null
+      },
+      {
+       "criterion": "maturity",
+       "weight": 15.0,
+       "holds_from": 0.0,
+       "below_wins": null,
+       "holds_to": 43.01,
+       "above_wins": "astro"
+      }
+     ],
+     "uncertainty": {
+      "robust": false,
+      "flips_to": "astro",
+      "margin": 0.301
+     },
+     "evidence_share": 0.0
+    }
+   }
+  },
+  {
+   "id": "drone-sensor",
+   "title": "Which 3D sensor on the drone?",
+   "question": "Photoneo MotionCam-3D M, M+ or L (standoff 0.65, 0.90, 1.25 m)?",
+   "decision": "Drone platform thread 12/17 (MotionCam-3D L)",
+   "case": "787 slab x in [-0.5, 0.5], drone tethered at the time, total station + ICP poses. On the 787 slab the onboard nav camera lands 0.7 to 2.9 pp below total stations (drone-platform README: registration table 70.5 vs 71.2 %; mission table 69.9 vs 72.8 %).",
+   "pick": "l",
+   "note": "agents/research/drone-platform/README.md, sensor table. The slab is a slice of the stress case; captures scale with area, so mission time is the deciding number for one 32 min sortie (D39). Both M+ and L fit the slab; on the whole drone share the M+'s 17 % longer mission is the risk, and the time weight counts it only in proportion. The matrix prefers M+ for its accuracy (1.59 vs 2.55 mm RMS): worth re-testing on the full drone share.",
+   "criteria": [
+    {
+     "id": "coverage",
+     "label": "3 mm coverage",
+     "unit": "%",
+     "better": "higher",
+     "help": "Share of the object's surface with a measured point within 3 mm (the challenge's coverage score). Each trade says which case or share it is measured on."
+    },
+    {
+     "id": "cost",
+     "label": "Hardware cost",
+     "unit": "USD",
+     "better": "lower",
+     "help": "Purchase price of the hardware this alternative adds, from the catalogue or BOM line (point price; the range is its uncertainty)."
+    },
+    {
+     "id": "time",
+     "label": "Time",
+     "unit": "min",
+     "better": "lower",
+     "help": "Scan time or mission time for the job, as measured or derived; each trade says which."
+    },
+    {
+     "id": "quality",
+     "label": "Point accuracy",
+     "unit": "mm RMS",
+     "better": "lower",
+     "help": "RMS distance of the points to the true surface (the Judge's output-quality figure)."
+    }
+   ],
+   "musts": [
+    {
+     "id": "sortie",
+     "label": "Finishes the slab inside one 32 min sortie including return (D39, D37)",
+     "law": false,
+     "src": "D37 (law: return home budgeted); D39 is a preference (drone battery sets the stop point)"
+    }
+   ],
+   "alts": [
+    {
+     "id": "m",
+     "label": "MotionCam-3D M (0.65 m)",
+     "products": [],
+     "feasible": false,
+     "musts": {
+      "sortie": {
+       "text": "fail: 58.5 min mission",
+       "pass": false
+      }
+     },
+     "values": {
+      "coverage": {
+       "v": 75.4,
+       "grade": "measured",
+       "src": "sensor table: 1,427 captures, 75.4 % (TS + ICP)"
+      },
+      "cost": {
+       "v": 16000,
+       "lo": 13000,
+       "hi": 19000,
+       "grade": "estimate",
+       "src": "Not priced in the catalogue; family price below the M+ ($17.6k)"
+      },
+      "time": {
+       "v": 58.5,
+       "grade": "measured",
+       "src": "sensor table: 58.5 min"
+      },
+      "quality": {
+       "v": 0.56,
+       "grade": "measured",
+       "src": "sensor table: RMS 0.56 mm"
+      }
+     },
+     "scores": null
+    },
+    {
+     "id": "mplus",
+     "label": "MotionCam-3D M+ (0.90 m)",
+     "products": [
+      {
+       "id": "photoneo-motioncam3d-m-plus",
+       "label": "Photoneo (Zebra Technologies) MotionCam-3D M+",
+       "status": "candidate"
+      }
+     ],
+     "feasible": true,
+     "musts": {
+      "sortie": {
+       "text": "30.7 min",
+       "pass": true
+      }
+     },
+     "values": {
+      "coverage": {
+       "v": 72.6,
+       "grade": "measured",
+       "src": "sensor table: 647 captures, 72.6 % (TS + ICP)"
+      },
+      "cost": {
+       "v": 17566.5,
+       "lo": 16730.0,
+       "hi": 17566.5,
+       "grade": "list",
+       "src": "Photoneo (Zebra Technologies) MotionCam-3D M+ $17,566 (distributor)"
+      },
+      "time": {
+       "v": 30.7,
+       "grade": "measured",
+       "src": "sensor table: 30.7 min"
+      },
+      "quality": {
+       "v": 1.59,
+       "grade": "measured",
+       "src": "sensor table: RMS 1.59 mm"
+      }
+     },
+     "scores": {
+      "coverage": 9.8374,
+      "cost": 10.0,
+      "time": 8.5342,
+      "quality": 10.0
+     }
+    },
+    {
+     "id": "l",
+     "label": "MotionCam-3D L (1.25 m)",
+     "products": [
+      {
+       "id": "photoneo-motioncam3d-l",
+       "label": "Photoneo (Zebra Technologies) MotionCam-3D L",
+       "status": "selected"
+      }
+     ],
+     "feasible": true,
+     "musts": {
+      "sortie": {
+       "text": "26.2 min",
+       "pass": true
+      }
+     },
+     "values": {
+      "coverage": {
+       "v": 73.8,
+       "grade": "measured",
+       "src": "sensor table: 499 captures, 73.8 % (TS + ICP)"
+      },
+      "cost": {
+       "v": 18847.5,
+       "lo": 16020.38,
+       "hi": 21674.62,
+       "grade": "list",
+       "src": "Photoneo (Zebra Technologies) MotionCam-3D L $18,848 (distributor)"
+      },
+      "time": {
+       "v": 26.2,
+       "grade": "measured",
+       "src": "sensor table: 26.2 min"
+      },
+      "quality": {
+       "v": 2.55,
+       "grade": "measured",
+       "src": "sensor table: RMS 2.55 mm"
+      }
+     },
+     "scores": {
+      "coverage": 10.0,
+      "cost": 9.3203,
+      "time": 10.0,
+      "quality": 6.2353
+     }
+    }
+   ],
+   "results": {
+    "brief": {
+     "totals": {
+      "mplus": 9.598,
+      "l": 9.357
+     },
+     "rank": [
+      "mplus",
+      "l"
+     ],
+     "winner": "mplus",
+     "agrees": false,
+     "sensitivity": [
+      {
+       "criterion": "coverage",
+       "weight": 30.0,
+       "holds_from": 0.0,
+       "below_wins": null,
+       "holds_to": 155.74,
+       "above_wins": "l"
+      },
+      {
+       "criterion": "cost",
+       "weight": 25.0,
+       "holds_from": 0.0,
+       "below_wins": null,
+       "holds_to": null,
+       "above_wins": null
+      },
+      {
+       "criterion": "time",
+       "weight": 20.0,
+       "holds_from": 0.0,
+       "below_wins": null,
+       "holds_to": 33.95,
+       "above_wins": "l"
+      },
+      {
+       "criterion": "quality",
+       "weight": 10.0,
+       "holds_from": 4.57,
+       "below_wins": "l",
+       "holds_to": null,
+       "above_wins": null
+      }
+     ],
+     "uncertainty": {
+      "robust": false,
+      "flips_to": "l",
+      "margin": 0.218
+     },
+     "evidence_share": 1.0
+    },
+    "customer": {
+     "totals": {
+      "mplus": 9.688,
+      "l": 9.203
+     },
+     "rank": [
+      "mplus",
+      "l"
+     ],
+     "winner": "mplus",
+     "agrees": false,
+     "sensitivity": [
+      {
+       "criterion": "coverage",
+       "weight": 25.0,
+       "holds_from": 0.0,
+       "below_wins": null,
+       "holds_to": 204.09,
+       "above_wins": "l"
+      },
+      {
+       "criterion": "cost",
+       "weight": 15.0,
+       "holds_from": 0.0,
+       "below_wins": null,
+       "holds_to": null,
+       "above_wins": null
+      },
+      {
+       "criterion": "time",
+       "weight": 10.0,
+       "holds_from": 0.0,
+       "below_wins": null,
+       "holds_to": 29.87,
+       "above_wins": "l"
+      },
+      {
+       "criterion": "quality",
+       "weight": 10.0,
+       "holds_from": 2.27,
+       "below_wins": "l",
+       "holds_to": null,
+       "above_wins": null
+      }
+     ],
+     "uncertainty": {
+      "robust": true,
+      "flips_to": null,
+      "margin": null
+     },
+     "evidence_share": 1.0
+    }
+   }
+  }
+ ]
+}

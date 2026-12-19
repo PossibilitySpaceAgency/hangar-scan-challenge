@@ -1,0 +1,32 @@
+# Pass-1 camera set "best8_corners" (config/layouts/recommended.installation.json) on top of the site fit-out.
+# Base for the early research assemblies (underscore = base for `extends`).
+schema = "hsc.assembly/1"
+extends = "_site-base"
+id = "_cameras-best8"
+title = "Site fit-out with best8 corner cameras (base)"
+stage = "research"
+date = "2026-12-17"
+installation = "config/layouts/recommended.installation.json"
+
+[[group]]
+id = "discovery"
+title = "Discovery cameras"
+
+# --- Discovery cameras (pass 1 layout: 8 corners, config/layouts/recommended.installation.json)
+
+[[line]]
+group = "discovery"
+item = "Fixed area camera, 41 MP"
+ref = "axis-q1809-le"
+qty = 8
+role = "search"
+vehicle = "cam-*"
+justification = "Eight fixed 41 MP cameras watch the whole search volume, so the system finds the unknown object and carves its envelope before any mobile sensor moves. Mobile scanning then plans from that envelope instead of searching 80 x 72 x 24 m. A cheaper 8-12 MP camera triples the ground sample distance at 60 m and leaves the envelope too loose to plan close-range passes."
+
+[[line]]
+group = "discovery"
+item = "Camera pole/rail mount"
+ref = "axis-t91b47-pole-mount"
+qty = 8
+note = "Clamps to catwalk guardrail posts; rail diameter must be measured (fits 50-150 mm)."
+

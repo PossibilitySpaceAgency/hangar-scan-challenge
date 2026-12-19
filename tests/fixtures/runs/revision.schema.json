@@ -1,0 +1,75 @@
+{
+  "type": "object",
+  "properties": {
+    "schema": {
+      "const": "hsc.revision/1"
+    },
+    "revision_id": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "inputs": {
+      "type": "object",
+      "properties": {
+        "map": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "installation": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "catalog": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "stage_config": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "method": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "seed": {
+          "type": "integer"
+        },
+        "spacing_mm": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "downsample": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "pipeline": {
+          "type": "string",
+          "minLength": 1
+        },
+        "code": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "map",
+        "installation",
+        "catalog",
+        "stage_config",
+        "method",
+        "seed",
+        "spacing_mm",
+        "downsample",
+        "pipeline",
+        "code"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "required": [
+    "schema",
+    "revision_id",
+    "inputs"
+  ],
+  "additionalProperties": false
+}

@@ -1,0 +1,18 @@
+{
+  "name": "hangar-scan-worker",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "check": "tsc --noEmit",
+    "dev": "wrangler dev",
+    "deploy": "wrangler deploy --var DEPLOYED_AT:$(date +%s)"
+  },
+  "dependencies": {
+    "@cloudflare/containers": "^0.3.7"
+  },
+  "devDependencies": {
+    "@cloudflare/workers-types": "^5.20261216.1",
+    "typescript": "^5.9.0",
+    "wrangler": "^4.175.0"
+  }
+}

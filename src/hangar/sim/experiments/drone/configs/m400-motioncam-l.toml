@@ -1,0 +1,16 @@
+# One drone, as the drone-platform thread recommends it (draft until Corey's midnight gate).
+# Load with hangar.sim.experiments.drone.load_config("m400-motioncam-l"); a fleet sim makes one
+# DroneSim per robot from it (override `id` and `dock_m` per robot). Every value's source and
+# confidence: agents/research/drone-platform/README.md § Sim parameter audit.
+id = "drone-1"
+airframe = "dji-matrice-400"      # catalog id; Sim profile M400
+scanner = "l"                     # SCANNERS key: m | mplus | l (MotionCam-3D)
+navcam = true                     # onboard Lucid TRT245S resecting on wall targets (1 sensor)
+trackers = "high"                 # total stations: none | low (6 m catwalk) | high (12 m catwalk)
+power = "battery"                 # battery (one pack per scan, no dock, D38) | battery-dock | tether
+swap_s = 0.0                      # no swap: the planner fits the job into one pack
+endurance_s = 2400.0              # 40 min derived for ~3.2 kg payload
+dock_m = [36.0, -32.0, 0.0]       # home pad, SE corner (D37)
+rth_z_m = 18.5                    # default transit / return-home height under the crane girders; the planner raises it over tall regions
+role = "overhead"                 # planner role: overhead | all
+target_spacing_m = 0.65           # planner target spacing for this scanner

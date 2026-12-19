@@ -1,0 +1,514 @@
+{
+ "schema": "hsc.stations/1",
+ "name": "fixed-tls-12",
+ "stations": [
+  {
+   "id": "low-0",
+   "product": "leica-rtc700",
+   "position_m": [
+    -39.3,
+    0,
+    1.2
+   ],
+   "mount": "upright",
+   "yaw_deg": 0,
+   "support": "floor bollard under the 6 m catwalk"
+  },
+  {
+   "id": "low-1",
+   "product": "leica-rtc700",
+   "position_m": [
+    39.3,
+    0,
+    1.2
+   ],
+   "mount": "upright",
+   "yaw_deg": 0,
+   "support": "floor bollard under the 6 m catwalk"
+  },
+  {
+   "id": "low-2",
+   "product": "leica-rtc700",
+   "position_m": [
+    0,
+    -35.3,
+    1.2
+   ],
+   "mount": "upright",
+   "yaw_deg": 0,
+   "support": "floor bollard under the 6 m catwalk"
+  },
+  {
+   "id": "low-3",
+   "product": "leica-rtc700",
+   "position_m": [
+    0,
+    35.3,
+    1.2
+   ],
+   "mount": "upright",
+   "yaw_deg": 0,
+   "support": "floor bollard under the 6 m catwalk"
+  },
+  {
+   "id": "cat12-0",
+   "product": "leica-rtc700",
+   "position_m": [
+    -39.2,
+    -35.2,
+    13.6
+   ],
+   "mount": "upright",
+   "yaw_deg": 0,
+   "support": "tripod on the 12 m catwalk deck, corner"
+  },
+  {
+   "id": "cat12-1",
+   "product": "leica-rtc700",
+   "position_m": [
+    39.2,
+    -35.2,
+    13.6
+   ],
+   "mount": "upright",
+   "yaw_deg": 0,
+   "support": "tripod on the 12 m catwalk deck, corner"
+  },
+  {
+   "id": "cat12-2",
+   "product": "leica-rtc700",
+   "position_m": [
+    -39.2,
+    35.2,
+    13.6
+   ],
+   "mount": "upright",
+   "yaw_deg": 0,
+   "support": "tripod on the 12 m catwalk deck, corner"
+  },
+  {
+   "id": "cat12-3",
+   "product": "leica-rtc700",
+   "position_m": [
+    39.2,
+    35.2,
+    13.6
+   ],
+   "mount": "upright",
+   "yaw_deg": 0,
+   "support": "tripod on the 12 m catwalk deck, corner"
+  },
+  {
+   "id": "roof-0",
+   "product": "leica-rtc700",
+   "position_m": [
+    -20,
+    -18,
+    24.0
+   ],
+   "mount": "inverted",
+   "yaw_deg": 0,
+   "support": "roof drop, inverted, above the crane envelope"
+  },
+  {
+   "id": "roof-1",
+   "product": "leica-rtc700",
+   "position_m": [
+    20,
+    -18,
+    24.0
+   ],
+   "mount": "inverted",
+   "yaw_deg": 0,
+   "support": "roof drop, inverted, above the crane envelope"
+  },
+  {
+   "id": "roof-2",
+   "product": "leica-rtc700",
+   "position_m": [
+    -20,
+    18,
+    24.0
+   ],
+   "mount": "inverted",
+   "yaw_deg": 0,
+   "support": "roof drop, inverted, above the crane envelope"
+  },
+  {
+   "id": "roof-3",
+   "product": "leica-rtc700",
+   "position_m": [
+    20,
+    18,
+    24.0
+   ],
+   "mount": "inverted",
+   "yaw_deg": 0,
+   "support": "roof drop, inverted, above the crane envelope"
+  }
+ ],
+ "targets_m": [
+  [
+   -30.0,
+   -36.0,
+   2.5
+  ],
+  [
+   -30.0,
+   36.0,
+   2.5
+  ],
+  [
+   -15.0,
+   -36.0,
+   2.5
+  ],
+  [
+   -15.0,
+   36.0,
+   2.5
+  ],
+  [
+   0.0,
+   -36.0,
+   2.5
+  ],
+  [
+   0.0,
+   36.0,
+   2.5
+  ],
+  [
+   15.0,
+   -36.0,
+   2.5
+  ],
+  [
+   15.0,
+   36.0,
+   2.5
+  ],
+  [
+   30.0,
+   -36.0,
+   2.5
+  ],
+  [
+   30.0,
+   36.0,
+   2.5
+  ],
+  [
+   -40.0,
+   -24.0,
+   2.5
+  ],
+  [
+   40.0,
+   -24.0,
+   2.5
+  ],
+  [
+   -40.0,
+   -8.0,
+   2.5
+  ],
+  [
+   40.0,
+   -8.0,
+   2.5
+  ],
+  [
+   -40.0,
+   8.0,
+   2.5
+  ],
+  [
+   40.0,
+   8.0,
+   2.5
+  ],
+  [
+   -40.0,
+   24.0,
+   2.5
+  ],
+  [
+   40.0,
+   24.0,
+   2.5
+  ],
+  [
+   -30.0,
+   -36.0,
+   9.0
+  ],
+  [
+   -30.0,
+   36.0,
+   9.0
+  ],
+  [
+   -15.0,
+   -36.0,
+   9.0
+  ],
+  [
+   -15.0,
+   36.0,
+   9.0
+  ],
+  [
+   0.0,
+   -36.0,
+   9.0
+  ],
+  [
+   0.0,
+   36.0,
+   9.0
+  ],
+  [
+   15.0,
+   -36.0,
+   9.0
+  ],
+  [
+   15.0,
+   36.0,
+   9.0
+  ],
+  [
+   30.0,
+   -36.0,
+   9.0
+  ],
+  [
+   30.0,
+   36.0,
+   9.0
+  ],
+  [
+   -40.0,
+   -24.0,
+   9.0
+  ],
+  [
+   40.0,
+   -24.0,
+   9.0
+  ],
+  [
+   -40.0,
+   -8.0,
+   9.0
+  ],
+  [
+   40.0,
+   -8.0,
+   9.0
+  ],
+  [
+   -40.0,
+   8.0,
+   9.0
+  ],
+  [
+   40.0,
+   8.0,
+   9.0
+  ],
+  [
+   -40.0,
+   24.0,
+   9.0
+  ],
+  [
+   40.0,
+   24.0,
+   9.0
+  ],
+  [
+   -30.0,
+   -36.0,
+   15.5
+  ],
+  [
+   -30.0,
+   36.0,
+   15.5
+  ],
+  [
+   -15.0,
+   -36.0,
+   15.5
+  ],
+  [
+   -15.0,
+   36.0,
+   15.5
+  ],
+  [
+   0.0,
+   -36.0,
+   15.5
+  ],
+  [
+   0.0,
+   36.0,
+   15.5
+  ],
+  [
+   15.0,
+   -36.0,
+   15.5
+  ],
+  [
+   15.0,
+   36.0,
+   15.5
+  ],
+  [
+   30.0,
+   -36.0,
+   15.5
+  ],
+  [
+   30.0,
+   36.0,
+   15.5
+  ],
+  [
+   -40.0,
+   -24.0,
+   15.5
+  ],
+  [
+   40.0,
+   -24.0,
+   15.5
+  ],
+  [
+   -40.0,
+   -8.0,
+   15.5
+  ],
+  [
+   40.0,
+   -8.0,
+   15.5
+  ],
+  [
+   -40.0,
+   8.0,
+   15.5
+  ],
+  [
+   40.0,
+   8.0,
+   15.5
+  ],
+  [
+   -40.0,
+   24.0,
+   15.5
+  ],
+  [
+   40.0,
+   24.0,
+   15.5
+  ],
+  [
+   -30.0,
+   -36.0,
+   21.5
+  ],
+  [
+   -30.0,
+   36.0,
+   21.5
+  ],
+  [
+   -15.0,
+   -36.0,
+   21.5
+  ],
+  [
+   -15.0,
+   36.0,
+   21.5
+  ],
+  [
+   0.0,
+   -36.0,
+   21.5
+  ],
+  [
+   0.0,
+   36.0,
+   21.5
+  ],
+  [
+   15.0,
+   -36.0,
+   21.5
+  ],
+  [
+   15.0,
+   36.0,
+   21.5
+  ],
+  [
+   30.0,
+   -36.0,
+   21.5
+  ],
+  [
+   30.0,
+   36.0,
+   21.5
+  ],
+  [
+   -40.0,
+   -24.0,
+   21.5
+  ],
+  [
+   40.0,
+   -24.0,
+   21.5
+  ],
+  [
+   -40.0,
+   -8.0,
+   21.5
+  ],
+  [
+   40.0,
+   -8.0,
+   21.5
+  ],
+  [
+   -40.0,
+   8.0,
+   21.5
+  ],
+  [
+   40.0,
+   8.0,
+   21.5
+  ],
+  [
+   -40.0,
+   24.0,
+   21.5
+  ],
+  [
+   40.0,
+   24.0,
+   21.5
+  ]
+ ],
+ "survey_sigma_m": 0.001,
+ "notes": "Fallback fixed-TLS layout v1 (F1, 2026-12-17). 12 Leica RTC700 + the 8 pass-1 cameras = 20 sensors (Rule 4). Targets: 72 printed planar targets on the inner wall faces, surveyed once by total station; 1 mm per axis is an assumption. Stations stay within 0.8 m of a wall or on the roof so no fixed station can stand where an object may be placed."
+}

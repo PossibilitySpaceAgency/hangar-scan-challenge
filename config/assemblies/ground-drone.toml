@@ -1,0 +1,223 @@
+# Submission candidate: one Spot + RIEGL VZ-600i and two Ascent Spirits + MotionCam-3D L on the
+# multiview8c03 fixed cameras. Picks: agents/research/ground-platform/recommendation.md, agents/research/fleet/.
+# Regenerate with `python tools/bom.py ground-drone`.
+schema = "hsc.assembly/1"
+extends = "_site-base"
+id = "ground-drone"
+title = "Spot + VZ-600i and two Ascent Spirits on surveyed wall targets"
+stage = "submission"
+date = "2026-12-18"
+installation = "config/layouts/multiview8c03.installation.json"
+writeup_file = "config/writeup.toml"
+summary = "Eight fixed cameras (multiview8c03) find the object and carve its envelope. One Spot with a RIEGL VZ-600i scans windows near the envelope from the floor: undersides, sides and low surfaces. Two Ascent Spirit drones with Photoneo MotionCam-3D L scanners cover only what the ground plan leaves, mostly up-facing and high surfaces. Every vehicle registers to the surveyed wall targets (the drones resect on them with their own navigation cameras), so all clouds share one world frame. No total station, tether or drone dock (D34, D33, D38)."
+
+assumptions = [
+  "Prices marked estimate are engineer estimates or the nearest public reference: RIEGL VZ-600i (no public price; Hong Kong government ceiling), Ascent Spirit (quote-only), Spot Dock (quote-only), Spirit batteries and rotor guards, the Edmund lens (search snippet).",
+  "Spot's $74,500 is the 2020 launch list price; current pricing is by quote.",
+  "Two Spirits: the project lead asked for '2+'; the fleet sims show a second Spirit pays on tall objects (guyed mast 74.6 -> 76.2 % at 3 mm) and adds nothing on compact ones. Three fit the 20-sensor limit (each Spirit carries three counted sensors: scanner, nav camera, obstacle lidar).",
+  "VZ-600i windowed scan times are a model derived from the datasheet (agents/research/hw-scanner-window.md), not a measurement.",
+]
+
+[[group]]
+id = "discovery"
+title = "Discovery cameras (multiview8c03)"
+
+[[group]]
+id = "ground"
+title = "Ground robot: Spot + RIEGL VZ-600i"
+
+[[group]]
+id = "air"
+title = "Drones: 2 x Ascent Spirit + MotionCam-3D L"
+
+[[group]]
+id = "network"
+title = "Vehicle network"
+
+# --- Discovery: 4 low 41 MP Axis + 4 roof 24.5 MP Lucid (config/layouts/multiview8c03.installation.json)
+
+[[line]]
+group = "discovery"
+item = "Fixed area camera, 41 MP (low ring)"
+ref = "axis-q1809-le"
+qty = 4
+role = "search"
+vehicle = "low-*"
+justification = "Four low 41 MP cameras see the object's sides and underside silhouettes from the floor corners; with the roof ring they carve the envelope that both vehicles plan from. A cheaper 8-12 MP camera triples the ground sample distance at 60 m and leaves the envelope too loose to plan close passes."
+
+[[line]]
+group = "discovery"
+item = "Camera pole/rail mount"
+ref = "axis-t91b47-pole-mount"
+qty = 4
+vehicle = "low-*"
+
+[[line]]
+group = "discovery"
+item = "Fixed area camera, 24.5 MP IP67 (roof ring)"
+ref = "lucid-trt245s-mc"
+qty = 4
+role = "search"
+vehicle = "roof-*"
+justification = "Roof cameras look down on the top surfaces the low ring cannot see, which tightens the envelope from above. The Triton IP67 body with an 8 mm lens was the best-scoring roof option in the multiview8c03 layout study."
+
+[[line]]
+group = "discovery"
+item = "8 mm UAV-series lens"
+make = "Edmund Optics"
+model = "#22-834 8 mm UAV series fixed focal length lens"
+qty = 4
+vehicle = "roof-*"
+price = { point_usd = 1030, low_usd = 950, high_usd = 1150, basis = "estimate", src = "https://www.edmundoptics.co.uk/p/8mm-focal-length-uav-series-fixed-focal-length-lens/55985/", note = "Snippet USD 1,030; UK store GBP 716 ex VAT. Confirm on the US store." }
+
+[[line]]
+group = "discovery"
+item = "IP67 lens tube and cable set"
+make = "LUCID Vision Labs"
+model = "IPTC-D590L815 lens tube + IP67 M12/M8 cables"
+qty = 4
+vehicle = "roof-*"
+price = { point_usd = 260, low_usd = 180, high_usd = 400, basis = "estimate", src = "https://thinklucid.com/product/ip67-lens-tube/", note = "Lens tube about USD 110; IP67 cable pair unpriced, estimated." }
+
+# --- Ground: Spot + VZ-600i (D32; agents/research/ground-platform/recommendation.md)
+
+[[line]]
+group = "ground"
+item = "Ground robot"
+ref = "boston-dynamics-spot"
+qty = 1
+role = "carrier"
+vehicle = "ground-1"
+justification = "Spot carries the scanner at about 1 m under wings and fuselage, where the drone never flies (D27 split). On the 787 it matched the wheeled 1.6 m post (76 vs 77 % of ground-owned area at 3 mm, 100 % at 100 mm) in 27 vs 34 min, and it climbs stairs, 300 mm steps and 30 degree ramps on real sites. Trimble sells a turnkey TLS-on-Spot kit. Study: agents/research/ground-platform/recommendation.md"
+
+[[line]]
+group = "ground"
+item = "Ground scanner"
+ref = "riegl-vz-600i"
+qty = 1
+role = "measure"
+vehicle = "ground-1"
+price = { point_usd = 111000, low_usd = 90000, high_usd = 150000, basis = "estimate", src = "https://citf.cic.hk/Product_Photo/files/PA_Technologies/PA24-047%20upload.pdf", note = "Quote-required; HK government ceiling as the only reference (hardware thread)." }
+justification = "The only TLS found with an open API for windowed scans (RIEGL ROS 2 driver scan_pattern). Inside the 32 min drone sortie that ends the job, Spot fits 9 windowed stops instead of 3 full X9 domes: 68.6 vs 30.9 % of the ground-owned 787 surface at 3 mm and 99.4 vs 79.4 % at 100 mm (agents/research/ground-platform/recommendation.md). About $60k more than the X9 for more than twice the 3 mm coverage of the area only the ground robot can see. Under 6.5 kg, inside Spot's 20 kg payload."
+
+[[line]]
+group = "ground"
+item = "Ground onboard computer"
+ref = "nvidia-jetson-agx-orin-64gb-devkit"
+qty = 1
+vehicle = "ground-1"
+note = "Keep unless the picked robot ships with enough onboard compute."
+
+[[line]]
+group = "ground"
+item = "Ground dock/charger"
+ref = "boston-dynamics-spot-dock"
+qty = 1
+vehicle = "ground-1"
+price = { point_usd = 25000, low_usd = 15000, high_usd = 40000, basis = "estimate", src = "https://bostondynamics.com/products/spot/", note = "Quote only; same estimate as ground-legged-tls." }
+justification = "Autonomous charge and data offload between missions: 50 min to 80 %. The 787 ground job is 27 min with windowed scans, about 100 min with full-dome scans, so it needs one Dock cycle in the full-dome case."
+
+# --- Air: two Ascent Spirits (project lead 12/17 20:07 PT "2+ ascent spirits"; agents/research/fleet/)
+
+[[line]]
+group = "air"
+item = "Drone airframe (x2)"
+ref = "ascent-spirit"
+qty = 2
+role = "carrier"
+vehicle = "drone-1, drone-2"
+justification = "Project lead 12/17 20:07 PT: \"2+ ascent spirits then (quantity calculated against the 787)\". Blue UAS cleared (GMR has Navy contracts); small coaxial (0.65 m span) with guarded rotors, so a bump is not catastrophic; MAVLink takes the nav camera's position. Two: on the guyed mast one Spirit's pack flies 502 of 653 planned captures and two finish the plan in 23 min (74.6 -> 76.2 % at 3 mm); on compact objects one suffices (fleet sims, agents/research/fleet/). Three fit the 20-sensor limit (three counted sensors per Spirit). Flies only above the object and only the ground robot's residual (D33)."
+
+[[line]]
+group = "air"
+item = "Drone 3D sensor (x2)"
+ref = "photoneo-motioncam3d-l"
+qty = 2
+role = "measure"
+vehicle = "drone-1, drone-2"
+justification = "Active structured light works on plain matte skin, where photogrammetry fails. Fixed to the body 45 deg down (no gimbal; the drone yaws to aim): on the concave machine 42.2 % of the drone's share at 3 mm vs 42.3 % for an M400 with a gimbal; 45 deg balances tops against tall sides. 1.25 m standoff gives clearance."
+
+[[line]]
+group = "air"
+item = "Spirit flight battery pairs + charger (x2)"
+make = "Ascent AeroSystems"
+model = "Spirit flight battery (2 per flight) and charger"
+qty = 2
+vehicle = "drone-1, drone-2"
+price = { point_usd = 2500, low_usd = 1500, high_usd = 4000, basis = "estimate", src = "https://www.unmannedsystemstechnology.com/wp-content/uploads/2022/04/2025_Spirit_CompatibilitySpecs.pdf", note = "Quote-only; engineer estimate per drone. Charge time unpublished (catalog gap, Rule 3)." }
+justification = "No dock (D38). One battery pair per drone per scan: survey, captures and the flight home to the SE corner fit 80 % of ~38 min. Recharged between scans."
+
+[[line]]
+group = "air"
+item = "Rotor guard (custom, x2)"
+make = "custom"
+model = "Coaxial rotor guard ring, carbon/aluminium"
+qty = 2
+vehicle = "drone-1, drone-2"
+price = { point_usd = 1500, low_usd = 800, high_usd = 3000, basis = "estimate", src = "https://www.unmannedsystemstechnology.com/wp-content/uploads/2022/04/2025_Spirit_CompatibilitySpecs.pdf", note = "No vendor guard; fabricated part, ~0.3 kg in the payload budget." }
+justification = "Project lead 12/17 20:02 PT: \"a few smaller drones, with protected rotors, where crashes aren't catastrophic\"."
+
+[[line]]
+group = "air"
+item = "Landing gear and scanner mount (custom, x2)"
+make = "custom"
+model = "Four carbon legs at +/-30 and +/-150 deg from the scanner axis, feet between the MotionCam windows, with the 45 deg bottom quick-connect bracket"
+qty = 2
+vehicle = "drone-1, drone-2"
+price = { point_usd = 600, low_usd = 300, high_usd = 1200, basis = "estimate", src = "https://www.unmannedsystemstechnology.com/wp-content/uploads/2022/04/2025_Spirit_CompatibilitySpecs.pdf", note = "Fabricated part; engineer estimate for carbon tube legs, printed feet and an aluminium bracket." }
+justification = "Project lead 12/18 15:17 PT: \"Could redesign custom feet that fit between sensor lenses\". With the 628 mm MotionCam-3D L fixed 45 deg down, legs at +/-45 deg cross the edges of its view from both windows; at +/-30 and +/-150 deg no leg is in view at 45 or 60 deg and none touches the bar (numeric check in the UI model, ui/src/viewport/models/spirit.js)."
+
+[[line]]
+group = "air"
+item = "Drone navigation camera (x2)"
+ref = "lucid-trt245s-mc"
+qty = 2
+role = "localize"
+vehicle = "drone-1, drone-2"
+justification = "Resects on the surveyed wall targets at every hover and feeds the autopilot over MAVLink: level with two total stations on both feature-rich objects and within 2.9 points on the smooth 787 slab, for one sensor and no tracking instrument (D34, D35)."
+
+[[line]]
+group = "air"
+item = "Drone obstacle lidar (x2)"
+ref = "lightware-sf45b"
+qty = 2
+role = "avoid"
+vehicle = "drone-1, drone-2"
+note = "D30 brake-and-hold sensing; the Spirit lists none. One plane only, thin-wire detection unverified; the envelope keep-out stays the primary protection."
+
+[[line]]
+group = "air"
+item = "Navigation camera lens (x2)"
+make = "Edmund Optics"
+model = "#22-834 8 mm UAV series fixed focal length lens"
+qty = 2
+vehicle = "drone-1, drone-2"
+price = { point_usd = 1030, low_usd = 950, high_usd = 1150, basis = "estimate", src = "https://www.edmundoptics.co.uk/p/8mm-focal-length-uav-series-fixed-focal-length-lens/55985/", note = "Same lens as the roof ring." }
+
+[[line]]
+group = "air"
+item = "Drone companion computer (x2)"
+ref = "nvidia-jetson-agx-orin-64gb-devkit"
+qty = 2
+vehicle = "drone-1, drone-2"
+note = "Capture trigger, nav-camera resection, MAVLink position feed, time sync. An Orin NX module (~0.2 kg) is the flight build; the devkit price is the conservative line."
+
+# --- Network and safety
+
+[[line]]
+group = "network"
+item = "Mesh radio (base + one per vehicle)"
+ref = "doodle-labs-mini-oem-2450"
+qty = 4
+
+[[line]]
+group = "safety"
+item = "Li-ion charging cabinet"
+ref = "justrite-li-ion-charging-cabinet"
+qty = 1
+
+[[line]]
+group = "safety"
+item = "Fire extinguisher, lithium"
+ref = "avd-6l-extinguisher"
+qty = 2

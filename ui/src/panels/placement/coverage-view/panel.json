@@ -1,0 +1,1 @@
+{"id":"placement.coverage-view","title":"Coverage view","stage":"Placement","sub_stage":"view","slot":"controls","order":20,"status":"fixed","expanded":true,"tooltip":"How coverage cells are drawn: colour, thresholds and slice. Display only; nothing here changes the coverage."}

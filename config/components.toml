@@ -1,0 +1,1418 @@
+# Hardware catalogue: support components (mounts, compute, network, power, docks, batteries,
+# fiducials, structures, safety, calibration, software, services). Hand-maintained source of truth.
+# Schema and grades: config/README.md (§ Component entry). Validate before committing a change.
+# Researched 2026-12-17 by parallel research passes, merged by the hardware lead.
+# Prices are screening estimates from public pages, not quotes; re-check before the BOM freezes.
+
+schema = "gmr-catalogue-v1"
+
+# =============================================================================
+# Section: drones, drone scanners, docks (research pass 2026-12-17)
+# =============================================================================
+
+[[component]]
+id = "dji-tb100-bs100"
+make = "DJI"
+model = "TB100 Intelligent Flight Battery + BS100 Battery Station"
+kind = "battery"
+status = "candidate"
+why = "Matrice 400 power: 977 Wh per flight, 45 min 0-100% at 220 V; BS100 charges three TB100 at once."
+product_url = "https://advexure.com/collections/dji-matrice-400/products/dji-matrice-400-series-tb100-intelligent-flight-battery"
+datasheet = { url = "https://enterprise.dji.com/matrice-400/specs", title = "DJI Matrice 400 specs (battery and BS100 sections)", version = "web", retrieved = "2026-12-17" }
+notes = """
+TB100: 20,254 mAh, 48.23 V, 977 Wh, 4.72 kg, 13S Li-ion, 400 cycles, 4C discharge, 2C max charge, charge 5-45 C.
+BS100: 11.8 kg, 605 x 410 x 250 mm; charges 3 x TB100 + 2 x WB37. 220 V: 45 min fast / 110 min silent; 110 V: 70 min fast.
+Not hot-swappable (single battery): each swap is a landing and power cycle. Manual swap by a person or a robot arm (4.7 kg pack).
+Derived: with 45 min charge and about 40 min flight, 2 batteries per aircraft keep it flying with short gaps; 3 give margin.
+"""
+
+battery_wh = { v = 977, grade = "vendor", src = "https://enterprise.dji.com/matrice-400/specs" }
+mass_kg = { v = 4.72, grade = "vendor", src = "https://enterprise.dji.com/matrice-400/specs", cond = "+/-0.02 kg" }
+charge_h = { v = 0.75, grade = "vendor", src = "https://enterprise.dji.com/matrice-400/specs", cond = "0-100% on BS100, 220 V fast mode; 70 min 110 V" }
+
+[component.price]
+point_usd = 1750
+basis = "distributor"
+src = "https://advexure.com/collections/dji-matrice-400/products/dji-matrice-400-series-tb100-intelligent-flight-battery"
+date = "2026-12-17"
+note = "One TB100 at Advexure. BS100 is in the M400 bundle (dji-matrice-400 price); standalone BS100 price not captured."
+
+[[component]]
+id = "dji-dock-3"
+make = "DJI"
+model = "Dock 3"
+kind = "dock"
+status = "candidate"
+why = "Autonomous land-and-charge box for Matrice 4D/4TD: 15-95% in 27 min, no human battery swaps. Indoor (GNSS-free) docking unverified."
+product_url = "https://enterprise.dji.com/dock-3/specs"
+datasheet = { url = "https://enterprise.dji.com/dock-3/specs", title = "DJI Dock 3 specs (web)", version = "web", retrieved = "2026-12-17" }
+notes = """
+Cover open 1760 x 745 x 485 mm; closed 640 x 745 x 770 mm. 55 kg without aircraft. 100-240 V AC, 800 W max. IP56, -30 to 50 C.
+Charging 27 min, 15% to 95%, 25 C.
+Open question: Dock 3 is designed for RTK-surveyed outdoor sites with FlightHub 2. Indoor precision landing without GNSS is not documented.
+"""
+
+charge_h = { v = 0.45, grade = "vendor", src = "https://enterprise.dji.com/dock-3/specs", cond = "15-95% at 25 C (27 min)" }
+mass_kg = { v = 55, grade = "vendor", src = "https://enterprise.dji.com/dock-3/specs", cond = "without aircraft" }
+power_w = { v = 800, grade = "vendor", src = "https://enterprise.dji.com/dock-3/specs", cond = "max input" }
+ip_rating = { v = "IP56", grade = "vendor", src = "https://enterprise.dji.com/dock-3/specs" }
+compat_aircraft = { v = "Matrice 4D / 4TD only; not Matrice 400", grade = "third-party", src = "https://www.thedroneu.com/blog/drone-in-the-box-systems/" }
+
+[component.price]
+point_usd = 14890
+low_usd = 14890
+high_usd = 15890
+basis = "distributor"
+src = "https://www.bhphotovideo.com/c/product/1904320-REG/dji_cp_en_00000590_01_dock_3.html"
+date = "2026-12-17"
+note = "B&H holiday price $14,890 (regular $15,890). Dock only; Matrice 4D/4TD aircraft and battery extra."
+
+[[component]]
+id = "flyability-elios-3-tpu"
+make = "Flyability"
+model = "Elios 3 Tether Power Unit"
+kind = "power"
+status = "candidate"
+why = "Turns the Elios 3 from a 9-13 min aircraft into an unlimited-endurance one on a 50 m tether; backup battery for safe landing. Makes a continuous lidar-SLAM pass practical."
+product_url = "https://mfe-is.com/product/elios-3-tether-power-unit/"
+datasheet = { url = "https://mfe-is.com/wp-content/uploads/2026/11/flyability-elios-3-power-configurations.pdf", title = "Flyability Elios 3 power configurations (distributor-hosted)", version = "undated", retrieved = "2026-12-17" }
+notes = """
+Tether 50 m, 50 kg (110 lb) tensile. Ground unit 11.5 kg; total system 20 kg. Input 100-120 or 220-240 V AC. Quick-swap air unit, tension-decoupling swivel, integrated backup battery (DroneLife 2025-09-03).
+Compatible with existing Elios 3 payloads (vendor claim). Flight time 'unlimited' in all payload rows of the power-configurations table.
+Geometry: a 68 x 60 m aircraft needs the ground unit moved (or several stations) because 50 m of slack tether must also clear the airframe; the tether can snag on wingtips, engines and landing gear. A ground robot carrying the TPU is a creative option.
+"""
+
+tether_length_m = { v = 50, grade = "vendor", src = "https://mfe-is.com/wp-content/uploads/2026/11/flyability-elios-3-power-configurations.pdf" }
+mass_kg = { v = 11.5, grade = "vendor", src = "https://mfe-is.com/wp-content/uploads/2026/11/flyability-elios-3-power-configurations.pdf", cond = "ground unit; 20 kg total system" }
+
+[component.price]
+basis = "quote-required"
+src = "https://mfe-is.com/product/elios-3-tether-power-unit/"
+date = "2026-12-17"
+note = "No public price found."
+
+[[component]]
+id = "elistair-ligh-t-4"
+make = "Elistair"
+model = "LIGH-T 4 tethered station"
+kind = "power"
+status = "candidate"
+why = "70 m micro-tether power plus Ethernet for DJI M30/M350-class drones: endurance limited only by the airframe. Too little power for a Matrice 400 (about 1.1 kW hover, derived)."
+product_url = "https://elistair.com/solutions/tethering-station-ligh-t/"
+datasheet = { url = "https://elistair.com/solutions/tethering-station-ligh-t/", title = "Elistair LIGH-T compact tethered drone station (web)", version = "web", retrieved = "2026-12-17" }
+notes = """
+Compatible drones listed by Elistair: DJI Matrice 30, Matrice 350, SkyDrone7, AES heavy-lift, AtlasPRO; Adorama lists M300/M200/Inspire 2. Matrice 400 not listed.
+Power: Elistair page 'up to 1800 W peak', drones up to 1500 W continuous; Advexure: max continuous 900 W at 120 V AC, peaks 1200 W for 10 s and 1500 W for 3 s. Input >= 3 kW at 120 V or 4 kW at 230 V.
+Tether 70 m (operating 30-70 m), 1.12 kg; air module 700 g; station 20 kg; Ethernet 80-200 Mb/s; IP54; -10 to 40 C.
+The air module + hanging tether eat into an M350's 2.7 kg payload together with Hovermap ST-X (1.57 kg): 0.7 + 1.57 = 2.27 kg before tether weight (derived) - marginal.
+Adorama listing is discontinued; price quote-only.
+"""
+
+tether_length_m = { v = 70, grade = "vendor", src = "https://elistair.com/solutions/tethering-station-ligh-t/" }
+power_continuous_w = { v = 900, grade = "third-party", src = "https://advexure.com/products/elistair-ligh-t-4-tethering-station", cond = "at 120 V AC; Elistair page says drones up to 1500 W" }
+mass_kg = { v = 20, grade = "vendor", src = "https://elistair.com/solutions/tethering-station-ligh-t/", cond = "station" }
+ip_rating = { v = "IP54", grade = "vendor", src = "https://elistair.com/solutions/tethering-station-ligh-t/" }
+
+[component.price]
+basis = "quote-required"
+src = "https://elistair.com/solutions/tethering-station-ligh-t/"
+date = "2026-12-17"
+note = "Elistair: contact sales. Adorama listing no longer available."
+
+[[component]]
+id = "freefly-sl8-air"
+make = "Freefly Systems"
+model = "SL8-Air battery + SL8 Fast Charger"
+kind = "battery"
+status = "candidate"
+why = "Astro Max power: two 157 Wh packs per flight, 90 min charge on a 200 W single-bay charger, so endurance planning needs many packs and chargers."
+product_url = "https://advexure.com/collections/freefly-astro/products/freefly-astro-sl8-air-battery"
+datasheet = { url = "https://docs.freeflysystems.com/ecosystem/power/superlight-batteries/charging", title = "Freefly SuperLight batteries: charging", version = "web", retrieved = "2026-12-17" }
+notes = """
+SL8-Air: 6S 21.6 V, 7.3 Ah, 157 Wh, 1.02-1.035 kg, Li-ion 21700, CAN smart BMS, 500+ cycles, 'up to 37 minutes per pair on Astro'.
+SL8 Fast Charger: 200 W, one battery at a time, about 90 min from empty ($225). USB-C 100 W PD path about 2.5 h.
+Derived: to sustain continuous flight with ~30 min sorties and 90 min charging, one Astro needs about 4 pairs and 6-8 chargers.
+"""
+
+battery_wh = { v = 157, grade = "vendor", src = "https://freeflysystems.com/astro/specs" }
+mass_kg = { v = 1.035, grade = "vendor", src = "https://freeflysystems.com/astro/specs" }
+charge_h = { v = 1.5, grade = "vendor", src = "https://docs.freeflysystems.com/ecosystem/power/superlight-batteries/charging", cond = "SL8 Fast Charger from empty; firmware estimate conservative" }
+
+[component.price]
+point_usd = 695
+basis = "distributor"
+src = "https://advexure.com/collections/freefly-astro/products/freefly-astro-sl8-air-battery"
+date = "2026-12-17"
+note = "Per battery, backordered. SL8 Fast Charger $225 list (store.freeflysystems.com/products/sl8-fast-charger)."
+
+# =============================================================================
+# Section: ground mobile platforms (research pass 2026-12-17)
+# =============================================================================
+
+[[component]]
+id = "boston-dynamics-spot-dock"
+make = "Boston Dynamics"
+model = "Spot Dock"
+kind = "dock"
+status = "selected"
+why = "Autonomous charge-and-launch point for Spot; 50 min to 80 %; data offload over GbE per Trimble's integration description"
+product_url = "https://bostondynamics.com/products/spot/"
+datasheet = { url = "https://bostondynamics.com/wp-content/uploads/2020/10/spot-specifications.pdf", title = "Spot specifications", version = "Rev: 11/10/2026", retrieved = "2026-12-17" }
+notes = """
+The spec page block with 'Length 1140 mm' and '22.9 kg' sits beside the Spot Dock heading but is not explicitly labelled as the dock; the existing boston-dynamics-spot entry also reads 22.9 kg as the dock. Treat as vendor-grade until confirmed.
+Input 90-277 VAC; output 58 V at 12 A. Charge 50 min to 80 %, 2 h to 100 % at 25 C; 2.5 h / 3.5 h at 35 C. Dock operating range 0-35 C.
+Endurance consequence: Spot 90 min average + 50 min to 80 % gives about 59 % steady-state duty per robot (72 min run per 50 min charge; derived, see ground-notes.md). Gigabit data offload while docked is from Trimble's press text (https://constructible.trimble.com/in-the-news/advancing-construction-robotics-turnkey-solution-from-trimble-and-boston-dynamics-now-available-3).
+"""
+
+mass_kg = { v = 22.9, grade = "vendor", src = "https://bostondynamics.com/wp-content/uploads/2020/10/spot-specifications.pdf", cond = "block not explicitly labelled as dock" }
+charge_h = { v = 0.83, grade = "spec", src = "https://bostondynamics.com/wp-content/uploads/2020/10/spot-specifications.pdf", cond = "50 min to 80 % at 25 C; 2 h to 100 %" }
+power_w = { v = 696, grade = "derived", src = "58 V x 12 A output (spec page)" }
+
+[component.price]
+basis = "quote-required"
+src = "https://bostondynamics.com/products/spot/"
+date = "2026-12-17"
+note = "Not priced publicly."
+
+[[component]]
+id = "leica-rtc360-spot-kit"
+make = "Leica Geosystems"
+model = "RTC360 accessory kit for Boston Dynamics Spot (UAX Connect)"
+kind = "mount"
+status = "candidate"
+why = "Vendor-supported way to put a TLS on Spot with remotely triggered stop-and-scan missions and VIS pre-registration"
+product_url = "https://dr.leica-geosystems.com/products/laser-scanners/scanners/leica-rtc360/leica-rtc360-boston-dynamics-spot"
+notes = """
+Kit contents (vendor page): UAX Connect software, camera protection bar, mounting accessories, cables, transport case. Spot sold separately by BD.
+Missions follow programmed paths; each scan is triggered remotely. RTC360 VIS gives in-field pre-registration.
+Gaps: kit mass, scanner height above floor on Spot, whether the RTC 2026 series (leica-rtc700/500/300) has an equivalent kit, API access for our own planner (vs Leica/BD apps). RTC360 itself is 'rejected' in sensors.toml as superseded; this kit matters only if a successor kit exists or a used RTC360 is the budget choice.
+Height consequence: scanner centre sits roughly at Spot body height plus the kit (not published) - about 1 m would be an assumption, so not entered.
+"""
+
+[component.price]
+basis = "quote-required"
+src = "https://dr.leica-geosystems.com/products/laser-scanners/scanners/leica-rtc360/leica-rtc360-boston-dynamics-spot"
+date = "2026-12-17"
+note = "Through Leica distribution channels; no price published."
+
+[[component]]
+id = "trimble-x7-spot-fieldlink"
+make = "Trimble"
+model = "X7 + Spot integration with Trimble FieldLink"
+kind = "software"
+status = "candidate"
+why = "Only turnkey TLS-on-Spot product that ties scans to a project coordinate system and controls robotic total stations from the same app"
+product_url = "https://constructible.trimble.com/in-the-news/advancing-construction-robotics-turnkey-solution-from-trimble-and-boston-dynamics-now-available-3"
+notes = """
+Operator teaches a route in FieldLink; Spot repeats it, stopping at stations for X7 scans; scans are registered on the tablet in real time in the project coordinate system. FieldLink also runs Trimble robotic total stations and GNSS - the RTS path is the interesting part indoors (robot-borne prism tracked by an RTS ties every station to one world frame).
+Trimble described itself as BD's exclusive construction integration partner (2021 release). No specs, mass or price published. X7 scanner is not in sensors.toml (add via the TLS thread if pursued).
+Risk: closed workflow; our own planner would need FieldLink/X7 SDK access (not researched).
+"""
+
+[component.price]
+basis = "quote-required"
+src = "https://constructible.trimble.com/in-the-news/advancing-construction-robotics-turnkey-solution-from-trimble-and-boston-dynamics-now-available-3"
+date = "2026-12-17"
+note = "Sold through Trimble distribution partners; no price published."
+
+# =============================================================================
+# Section: support components (research pass 2026-12-17)
+# =============================================================================
+
+[[component]]
+id = "nvidia-jetson-agx-orin-64gb-devkit"
+make = "NVIDIA"
+model = "Jetson AGX Orin 64GB Developer Kit (945-13730-0050-000)"
+kind = "compute"
+status = "selected"
+why = "On-robot edge compute for the legged/wheeled robot: perception, SLAM, sensor logging."
+product_url = "https://www.newegg.com/nvidia-jetson-agx-orin-developer-kit-64gb-256-bit-lpddr5-204-8gb-s/p/N82E16813190036"
+notes = "Dev kit, not a rugged module; carrier/enclosure needed for robot integration. Launched at $1,999 (Newegg historic search listing); Dec 2026 street price is ~70% higher. SparkFun DEV-22099 lists $3,499 with conflicting stock status."
+compat = { power_in = "DC barrel / USB-C PD per dev kit", ethernet = "10GbE" }
+power_w = { v = 60, grade = "third-party", src = "https://www.sparkfun.com/nvidia-jetson-agx-orin-64gb-developer-kit.html", cond = "max power mode; 15 W min" }
+[component.price]
+point_usd = 3399
+low_usd = 3399
+high_usd = 3499
+basis = "distributor"
+unit = "each"
+src = "https://www.newegg.com/nvidia-jetson-agx-orin-developer-kit-64gb-256-bit-lpddr5-204-8gb-s/p/N82E16813190036"
+date = "2026-12-17"
+note = "Newegg (sold by Newegg) $3,399, limit 1 per customer (page copy 2026-12-16). High = SparkFun $3,499."
+
+[[component]]
+id = "nvidia-jetson-agx-thor-devkit"
+make = "NVIDIA"
+model = "Jetson AGX Thor Developer Kit"
+kind = "compute"
+status = "candidate"
+why = "Higher-end on-robot compute if large models or many camera streams run on the robot."
+product_url = "https://marketplace.nvidia.com/en-us/enterprise/robotics-edge/jetson-thor-developer-kit/"
+notes = "NVIDIA marketplace showed out of stock (page copy 2026-10-24) and points to Amazon/Arrow/Seeed/RS. Launch price was $3,499 (Aug 2025, per hackster.io headline, page not opened); now $5.3-5.5k. Premium over Orin is only justified if on-robot inference load exceeds Orin; default to Orin."
+power_w = { v = 130, grade = "vendor", src = "https://marketplace.nvidia.com/en-us/enterprise/robotics-edge/jetson-thor-developer-kit/", cond = "40-130 W configurable" }
+[component.price]
+point_usd = 5499
+low_usd = 5282
+high_usd = 5499
+basis = "list"
+unit = "each"
+src = "https://marketplace.nvidia.com/en-us/enterprise/robotics-edge/jetson-thor-developer-kit/"
+date = "2026-12-17"
+note = "NVIDIA list $5,499 (out of stock). Low = Newegg 945-14070-0080-000 at $5,282 (page copy 2026-12-17)."
+
+[[component]]
+id = "neousys-nuvo-9160gc"
+make = "Neousys Technology"
+model = "Nuvo-9160GC (Intel 12/13th gen, one 130 W RTX GPU)"
+kind = "compute"
+status = "candidate"
+why = "Rugged wide-temperature GPU box for a ground-station or robot-mounted reconstruction node running on 8-48 VDC."
+product_url = "https://www.neousys-tech.com/en/product/product-lines/edge-ai-gpu-computing/nuvo-9160gc-intel-12th-gpu-computing-platform"
+datasheet = { url = "https://coastipc.com/media/productattach/n/u/nuvo-9160gc_user_manual_090624.pdf", title = "Nuvo-9160GC user manual", retrieved = "2026-12-17" }
+notes = "Base price excludes CPU options, RAM, SSD and GPU (GPU max 188 x 131 mm, dual slot, 130 W). Input 8-48 VDC; 24-48 V needed above 180 W. -25 to 60 C with 35 W CPU + 130 W GPU. Coast IPC warns prices may change due to memory and storage costs."
+gaps = ["configured price"]
+compat = { power_in = "8-48 VDC terminal block", gpu = "PCIe x16 Gen3, <=130 W, <=188 mm" }
+mass_kg = { v = 3.89, grade = "third-party", src = "https://coastipc.com/nuvo-9160gc-rugged-ai-platform-supporting-nvdia-rtx-gpu-up-to-130w", cond = "datasheet table, without GPU; FAQ says ~4.4 kg" }
+[component.price]
+point_usd = 1880
+low_usd = 1880
+high_usd = 5000
+basis = "distributor"
+unit = "each"
+src = "https://coastipc.com/nuvo-9160gc-rugged-ai-platform-supporting-nvdia-rtx-gpu-up-to-130w"
+date = "2026-12-17"
+note = "Coast IPC base $1,880 (barebone). High is an assumption: CPU, 64 GB RAM, SSD and a 130 W RTX card plausibly add $2-3k; not priced on a configurator."
+
+[[component]]
+id = "dell-pro-max-t2-rtx-pro-6000"
+make = "Dell"
+model = "Pro Max Tower T2 with NVIDIA RTX PRO 6000 Blackwell 96 GB"
+kind = "compute"
+status = "selected"
+why = "Off-board reconstruction workstation: registration, meshing, Gaussian splats/NeRF on 96 GB VRAM."
+product_url = "https://wccftech.com/dell-pro-max-tower-t2-rtx-pro-6000-configuration-price/"
+notes = "A whole Dell workstation with the GPU cost less (Dell list $13,702, Oct 2026) than the bare GPU at Newegg ($16.7-17.5k). Buy the GPU inside a system. Premium justification: 96 GB VRAM lets a 787-scale point cloud / splat train in one card; a 32 GB card would force tiling. Dell configurator not opened directly (third-party report of Dell price)."
+gaps = ["power_w"]
+[component.price]
+point_usd = 13702
+low_usd = 12332
+high_usd = 20298
+basis = "list"
+unit = "each"
+src = "https://wccftech.com/dell-pro-max-tower-t2-rtx-pro-6000-configuration-price/"
+date = "2026-12-17"
+note = "Dell list $13,702 reported 2026-10-29; low = with Dell 10% coupon $12,331.80. High = monitors.com Core Ultra 9 285/96 GB config $20,297.95."
+
+[[component]]
+id = "nvidia-rtx-pro-6000-blackwell-card"
+make = "NVIDIA"
+model = "RTX PRO 6000 Blackwell Workstation Edition 96 GB (bare card)"
+kind = "compute"
+status = "rejected"
+why = "Reference price for the bare card; rejected in favour of buying it inside a workstation."
+product_url = "https://www.newegg.com/p/N82E16888892012"
+notes = "Price nearly doubled from ~$8.5k launch (2025) to $16-17.5k in late 2026 (memory shortage). Use dell-pro-max-t2-rtx-pro-6000."
+power_w = { v = 600, grade = "assumption", src = "NVIDIA lists 600 W board power for the Workstation Edition; not re-opened this session" }
+[component.price]
+point_usd = 16699
+low_usd = 16699
+high_usd = 17500
+basis = "distributor"
+unit = "each"
+src = "https://www.newegg.com/p/N82E16888892012"
+date = "2026-12-17"
+note = "Newegg-shipped listing $16,699 + $19.99 shipping; Eluktronics listing $17,499.99 (page copy 2026-12-17)."
+
+[[component]]
+id = "synology-rs2423rpplus"
+make = "Synology"
+model = "RackStation RS2423RP+ (12-bay 2U, redundant PSU, diskless)"
+kind = "compute"
+status = "selected"
+why = "Raw-data store for scans, images and logs; redundant PSU; 10GbE to the workstation."
+product_url = "https://www.newegg.com/p/N82E16822108827"
+notes = "Adorama lists it as no longer available; Synology now lists RS2423RP+II, check successor. Diskless; see seagate-exos-x24-24tb."
+[component.price]
+point_usd = 2600
+low_usd = 2471
+high_usd = 2625
+basis = "distributor"
+unit = "each"
+src = "https://www.newegg.com/p/N82E16822108827"
+date = "2026-12-17"
+note = "Newegg $2,599.99; other sellers on the page $2,471.22-2,625.31."
+
+[[component]]
+id = "seagate-exos-x24-24tb"
+make = "Seagate"
+model = "Exos X24 24 TB SATA (ST24000NM002H)"
+kind = "compute"
+status = "selected"
+why = "NAS drives; 8 drives in RAID6 give ~144 TB usable for repeated full-hangar captures."
+product_url = "https://www.newegg.com/seagate-exos-x24-st24000nm002h-24tb-enterprise-nas-hard-drives-7200-rpm/p/N82E16822185105"
+notes = "HDD prices are ~3x their 2024 level. A $1,220 price on the page may belong to a WD Red Pro 24TB ad; unclear."
+[component.price]
+point_usd = 1700
+low_usd = 1220
+high_usd = 1705
+basis = "distributor"
+unit = "each"
+src = "https://www.newegg.com/seagate-exos-x24-st24000nm002h-24tb-enterprise-nas-hard-drives-7200-rpm/p/N82E16822185105"
+date = "2026-12-17"
+note = "Marketplace seller TechnoDealsUSA $1,700 + $5 shipping. Low $1,220 is an unattributed price on the same page."
+
+[[component]]
+id = "ubiquiti-usw-pro-max-24-poe"
+make = "Ubiquiti"
+model = "UniFi USW-Pro-Max-24-PoE (400 W)"
+kind = "network"
+status = "selected"
+why = "Core PoE switch in the ground-station rack: powers cameras and APs, 10G uplinks to compute."
+product_url = "https://store.ui.com/us/en/products/usw-pro-max-24-poe"
+notes = "Predecessor USW-Pro-24-PoE ($699) sold out Dec 4. No IEEE 1588 transparent clock advertised: PTP crosses it as ordinary traffic, adding queueing jitter. Use for power and bulk data; use a PTP-aware switch for the camera time-sync segment if sub-100 us sync is needed."
+power_w = { v = 400, grade = "vendor", src = "https://store.ui.com/us/en/products/usw-pro-max-24-poe", cond = "total PoE budget, from product name" }
+[component.price]
+point_usd = 799
+low_usd = 699
+high_usd = 880
+basis = "list"
+unit = "each"
+src = "https://store.ui.com/us/en/products/usw-pro-max-24-poe"
+date = "2026-12-17"
+note = "UI store $799; page also shows $880 surcharge-included. Low = sold-out USW-Pro-24-PoE $699."
+
+[[component]]
+id = "cisco-ie3300-8u2x"
+make = "Cisco"
+model = "Catalyst IE3300 Rugged IE-3300-8U2X-A"
+kind = "network"
+status = "candidate"
+why = "Rugged DIN-rail PoE++ switch with IEEE 1588v2 for a catwalk node that time-syncs and powers cameras."
+product_url = "https://www.cdw.com/product/cisco-catalyst-ie3300-rugged-series-switch-10-ports-managed/6438967"
+datasheet = { url = "https://www.cisco.com/c/en/us/products/collateral/switches/catalyst-ie3300-rugged-series/catalyst-ie3300-rugged-series-ds.html", title = "Cisco Catalyst IE3300 Rugged Series Data Sheet", retrieved = "2026-12-17" }
+notes = "8 x GE 4PPoE + 2 x 10G SFP+. 10G-uplink models support PTPv2 Default Profile only; datasheet does not say transparent vs boundary clock. -40 to +70 C vented. Premium (12x a UniFi switch) only justified if hardware PTP at the camera edge is required; Moxa is cheaper."
+compat = { mount = "DIN rail", poe = "802.3bt Type 3", ptp = "IEEE 1588v2 Default Profile" }
+power_w = { v = 480, grade = "vendor", src = "https://www.cisco.com/c/en/us/products/collateral/switches/catalyst-ie3300-rugged-series/catalyst-ie3300-rugged-series-ds.html", cond = "PoE budget incl. expansion module" }
+[component.price]
+point_usd = 10058
+low_usd = 10058
+high_usd = 14133
+basis = "distributor"
+unit = "each"
+src = "https://www.cdw.com/product/cisco-catalyst-ie3300-rugged-series-switch-10-ports-managed/6438967"
+date = "2026-12-17"
+note = "CDW advertised $10,057.99, struck-through $14,132.96. Needs a 54 VDC supply (not priced)."
+
+[[component]]
+id = "moxa-eds-g512e-8poe-4gsfp"
+make = "Moxa"
+model = "EDS-G512E-8PoE-4GSFP"
+kind = "network"
+status = "candidate"
+why = "Cheaper industrial managed PoE+ switch for a catwalk or roof node."
+product_url = "https://uk.rs-online.com/web/p/network-switches/0100987"
+notes = "8 PoE+ ports at up to 36 W each, 4 SFP. PTP support not confirmed on the page."
+gaps = ["ptp support", "total PoE budget"]
+[component.price]
+point_usd = 2833
+low_usd = 2833
+high_usd = 3400
+basis = "distributor"
+unit = "each"
+src = "https://uk.rs-online.com/web/p/network-switches/0100987"
+date = "2026-12-17"
+note = "RS UK GBP 2,130.11 ex VAT x 1.33 assumed rate. High adds 20% for US channel uncertainty (assumption)."
+
+[[component]]
+id = "ubiquiti-u6-enterprise"
+make = "Ubiquiti"
+model = "UniFi U6 Enterprise (Wi-Fi 6E)"
+kind = "network"
+status = "candidate"
+why = "Ceiling/catwalk Wi-Fi 6E AP for robot and drone telemetry; 6 GHz gives clean channels."
+product_url = "https://store.ui.com/us/en/products/u6-enterprise"
+notes = "Arm mount accessory $29. 6 GHz availability is country-limited. Power draw not on the page (PoE+ adapter 30 W sold as accessory)."
+gaps = ["power_w"]
+[component.price]
+point_usd = 279
+low_usd = 279
+high_usd = 307
+basis = "list"
+unit = "each"
+src = "https://store.ui.com/us/en/products/u6-enterprise"
+date = "2026-12-17"
+note = "UI store $279; $307 surcharge-included."
+
+[[component]]
+id = "ubiquiti-u7-pro-outdoor"
+make = "Ubiquiti"
+model = "UniFi U7 Pro Outdoor (Wi-Fi 7, IP67)"
+kind = "network"
+status = "selected"
+why = "Directional-capable Wi-Fi 7 AP for catwalk mounting; IP67 tolerates hangar dust and wash-down."
+product_url = "https://store.ui.com/us/en/products/u7-pro-outdoor-us"
+notes = "Same price as U6 Enterprise; prefer it for catwalk-mounted APs pointed down into the bay."
+gaps = ["power_w"]
+[component.price]
+point_usd = 279
+low_usd = 279
+high_usd = 307
+basis = "list"
+unit = "each"
+src = "https://store.ui.com/us/en/products/u7-pro-outdoor-us"
+date = "2026-12-17"
+note = "UI store $279; $307 surcharge-included (page copy 2026-10-26)."
+
+[[component]]
+id = "doodle-labs-mini-oem-2450"
+make = "Doodle Labs"
+model = "Mesh Rider Mini OEM RM-2450-12M3 (2.4 GHz)"
+kind = "network"
+status = "selected"
+why = "Drone/robot mesh radio that keeps a link behind the aircraft fuselage where Wi-Fi APs are shadowed."
+product_url = "https://www.digikey.ca/en/products/detail/doodle-labs/RM-2450-12M3/19249238"
+notes = "30 dBm, up to 90 Mbps, 5 V. 0 stock, 6-week lead. Need one per vehicle plus one at the ground station. Indoors, 30 dBm in a steel box causes heavy multipath; MIMO helps. Check licence/power limits."
+[component.price]
+point_usd = 1742
+low_usd = 1742
+high_usd = 2000
+basis = "distributor"
+unit = "each"
+src = "https://www.digikey.ca/en/products/detail/doodle-labs/RM-2450-12M3/19249238"
+date = "2026-12-17"
+note = "DigiKey CA CAD 2,419.11 qty 1 x 0.72 assumed rate. High allows for antennas/cables (assumption)."
+
+[[component]]
+id = "silvus-streamcaster-4200"
+make = "Silvus Technologies"
+model = "StreamCaster 4200 (SC4200EP)"
+kind = "network"
+status = "candidate"
+why = "Premium MANET radio alternative to Doodle Labs if mesh links fail behind the airframe."
+product_url = "https://silvustechnologies.com/products/streamcaster-4200-enhanced-plus/"
+notes = "2x2 MIMO, IP68, 10 W, 300 MHz-6 GHz, up to 100 Mbps. Quote only (ADS Inc form). Defence-oriented; likely overkill indoors."
+[component.price]
+basis = "quote-required"
+unit = "each"
+src = "https://equipment.adsinc.com/silvus-technologies-:-streamcaster-4200/ecomm-product-detail/419854/"
+date = "2026-12-17"
+note = "No public price."
+
+[[component]]
+id = "cat6a-futp-outdoor-1000ft"
+make = "Nassau National Cable"
+model = "Shielded Cat6A F/UTP direct-burial, 23 AWG, 1000 ft"
+kind = "cable"
+status = "selected"
+why = "Camera and AP drops from the rack to catwalk and roof positions."
+product_url = "https://nassaunationalcable.com/products/shielded-cat6a-direct-burial-ethernet-cable-1000ft"
+notes = "Inside a building, US NEC 800.48 limits unlisted outside-plant (PE-jacket) cable to 15 m from the entrance; indoor runs need CMR/CMP-rated Cat6A. Price CMR at similar $/m; this line is the requested outdoor-rated reference. 100 m channel limit: far-corner catwalk runs can exceed it (see notes file)."
+[component.price]
+point_usd = 2.10
+low_usd = 2.10
+high_usd = 3.00
+basis = "distributor"
+unit = "per m"
+src = "https://nassaunationalcable.com/products/shielded-cat6a-direct-burial-ethernet-cable-1000ft"
+date = "2026-12-17"
+note = "$639 per 1000 ft (304.8 m) = $2.10/m. High allows for plenum rating and connectors (assumption)."
+
+[[component]]
+id = "ubiquiti-fc-sm-100"
+make = "Ubiquiti"
+model = "OS1 Simplex LC UPC Fiber Patch Cable FC-SM-100 (30.5 m)"
+kind = "cable"
+status = "candidate"
+why = "Fibre uplinks from the rack to catwalk switch nodes beyond the 100 m copper limit."
+product_url = "https://store.ui.com/us/en/category/all-accessory-tech/products/fc-sm"
+notes = "Simplex: need two per bidi-less link, or use BiDi SFPs. 61 m and 91.5 m lengths exist; their prices were not shown. Not armoured; route in tray."
+gaps = ["price of 61 m and 91.5 m lengths"]
+[component.price]
+point_usd = 59
+low_usd = 59
+high_usd = 59
+basis = "list"
+unit = "each"
+src = "https://store.ui.com/us/en/category/all-accessory-tech/products/fc-sm"
+date = "2026-12-17"
+note = "UI store $59 for 30.5 m (100 ft)."
+
+[[component]]
+id = "intel-i210-t1"
+make = "Intel"
+model = "Ethernet Server Adapter I210-T1"
+kind = "network"
+status = "candidate"
+why = "Cheap NIC with IEEE 1588 hardware timestamping to run linuxptp as the hangar's free-running grandmaster."
+product_url = "https://www.bhphotovideo.com/c/product/1032241-REG/intel_i210t1_i210_t1_ethernet_server.html"
+notes = "GNSS does not reach inside a closed steel hangar, so a GNSS-disciplined grandmaster gives no absolute-time benefit. A free-running grandmaster on the ground-station PC is enough for relative sensor sync; buy a commercial grandmaster only if auditable holdover is needed."
+[component.price]
+point_usd = 55
+low_usd = 55
+high_usd = 55
+basis = "distributor"
+unit = "each"
+src = "https://www.bhphotovideo.com/c/product/1032241-REG/intel_i210t1_i210_t1_ethernet_server.html"
+date = "2026-12-17"
+note = "B&H $55.20."
+
+[[component]]
+id = "meinberg-microsync"
+make = "Meinberg"
+model = "microSync PTP grandmaster"
+kind = "localization"
+status = "candidate"
+why = "Commercial PTP grandmaster with oscillator holdover, if the free-running PC grandmaster proves too noisy."
+product_url = "https://www.meinbergglobal.com/english/products/microsync.htm"
+notes = "Needs a roof GNSS antenna for absolute time; the hangar is a closed steel box. TimeMachines TM2000B (connection.com) also 'call for price'. Microchip TimeProvider 4100 is a telecom-grade unit, overkill."
+[component.price]
+basis = "quote-required"
+unit = "each"
+src = "https://www.meinbergglobal.com/english/products/microsync.htm"
+date = "2026-12-17"
+note = "No public price for Meinberg or TimeMachines."
+
+[[component]]
+id = "apc-smt3000rm2uc"
+make = "APC (Schneider Electric)"
+model = "Smart-UPS SMT3000RM2UC 3000 VA / 2700 W 2U"
+kind = "power"
+status = "selected"
+why = "Rides the rack (switches, NAS, workstation) through facility power blips during a scan."
+product_url = "https://www.officedepot.com/a/products/8110676/APC-Smart-UPS-8-Outlet-Rackmount"
+notes = "120 V. Runtime at 2 kW load is minutes; enough for clean shutdown, not to keep scanning."
+power_w = { v = 2700, grade = "third-party", src = "https://www.officedepot.com/a/products/8110676/APC-Smart-UPS-8-Outlet-Rackmount", cond = "rated output" }
+[component.price]
+point_usd = 2383
+low_usd = 2383
+high_usd = 2383
+basis = "distributor"
+unit = "each"
+src = "https://www.officedepot.com/a/products/8110676/APC-Smart-UPS-8-Outlet-Rackmount"
+date = "2026-12-17"
+note = "Office Depot $2,382.99."
+
+[[component]]
+id = "ubiquiti-u-poe-plus-plus"
+make = "Ubiquiti"
+model = "PoE++ Adapter 60 W (U-PoE++)"
+kind = "power"
+status = "candidate"
+why = "Powers a single PoE++ camera or AP where no PoE switch port reaches, e.g. a tripod node."
+product_url = "https://store.ui.com/us/en/products/u-poe-plus-plus"
+notes = "48 V, 1.25 A."
+power_w = { v = 60, grade = "vendor", src = "https://store.ui.com/us/en/products/u-poe-plus-plus" }
+[component.price]
+point_usd = 29
+low_usd = 29
+high_usd = 29
+basis = "list"
+unit = "each"
+src = "https://store.ui.com/us/en/products/u-poe-plus-plus"
+date = "2026-12-17"
+note = "UI store $29."
+
+[[component]]
+id = "ecoflow-delta-pro-3"
+make = "EcoFlow"
+model = "DELTA Pro 3 (4096 Wh LFP)"
+kind = "power"
+status = "candidate"
+why = "Portable power for a remote tripod/scanner station or drone charging where no outlet exists."
+product_url = "https://rei.com/product/247337/ecoflow-delta-pro-3-portable-power-station"
+notes = "51.5 kg: wheeled, not carried. 4000 W AC, 8000 W surge."
+battery_wh = { v = 4096, grade = "third-party", src = "https://rei.com/product/247337/ecoflow-delta-pro-3-portable-power-station" }
+mass_kg = { v = 51.5, grade = "third-party", src = "https://rei.com/product/247337/ecoflow-delta-pro-3-portable-power-station", cond = "113 lb 8.6 oz converted" }
+[component.price]
+point_usd = 3399
+low_usd = 3399
+high_usd = 3699
+basis = "distributor"
+unit = "each"
+src = "https://rei.com/product/247337/ecoflow-delta-pro-3-portable-power-station"
+date = "2026-12-17"
+note = "REI $3,399. High = Newegg listing $3,699 (search result, not opened). Frequently discounted."
+
+[[component]]
+id = "catwalk-power-drop"
+make = "Electrical contractor"
+model = "120 V 20 A receptacle drop on catwalk (installed)"
+kind = "power"
+status = "selected"
+why = "Mains outlet at a catwalk position for non-PoE loads (scanner charging, drone dock, heaters)."
+notes = "PoE cameras and APs do not need these. Only needed for docks or scanners on catwalks. Hangar electrical work may need the facility's own contractor and a permit."
+[component.price]
+point_usd = 2500
+low_usd = 1200
+high_usd = 5000
+basis = "estimate"
+unit = "each"
+src = "https://www.bls.gov/ooh/construction-and-extraction/electricians.htm"
+date = "2026-12-17"
+note = "Estimate: 30-60 m EMT + 12 AWG + box/receptacle at ~$10-20/m material = $300-1,200; 8-16 h labour at ~$90/h billed (BLS median wage $30.38/h May 2025 x ~3 burden/overhead/profit) = $720-1,440; plus panel breaker and lift access. Not a quote."
+
+[[component]]
+id = "axis-t91b47-pole-mount"
+make = "Axis Communications"
+model = "T91B47 Pole Mount 50-150 mm (01165-001)"
+kind = "mount"
+status = "selected"
+why = "Clamps a fixed camera to a catwalk guardrail post or vertical pipe without drilling."
+product_url = "https://www.cdw.com/product/axis-t91b47-50-150mm-pole-mount/5075174"
+notes = "50-150 mm diameter, 15 kg max (B&H). A 1-1/2 in NPS guardrail top rail is 48.3 mm OD, just under range; 2 in NPS (60.3 mm) fits. Measure rails or use a strut + U-bolt adapter. Needs the camera's own wall/pendant bracket too."
+gaps = ["guardrail diameter at site"]
+mass_kg = { v = 15, grade = "third-party", src = "https://www.bhphotovideo.com/c/product/1437847-REG/axis_communications_01165_001_t91b47_pole_mount.html", cond = "max load, not own mass" }
+[component.price]
+point_usd = 104
+low_usd = 104
+high_usd = 104
+basis = "distributor"
+unit = "each"
+src = "https://www.cdw.com/product/axis-t91b47-50-150mm-pole-mount/5075174"
+date = "2026-12-17"
+note = "CDW $103.99. T91B57 (100-410 mm, for columns) is $153.99 at CDW."
+
+[[component]]
+id = "axis-t91h61-wall-mount"
+make = "Axis Communications"
+model = "T91H61 Wall Mount (5507-641)"
+kind = "mount"
+status = "candidate"
+why = "Wall or column-face bracket for roof/catwalk-level cameras on hangar steel or masonry."
+product_url = "https://www.bhphotovideo.com/c/product/1322146-REG/axis_communications_5507_641_t91h61_wall_mount_for.html"
+notes = "For select Axis domes; needs an Axis pendant kit (separate). Room for a midspan inside."
+[component.price]
+point_usd = 197
+low_usd = 89
+high_usd = 197
+basis = "distributor"
+unit = "each"
+src = "https://www.bhphotovideo.com/c/product/1322146-REG/axis_communications_5507_641_t91h61_wall_mount_for.html"
+date = "2026-12-17"
+note = "B&H new $196.99; used $88.50."
+
+[[component]]
+id = "unistrut-p1000t-10ft"
+make = "Unistrut (Atkore)"
+model = "P1000T 1-5/8 in slotted strut, 12 ga, 10 ft, green"
+kind = "structure"
+status = "selected"
+why = "Strut channel for camera, AP and target brackets on catwalk steel and roof purlins."
+product_url = "https://elliottelectric.com/P/Item/USR/P1000T10GR"
+notes = "$3.73/m. Hot-dip galvanised P1000T10PG costs more; green is fine indoors."
+[component.price]
+point_usd = 11.37
+low_usd = 11.37
+high_usd = 11.37
+basis = "distributor"
+unit = "each"
+src = "https://elliottelectric.com/P/Item/USR/P1000T10GR"
+date = "2026-12-17"
+note = "Elliott Electric $11.37 per 10 ft piece; 0 in stock, available from manufacturer."
+
+[[component]]
+id = "unistrut-p2786-beam-clamp"
+make = "Unistrut (Atkore)"
+model = "P2786EG beam clamp"
+kind = "mount"
+status = "selected"
+why = "Fixes strut to I-beam flanges (crane runway girders, roof steel) without welding or drilling."
+product_url = "https://elliottelectric.com/P/Item/USR/P2786EG"
+notes = "3/4 in max jaw; 1,000 lb rated in pairs. Attachment to crane runway steel needs the facility engineer's approval."
+[component.price]
+point_usd = 14.27
+low_usd = 14.27
+high_usd = 14.27
+basis = "distributor"
+unit = "each"
+src = "https://elliottelectric.com/P/Item/USR/P2786EG"
+date = "2026-12-17"
+note = "Elliott Electric $14.27 each; $356.67 per 25."
+
+[[component]]
+id = "lindapter-type-af-m12"
+make = "Lindapter"
+model = "Type AF high-slip-resistance girder clamp, M12 (564AF12S)"
+kind = "mount"
+status = "candidate"
+why = "Engineered beam clamp for heavier loads (camera booms, truss heads) on structural steel."
+product_url = "https://www.thomas-graham.co.uk/fasteners-and-fixings/lindapter/lindapter-high-slip-resistance-girder-clamp-type-af-564af12s"
+notes = "Price is per clamp half; a typical connection uses 4 clamps + bolts + packing. Lindapter publishes safe working loads per bolt size."
+[component.price]
+point_usd = 10.97
+low_usd = 10.97
+high_usd = 13.17
+basis = "distributor"
+unit = "each"
+src = "https://www.thomas-graham.co.uk/fasteners-and-fixings/lindapter/lindapter-high-slip-resistance-girder-clamp-type-af-564af12s"
+date = "2026-12-17"
+note = "GBP 8.25 ex VAT x 1.33 assumed = $10.97; high = GBP 9.90 inc VAT."
+
+[[component]]
+id = "leica-gdf321-tribrach"
+make = "Leica Geosystems"
+model = "GDF321 tribrach without optical plummet (777508)"
+kind = "mount"
+status = "candidate"
+why = "Forced-centring interface: swap scanner, prism and targets on the same tripod or pillar."
+product_url = "https://shop.leica-geosystems.com/buy/survey/accessories/leica-gdf321-tribrach-without-plummet"
+notes = "Leica's 2018 WA state price list had it at $390."
+[component.price]
+point_usd = 455
+low_usd = 455
+high_usd = 455
+basis = "list"
+unit = "each"
+src = "https://shop.leica-geosystems.com/buy/survey/accessories/leica-gdf321-tribrach-without-plummet"
+date = "2026-12-17"
+note = "Leica shop $455."
+
+[[component]]
+id = "leica-gst120-9-tripod"
+make = "Leica Geosystems"
+model = "GST120-9 wooden tripod (667301)"
+kind = "structure"
+status = "candidate"
+why = "Stable survey tripod for a total station, scanner or target station."
+product_url = "https://shop.leica-geosystems.com/buy/survey/accessories/leica-gst120-9-wooden-tripod"
+notes = "110 cm packed, 180 cm extended. On a polished hangar floor use a tripod star/feet holder."
+mass_kg = { v = 6.4, grade = "vendor", src = "https://shop.leica-geosystems.com/buy/survey/accessories/leica-gst120-9-wooden-tripod" }
+height_max_m = { v = 1.8, grade = "vendor", src = "https://shop.leica-geosystems.com/buy/survey/accessories/leica-gst120-9-wooden-tripod" }
+[component.price]
+point_usd = 540
+low_usd = 540
+high_usd = 540
+basis = "list"
+unit = "each"
+src = "https://shop.leica-geosystems.com/buy/survey/accessories/leica-gst120-9-wooden-tripod"
+date = "2026-12-17"
+note = "Leica shop $540 (page copy 2026-12-17)."
+
+[[component]]
+id = "manfrotto-269hdbu"
+make = "Manfrotto"
+model = "269HDBU Super High Stand with levelling leg"
+kind = "structure"
+status = "candidate"
+why = "7.3 m light stand to lift a camera or target station high, e.g. for wing-top views."
+product_url = "https://www.markertek.com/product/man-269hdbu/manfrotto-269hdbu-heavy-duty-aluminium-6-section-super-high-stand-with-levelling-leg-handles-up-to-22lbs-10kg-black"
+notes = "Page conflicts on load: 10 kg vs 1 kg at full extension. Not metrology-stable: sways; use for cameras, not for scanners or control points."
+gaps = ["payload at full extension"]
+height_max_m = { v = 7.3, grade = "third-party", src = "https://www.markertek.com/product/man-269hdbu/manfrotto-269hdbu-heavy-duty-aluminium-6-section-super-high-stand-with-levelling-leg-handles-up-to-22lbs-10kg-black", cond = "287.4 in" }
+mass_kg = { v = 10, grade = "third-party", src = "https://www.markertek.com/product/man-269hdbu/manfrotto-269hdbu-heavy-duty-aluminium-6-section-super-high-stand-with-levelling-leg-handles-up-to-22lbs-10kg-black", cond = "22.05 lb" }
+[component.price]
+point_usd = 597
+low_usd = 597
+high_usd = 600
+basis = "distributor"
+unit = "each"
+src = "https://www.markertek.com/product/man-269hdbu/manfrotto-269hdbu-heavy-duty-aluminium-6-section-super-high-stand-with-levelling-leg-handles-up-to-22lbs-10kg-black"
+date = "2026-12-17"
+note = "Markertek $596.86; list $599.95."
+
+[[component]]
+id = "global-truss-f34-3m"
+make = "Global Truss"
+model = "F34P 3.0 m 4-point square truss"
+kind = "structure"
+status = "candidate"
+why = "Freestanding aluminium tower for cameras or targets where no building steel is available."
+product_url = "https://www.thomannmusic.com/global_truss_3m_f34p_4punkt_schwarz_truss.htm"
+notes = "$159/m. A freestanding tower over ~4 m needs ballast or guying per the maker's load tables (not on the page). Add conical connectors."
+gaps = ["load table"]
+mass_kg = { v = 16.0, grade = "third-party", src = "https://www.thomannmusic.com/global_truss_3m_f34p_4punkt_schwarz_truss.htm", cond = "per 3 m section" }
+[component.price]
+point_usd = 477
+low_usd = 477
+high_usd = 477
+basis = "distributor"
+unit = "each"
+src = "https://www.thomannmusic.com/global_truss_3m_f34p_4punkt_schwarz_truss.htm"
+date = "2026-12-17"
+note = "Thomann (US site) $477 per 3 m section."
+
+[[component]]
+id = "global-truss-f34-base-plate"
+make = "Global Truss"
+model = "F34BASEBE steel base plate 741 x 741 mm"
+kind = "structure"
+status = "candidate"
+why = "Base for an F34 truss tower; add ballast."
+product_url = "https://www.thomannmusic.com/global_truss_f34basebe_base_plate_steel.htm"
+mass_kg = { v = 14.7, grade = "third-party", src = "https://www.thomannmusic.com/global_truss_f34basebe_base_plate_steel.htm" }
+[component.price]
+point_usd = 221
+low_usd = 221
+high_usd = 221
+basis = "distributor"
+unit = "each"
+src = "https://www.thomannmusic.com/global_truss_f34basebe_base_plate_steel.htm"
+date = "2026-12-17"
+note = "Thomann (US site) $221."
+
+[[component]]
+id = "delta-mt-10a-mast"
+make = "Delta"
+model = "MT-10A/CT 10 m manual telescopic mast"
+kind = "structure"
+status = "candidate"
+why = "Cheap 10 m mast for a lightweight camera or AP; reference that telescopic masts are cheap only when light."
+product_url = "https://aio.lv/en/product--delta-mt-10act--10918231.md"
+notes = "Antenna mast; payload and stiffness not stated. Not suitable for a scanner. Pneumatic payload masts (Will-Burt/Clark) are quote-only."
+gaps = ["payload_kg", "mass_kg"]
+[component.price]
+point_usd = 288
+low_usd = 288
+high_usd = 348
+basis = "distributor"
+unit = "each"
+src = "https://aio.lv/en/product--delta-mt-10act--10918231.md"
+date = "2026-12-17"
+note = "EUR 245.86 ex VAT x 1.17 assumed = $288; high = EUR 297.49 inc VAT."
+
+[[component]]
+id = "survey-pillar-anchored"
+make = "Fabricated"
+model = "Steel survey pillar anchored to slab, with forced-centring plate"
+kind = "structure"
+status = "candidate"
+why = "Permanent, repeatable instrument station for a scanner or total station at the hangar edge."
+notes = "Hangar slab may not allow coring or anchors; tripods on floor marks are the fallback. Concrete-cast pillars cost more and need curing time."
+[component.price]
+point_usd = 2500
+low_usd = 1200
+high_usd = 5000
+basis = "estimate"
+unit = "each"
+src = "https://www.bls.gov/ooh/construction-and-extraction/electricians.htm"
+date = "2026-12-17"
+note = "Estimate: 200 mm steel pipe 1.3 m + base flange + top plate ($300-800 material), 4 chemical anchors ($50-100), fabrication and install 8-24 h at ~$90/h billed (BLS trades median ~$30/h x 3) = $720-2,160, plus tribrach (separate line). Not a quote."
+
+[[component]]
+id = "hoodman-hdlp-5"
+make = "Hoodman"
+model = "HDLP 5 ft (1.5 m) drone launch pad"
+kind = "dock"
+status = "candidate"
+why = "Marked landing pad for manual/precision landing outside a dock; keeps dust off props."
+product_url = "https://www.bhphotovideo.com/c/product/1235361-REG/hoodman_hdlp_5_drone_launch_pad.html"
+notes = "Fabric; can lift in prop wash unless staked or weighted."
+mass_kg = { v = 5, grade = "third-party", src = "https://www.bhphotovideo.com/c/product/1235361-REG/hoodman_hdlp_5_drone_launch_pad.html" }
+[component.price]
+point_usd = 160
+low_usd = 160
+high_usd = 160
+basis = "distributor"
+unit = "each"
+src = "https://www.bhphotovideo.com/c/product/1235361-REG/hoodman_hdlp_5_drone_launch_pad.html"
+date = "2026-12-17"
+note = "B&H $159.99 (page copy 2026-10-12)."
+
+[[component]]
+id = "apriltag-acm-panel"
+make = "Sign printer (e.g. UPrinting) on ACM"
+model = "Printed AprilTag on 3 mm aluminium composite (Dibond-type) panel"
+kind = "fiducial"
+status = "selected"
+why = "Large fiducials on walls, floor and catwalks for camera and drone pose and scan registration."
+product_url = "https://www.uprinting.com/aluminum-signs.html"
+notes = "Ask for matte (no gloss laminate): gloss causes specular washout under hangar lights. UPrinting offers only gloss laminate or none. Flatness of 3 mm ACM over 1.2 m is a few mm; bond to strut for metrology use."
+[component.price]
+point_usd = 120
+low_usd = 57
+high_usd = 225
+basis = "estimate"
+unit = "per m2"
+src = "https://www.uprinting.com/aluminum-signs.html"
+date = "2026-12-17"
+note = "Derived: UPrinting 12x18 in (0.139 m2) printed ACM $31.34 = $225/m2 (small-size upper bound); blank 48x96 in ACM at Zoro $169.99 / 2.97 m2 = $57/m2 (material floor, +$125 freight). Point is a midpoint assumption for large printed panels; get a quote."
+
+[[component]]
+id = "basler-calibration-grid-large"
+make = "Basler"
+model = "Calibration Grid large (44 x 32 cm alu-dibond)"
+kind = "calibration"
+status = "candidate"
+why = "Intrinsic calibration of the fixed and robot cameras."
+product_url = "https://www.baslerweb.com/en-us/shop/calibration-grid-large"
+notes = "6 mm alu-dibond. For cameras focused at 20-60 m a 0.44 m board is small; use the ACM AprilTag panels as a large board for extrinsics. Calib.io pricing not retrieved."
+[component.price]
+point_usd = 165
+low_usd = 165
+high_usd = 165
+basis = "list"
+unit = "each"
+src = "https://www.baslerweb.com/en-us/shop/calibration-grid-large"
+date = "2026-12-17"
+note = "Basler net list $165."
+
+[[component]]
+id = "rothbucher-sphere-set-ks3"
+make = "Rothbucher"
+model = "Laser scanner sphere suitcase set KS3-LB10M (6 x 145 mm, magnetic)"
+kind = "fiducial"
+status = "selected"
+why = "Scan-to-scan registration targets visible from any direction; magnetic bases stick to hangar steel."
+product_url = "https://www.karaco.com/products/rothbucher-laser-scanner-sphere-suitcase-set-ks3-lb10m"
+notes = "Radius accuracy +/-0.15 mm, sphericity 0.3 mm at 20 C. Cheaper unspecified set: Tiger Supplies 6 x 145 mm $549.95."
+[component.price]
+point_usd = 1117
+low_usd = 550
+high_usd = 1117
+basis = "distributor"
+unit = "each"
+src = "https://www.karaco.com/products/rothbucher-laser-scanner-sphere-suitcase-set-ks3-lb10m"
+date = "2026-12-17"
+note = "Karaco $1,117 per set of 6. Low = Tiger Supplies set of 6 $549.95 (no accuracy spec)."
+
+[[component]]
+id = "myzox-st-6s4m-targets"
+make = "Myzox"
+model = "ST-6S4M HDS 6 in tilt-and-turn target kit (4 + magnet mounts + case)"
+kind = "fiducial"
+status = "selected"
+why = "Black/white 6 in planar targets, Leica-GZT21-style, for scanner registration and survey ties."
+product_url = "https://survey.crkennedy.com.au/products/myxst-6s4m/myzox-st-6s4m-hds-6--scanner-target-kit--set-of-4----includes-case---magnet-mounts"
+notes = "Leica GZT21 itself had no public price found. Goecke rotating/tilting Leica-mount targets: 200 x 200 mm EUR 77.25, 115 mm round EUR 165.50."
+[component.price]
+point_usd = 817
+low_usd = 817
+high_usd = 817
+basis = "distributor"
+unit = "each"
+src = "https://survey.crkennedy.com.au/products/myxst-6s4m/myzox-st-6s4m-hds-6--scanner-target-kit--set-of-4----includes-case---magnet-mounts"
+date = "2026-12-17"
+note = "C.R. Kennedy (Australia) $1,257, assumed AUD x 0.65 = $817 per kit of 4. GST inclusion not stated."
+
+[[component]]
+id = "leica-grz4-prism"
+make = "Leica Geosystems"
+model = "GRZ4 360 deg reflector (639985)"
+kind = "fiducial"
+status = "rejected"
+why = "Duplicate of sensors.toml leica-grz4-360-prism (same product); use that entry."
+product_url = "https://shop.leica-geosystems.com/buy/survey/accessories/leica-grz4-360deg-reflector"
+notes = "3D pointing accuracy 5 mm overall, <2 mm on the marked face. Price was $995 in Leica's 2018 list; +60% since. Leica-style clones cost far less but have no accuracy spec."
+[component.price]
+point_usd = 1590
+low_usd = 1590
+high_usd = 1590
+basis = "list"
+unit = "each"
+src = "https://shop.leica-geosystems.com/buy/survey/accessories/leica-grz4-360deg-reflector"
+date = "2026-12-17"
+note = "Leica shop $1,590."
+
+[[component]]
+id = "revopoint-metrology-kit"
+make = "Revopoint"
+model = "Photogrammetric Metrology Kit (4 x 400 mm scale bars, 416 coded targets)"
+kind = "calibration"
+status = "candidate"
+why = "Coded targets and scale bars to scale photogrammetry of local details."
+product_url = "https://revopoint3d.com/products/photogrammetric-metrology-kit"
+notes = "Bars are 400 mm: too short to scale a 60 m object well. For hangar scale use total-station-surveyed targets or a 2-3 m carbon bar (GOM/Zeiss, quote-only)."
+gaps = ["long scale bar price"]
+[component.price]
+point_usd = 315
+low_usd = 315
+high_usd = 350
+basis = "list"
+unit = "each"
+src = "https://revopoint3d.com/products/photogrammetric-metrology-kit"
+date = "2026-12-17"
+note = "Revopoint sale $315; regular $350."
+
+[[component]]
+id = "fort-wireless-estop"
+make = "FORT Robotics"
+model = "Wireless E-Stop (Foundation)"
+kind = "safety"
+status = "selected"
+why = "Handheld wireless stop that cuts robot and drone motion; required by any safety case."
+product_url = "https://store.clearpathrobotics.com/products/wireless-e-stop"
+notes = "PLd Cat 3 (ISO 13849), SIL 2. Up to 2 km LOS (900 MHz) or 500+ m (2.4 GHz). Quote only. McMaster lists SIL 2 wireless switches 6164N-series without visible prices. Tele Radio Panther PLd: contact for price. Spot/robot integrations differ: check vendor support."
+[component.price]
+basis = "quote-required"
+unit = "each"
+src = "https://store.clearpathrobotics.com/products/wireless-e-stop"
+date = "2026-12-17"
+note = "No public price from FORT, New Eagle, Clearpath, McMaster or Tele Radio dealers."
+
+[[component]]
+id = "patlite-la6-poe"
+make = "Patlite"
+model = "LA6-5DSNWB-POE 5-tier signal tower with buzzer (PoE)"
+kind = "safety"
+status = "selected"
+why = "Status light at the hangar door: autonomy active, drone airborne, safe to enter."
+product_url = "https://zoro.com/patlite-tower-light-assemblies-la6-5dsnwb-poe/i/G811208722"
+notes = "IP54, indoor, 85 dB buzzer, 12.9 W. Controlled over Ethernet/HTTP."
+power_w = { v = 12.9, grade = "third-party", src = "https://zoro.com/patlite-tower-light-assemblies-la6-5dsnwb-poe/i/G811208722" }
+[component.price]
+point_usd = 805
+low_usd = 805
+high_usd = 805
+basis = "distributor"
+unit = "each"
+src = "https://zoro.com/patlite-tower-light-assemblies-la6-5dsnwb-poe/i/G811208722"
+date = "2026-12-17"
+note = "Zoro $804.99."
+
+[[component]]
+id = "justrite-li-ion-charging-cabinet"
+make = "Justrite"
+model = "Lithium-ion battery charging safety cabinet 231703"
+kind = "safety"
+status = "selected"
+why = "Fire-resistant cabinet to charge and store drone and robot batteries inside the hangar."
+product_url = "https://acmetools.com/justrite-lithium-ion-battery-charging-safety-cabinet/S0000000011482.html"
+notes = "24 H x 43 W x 18 D in. Outlet count not stated on the page. Insurers may require one for Li-ion charging indoors."
+[component.price]
+point_usd = 2950
+low_usd = 2950
+high_usd = 2950
+basis = "distributor"
+unit = "each"
+src = "https://acmetools.com/justrite-lithium-ion-battery-charging-safety-cabinet/S0000000011482.html"
+date = "2026-12-17"
+note = "Acme Tools $2,950."
+
+[[component]]
+id = "avd-6l-extinguisher"
+make = "Sea-Fire"
+model = "AVD 6 L portable extinguisher for lithium-ion fires"
+kind = "safety"
+status = "selected"
+why = "Extinguisher rated for Li-ion battery fires, at the charging cabinet and drone dock."
+product_url = "https://seamarknunn.com/products/seafire-avd-portable-fire-extinguisher-for-lithium-ion-battery-fires-6l"
+notes = "UK listing; US equivalents need checking. Hangar fire system remains the facility's."
+[component.price]
+point_usd = 682
+low_usd = 682
+high_usd = 757
+basis = "distributor"
+unit = "each"
+src = "https://seamarknunn.com/products/seafire-avd-portable-fire-extinguisher-for-lithium-ion-battery-fires-6l"
+date = "2026-12-17"
+note = "GBP 512.95 x 1.33 assumed = $682; high = RRP GBP 569.16."
+
+[[component]]
+id = "leica-cyclone-register-360-plus"
+make = "Leica Geosystems"
+model = "Cyclone REGISTER 360 PLUS, 1-year subscription"
+kind = "software"
+status = "candidate"
+why = "Target- and cloud-based registration of TLS and mobile scans, with QA reports."
+product_url = "https://shop.leica-geosystems.com/product/801"
+notes = "Requires Reality Capture Subscription Base ($65). Only needed if Leica scanners are used; open-source alternatives (Open3D, CloudCompare) are free."
+[component.price]
+point_usd = 5165
+low_usd = 5100
+high_usd = 5165
+basis = "list"
+unit = "per year"
+src = "https://shop.leica-geosystems.com/product/801"
+date = "2026-12-17"
+note = "Leica shop $5,100 + $65 base."
+
+[[component]]
+id = "dji-flighthub-2-enterprise"
+make = "DJI"
+model = "FlightHub 2 Enterprise, 1 year, 1 device"
+kind = "software"
+status = "candidate"
+why = "Fleet management, dock automation and route planning for DJI drones and docks."
+product_url = "https://ent-store.dji.com/product/dji-flighthub-2-enterprise-version-1-year-1-device"
+notes = "Supports on-premises deployment and OpenAPI. DJI Terra pricing only shown for the Agriculture edition ($300/yr, 3 devices)."
+[component.price]
+point_usd = 3280
+low_usd = 3280
+high_usd = 3280
+basis = "list"
+unit = "per year"
+src = "https://ent-store.dji.com/product/dji-flighthub-2-enterprise-version-1-year-1-device"
+date = "2026-12-17"
+note = "DJI enterprise store $3,280 per device-year."
+
+[[component]]
+id = "ros2"
+make = "Open Robotics"
+model = "ROS 2"
+kind = "software"
+status = "candidate"
+why = "Robot middleware for integration, logging (rosbag) and time-stamped sensor data."
+product_url = "https://docs.ros.org/"
+notes = "Free, Apache 2.0. Listed so the BOM shows the middleware cost is zero."
+[component.price]
+point_usd = 0
+low_usd = 0
+high_usd = 0
+basis = "list"
+unit = "each"
+src = "https://docs.ros.org/"
+date = "2026-12-17"
+note = "Open source."
+
+[[component]]
+id = "crane-periodic-inspection"
+make = "Crane service company (e.g. Mazzella)"
+model = "Overhead crane periodic inspection, double girder 5-30 t"
+kind = "service"
+status = "candidate"
+why = "Inspection after adding sensors or mounts to a crane, if the system uses the 20 m crane runway."
+product_url = "https://www.mazzellacompanies.com/pricing/overhead-crane-inspection-pricing/"
+notes = "Cranes over 40 t or class E/F are custom-priced. Hourly $115-150."
+[component.price]
+point_usd = 197
+low_usd = 151
+high_usd = 253
+basis = "list"
+unit = "each"
+src = "https://www.mazzellacompanies.com/pricing/overhead-crane-inspection-pricing/"
+date = "2026-12-17"
+note = "Mazzella published annual/quarterly inspection $151-197 (5-30 t double girder); high = 30-40 t $253."
+
+[[component]]
+id = "crane-load-test"
+make = "Crane service company"
+model = "Load test after crane modification (estimate)"
+kind = "service"
+status = "candidate"
+why = "Load test required if a crane-mounted payload changes the crane's rated configuration."
+notes = "Only if a payload is mounted on the crane. Clamp-on sensors may need only an engineer's letter. Test weights at 125% of rated load drive cost."
+[component.price]
+point_usd = 4000
+low_usd = 2000
+high_usd = 8000
+basis = "estimate"
+unit = "each"
+src = "https://www.mazzellacompanies.com/pricing/overhead-crane-inspection-pricing/"
+date = "2026-12-17"
+note = "Estimate: 2 techs x 8 h x $115-150/h (Mazzella hourly) = $1,840-2,400, plus test-weight rental, transport and report. Not a quote."
+
+[[component]]
+id = "survey-control-network"
+make = "Licensed land surveyor"
+model = "Control network survey of targets, 2-person crew + robotic total station (day rate)"
+kind = "service"
+status = "selected"
+why = "Surveys the fixed target network to mm level so all scans and cameras share one datum."
+product_url = "https://www.bls.gov/ooh/architecture-and-engineering/surveyors.htm"
+notes = "An 80 x 72 m hangar with ~40-60 targets on floor, walls and catwalks is roughly 1-2 field days plus 1 office day."
+[component.price]
+point_usd = 2200
+low_usd = 1500
+high_usd = 3500
+basis = "estimate"
+unit = "per day"
+src = "https://www.bls.gov/ooh/architecture-and-engineering/surveyors.htm"
+date = "2026-12-17"
+note = "Estimate: BLS surveyor median $36.27/h (May 2025) x ~2.6 billed multiplier (WisDOT example: 140% overhead + 8% profit) = ~$94/h; WisDOT example rates $51/h crew member, $71/h RLS. 2 people x 10 h x $75-120/h = $1,500-2,400, plus instrument and travel. Not a quote."
+
+[[component]]
+id = "installation-labour-reference"
+make = "Low-voltage / electrical contractor"
+model = "Installation labour, per technician-day (excluded reference)"
+kind = "service"
+status = "candidate"
+why = "Reference only: GMR's BOM excludes integration labour; shows scale of cable and mount install."
+product_url = "https://www.bls.gov/ooh/construction-and-extraction/electricians.htm"
+notes = "Excluded from BOM totals. Catwalk work at 6-12 m and roof work at 24-31 m needs lifts and fall protection, which can double the day cost."
+[component.price]
+point_usd = 720
+low_usd = 486
+high_usd = 1200
+basis = "estimate"
+unit = "per day"
+src = "https://www.bls.gov/ooh/construction-and-extraction/electricians.htm"
+date = "2026-12-17"
+note = "Estimate: 8 h x BLS electrician median $30.38/h (May 2025) x 2-5 burden/overhead/profit multiplier; point uses ~3x ($90/h)."
+
+# =============================================================================
+# Section: drone follow-up research (2026-12-17): tracking, MotionCam, tethers, docks
+# =============================================================================
+
+[[component]]
+id = "dji-tb100c-tethered-battery"
+make = "DJI"
+model = "TB100C Tethered Battery (Matrice 400)"
+kind = "battery"
+status = "candidate"
+why = "Required interface battery for third-party M400 tethers (Elistair Safe-T 2 M400 module, Volarious V-Line Pro); reserved ports for third-party automatic charging stations."
+product_url = "https://www.adorama.com/djicpen67701.html"
+notes = """
+977 Wh, 20,254 mAh, 48.23 V Li-ion, 4.872 kg (vs 4.72 kg TB100). Adorama: works with third-party tethered lighting/communication products and has 'reserved ports for third-party automated recharging stations'.
+It is the onboard buffer: on tether power loss the drone flies on it and lands.
+"""
+
+battery_wh = { v = 977, grade = "third-party", src = "https://www.adorama.com/djicpen67701.html" }
+mass_kg = { v = 4.872, grade = "third-party", src = "https://www.adorama.com/djicpen67701.html" }
+
+[component.price]
+point_usd = 1799
+basis = "distributor"
+src = "https://www.adorama.com/djicpen67701.html"
+date = "2026-12-17"
+note = "Adorama, in stock."
+
+[[component]]
+id = "elistair-safe-t-2-m400"
+make = "Elistair"
+model = "SAFE-T 2 tethered station + DJI M400 Air Module"
+kind = "power"
+status = "candidate"
+why = "Tether with M400 air module rated 2,200 W continuous (2x the M400's ~1.1 kW derived hover): unlimited hover time for a scanning drone; 110 m tether."
+product_url = "https://elistair.com/solutions/tethering-station-safe-t/"
+datasheet = { url = "https://elistair.com/wp-content/uploads/2025/11/EN-One-pager-M400.pdf", title = "Elistair DJI M400 Air Module one-pager", version = "2025-11", retrieved = "2026-12-17" }
+gaps = ["station mass", "price", "data bandwidth"]
+notes = """
+M400 Air Module: 879 g, 169 x 126 x 70 mm, 2200 W continuous / 2500 W peak, -20 to 45 C, max flight height 100 m, tether 2.3-20.5 g/m; requires TB100C battery.
+SAFE-T 2 station: 110 m tether (page also says 100 m), 2500 W peak, 110-220 VAC, IP54, optional optical fibre data. M400 listed as compatible.
+Payload budget (derived): 879 g module + 1.05 kg MotionCam = 1.93 kg plus hanging tether; within the 6 kg third-connector limit but the camera must sit on a gimbal port (1.4 kg single).
+Indoors in an 80 x 72 m hangar: 110 m tether reaches anywhere from one central station; snagging on the aircraft is the risk.
+"""
+
+tether_length_m = { v = 110, grade = "vendor", src = "https://elistair.com/wp-content/uploads/2025/11/EN-One-pager-M400.pdf" }
+power_continuous_w = { v = 2200, grade = "vendor", src = "https://elistair.com/wp-content/uploads/2025/11/EN-One-pager-M400.pdf", cond = "M400 air module; 2500 W peak" }
+mass_kg = { v = 0.879, grade = "vendor", src = "https://elistair.com/wp-content/uploads/2025/11/EN-One-pager-M400.pdf", cond = "air module only" }
+ip_rating = { v = "IP54", grade = "vendor", src = "https://elistair.com/solutions/tethering-station-safe-t/", cond = "station" }
+
+[component.price]
+basis = "quote-required"
+src = "https://elistair.com/solutions/tethering-station-safe-t/"
+date = "2026-12-17"
+note = "No price published; brochure/contact form only."
+
+[[component]]
+id = "volarious-v-line-pro-m400"
+make = "Volarious"
+model = "V-Line Pro tether kit for DJI Matrice 400"
+kind = "power"
+status = "candidate"
+why = "DJI-ecosystem M400 tether: 3,000 W power module (705 g), 70 m tether, < 20 kg ground kit on 230 VAC."
+product_url = "https://advexure.com/products/volarious-v-line-pro-tether-kit-for-dji-matrice-400"
+gaps = ["price", "data link"]
+notes = """
+Power module 48-52 VDC out, 3,000 W max, 705 g; 384-420 VDC on the line. Ground: 180-264 VAC 15 A, 19.5 kg, 470 x 365 x 190 mm, reel up to 7 m/s, -10 to 50 C.
+Power only, no data on the cable. Needs TB100C; on ground power loss the battery takes over and the drone auto-lands at critical level.
+Listed in DJI's ecosystem (enterprise.dji.com/ecosystem/v-line-pro).
+70 m tether is short for the hangar diagonal (~107 m, derived from 80 x 72 m): station must sit near the centre or move.
+Price: Advexure says manufacturer restricts online pricing.
+"""
+
+tether_length_m = { v = 70, grade = "third-party", src = "https://advexure.com/products/volarious-v-line-pro-tether-kit-for-dji-matrice-400" }
+power_continuous_w = { v = 3000, grade = "third-party", src = "https://advexure.com/products/volarious-v-line-pro-tether-kit-for-dji-matrice-400", cond = "max power of power module; continuous vs peak not stated" }
+mass_kg = { v = 0.705, grade = "third-party", src = "https://advexure.com/products/volarious-v-line-pro-tether-kit-for-dji-matrice-400", cond = "power module on aircraft; ground kit 19.5 kg" }
+
+[component.price]
+basis = "quote-required"
+src = "https://advexure.com/products/volarious-v-line-pro-tether-kit-for-dji-matrice-400"
+date = "2026-12-17"
+note = "MAP-restricted; contact a specialist."
+
+[[component]]
+id = "infinit-drones-dock-m400"
+make = "Infinit Drones (with SB Innovation)"
+model = "Dock M400"
+kind = "dock"
+status = "candidate"
+why = "Only dock found for the Matrice 400: automatic charging or automatic battery swap (~2 min), stores 4 batteries. Uses integrated RTK: indoor landing unverified."
+product_url = "https://www.unmannedsystemstechnology.com/2026/09/infinit-drones-launches-autonomous-docking-platform/"
+gaps = ["mass_kg", "dimensions", "power_w", "charge_h", "price", "indoor landing without GNSS", "maker URL"]
+notes = """
+Sources are trade press (UST 2026-09, DroneDJ 2026-08-31); no maker datasheet found. IP55, -20 to 50 C, integrated RTK, dock cameras, 4G/5G, fixed or vehicle mount, open to third-party C2 and payloads, 3-4 weeks delivery and commissioning.
+Indoors: RTK precision landing will not work in a closed steel hangar; would need a vision/marker or total-station-guided landing. Ask the vendor.
+"""
+
+swap_s = { v = 120, grade = "third-party", src = "https://www.unmannedsystemstechnology.com/2026/09/infinit-drones-launches-autonomous-docking-platform/", cond = "battery-swap version, 'about two minutes'" }
+ip_rating = { v = "IP55", grade = "third-party", src = "https://www.unmannedsystemstechnology.com/2026/09/infinit-drones-launches-autonomous-docking-platform/" }
+
+[component.price]
+basis = "quote-required"
+src = "https://dronedj.com/2026/08/31/infinit-drones-dji-m400-dock/"
+date = "2026-12-17"
+note = "No price published."
+
+[[component]]
+id = "hextronics-atlas"
+make = "Hextronics"
+model = "Atlas battery-swap dock"
+kind = "dock"
+status = "candidate"
+why = "Battery-swap dock for M300/M350 (60-90 s swap, 8 batteries, 9.2 kg MTOW); not M400."
+product_url = "https://advexure.com/products/hextronics-atlas"
+gaps = ["price", "indoor landing", "payload clearance", "charge_h"]
+notes = """
+Advexure: compatible DJI M300 RTK and M350 RTK only; swap 60 s (spec table) vs 90 s (text); 8 batteries; 1.4 x 1.1 x 1.0 m closed; 190 kg; 110-240 VAC, 500 W nominal / 1600 W peak; IP55/IP56 inconsistent; site needs 2 m overhead clearance. Supported payloads H20 family, H30T, P1, '25+ configurations and third-party'.
+M350 + MotionCam (1.05 kg) is within the 9.2 kg max takeoff the dock supports (M350 is 6.47 kg with batteries per DJI; not re-checked here).
+"""
+
+swap_s = { v = 60, grade = "third-party", src = "https://advexure.com/products/hextronics-atlas", cond = "spec table; text says 90 s" }
+mass_kg = { v = 190, grade = "third-party", src = "https://advexure.com/products/hextronics-atlas", cond = "without aircraft" }
+power_w = { v = 500, grade = "third-party", src = "https://advexure.com/products/hextronics-atlas", cond = "nominal; 1600 W peak" }
+max_takeoff_kg = { v = 9.2, grade = "third-party", src = "https://advexure.com/products/hextronics-atlas", cond = "max supported takeoff weight" }
+
+[component.price]
+basis = "quote-required"
+src = "https://advexure.com/products/hextronics-atlas"
+date = "2026-12-17"
+note = "Pricing by quote."
+
+[[component]]
+id = "dji-dock-4"
+make = "DJI"
+model = "Dock 4"
+kind = "dock"
+status = "rejected"
+why = "DJI's first battery-swap dock (25 s swap) but only for Matrice 5TD, not M400, and deployment depends on GNSS coverage."
+product_url = "https://enterprise-insights.dji.com/blog/dji-dock-4-battery-swapping-dock"
+gaps = ["price", "mass_kg", "charge_h"]
+notes = "Swap 25 s measured from cover closed to swap complete (DJI blog). Compatible aircraft named: Matrice 5TD only. 'Depends on satellite positioning coverage'. Not usable with a 1-1.5 kg third-party payload."
+
+swap_s = { v = 25, grade = "vendor", src = "https://enterprise-insights.dji.com/blog/dji-dock-4-battery-swapping-dock", cond = "controlled test, cover closed to swap done" }
+
+[component.price]
+basis = "quote-required"
+src = "https://enterprise-insights.dji.com/blog/dji-dock-4-battery-swapping-dock"
+date = "2026-12-17"
+note = "Price not on the page."
+
+[[component]]
+id = "skydio-dock-x10"
+make = "Skydio"
+model = "Dock for X10"
+kind = "dock"
+status = "rejected"
+why = "Charge-in-place dock (15-95% in ~35 min) for Skydio X10 only; X10 takes Skydio sensor packages, not a 1 kg third-party scanner."
+product_url = "https://www.skydio.com/dock/faqs"
+gaps = ["price", "indoor docking"]
+notes = "34.1 x 37.6 x 55.5 in assembled, 232 lb with base; charge up to 73 min at temperature extremes. Indoor/GNSS-denied docking not stated."
+
+charge_h = { v = 0.583, grade = "vendor", src = "https://www.skydio.com/dock/faqs", cond = "15-95% at 25 C (35 min)" }
+mass_kg = { v = 105, grade = "derived", src = "232 lb x 0.4536 (Skydio FAQ)" }
+
+[component.price]
+basis = "quote-required"
+src = "https://www.skydio.com/dock/faqs"
+date = "2026-12-17"
+note = "Contact sales/resellers."
+
+[[component]]
+id = "heisha-d135"
+make = "HEISHA"
+model = "D135 charging dock (DJI M300)"
+kind = "dock"
+status = "rejected"
+why = "Contact-charging dock for M300 (275 kg, outdoor canopy); no swap, M300 is discontinued in favour of M350/M400."
+product_url = "https://prnewswire.com/news-releases/insight-into-heisha-d135-drone-charging-station-for-dji-matrice300-301223761.html"
+gaps = ["charge_h", "price", "power_w"]
+notes = "Open size 160 x 160 x 110 cm; 275 kg; drone centred on pad then contact charging; air conditioner. Price by email."
+
+mass_kg = { v = 275, grade = "vendor", src = "https://prnewswire.com/news-releases/insight-into-heisha-d135-drone-charging-station-for-dji-matrice300-301223761.html" }
+
+[component.price]
+basis = "quote-required"
+src = "https://prnewswire.com/news-releases/insight-into-heisha-d135-drone-charging-station-for-dji-matrice300-301223761.html"
+date = "2026-12-17"
+note = "Price by email."

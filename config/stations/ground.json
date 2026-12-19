@@ -1,0 +1,5 @@
+{
+  "schema": "hsc.platforms/1",
+  "stations": [{"product": "trimble-x9-premium"}],
+  "ground": {"platform": "G1", "max_stations": 20, "step_mrad": 0.3}
+}

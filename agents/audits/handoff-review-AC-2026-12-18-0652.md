@@ -1,0 +1,46 @@
+Verdict: FAIL — AC (Claude AC "3 mm accuracy", commits 26f5000 bd6cf99 416eebc f1958e4 b68a29a a481015 7e429c9 0357d62 ea734d4 within 26f5000^..ea734d4; other threads' commits in that range were not reviewed)
+
+Reviewer: handoff-review agent, 2026-12-18 06:52 UTC (12/17 22:52 PT). Rubric: `review/handoff-review/README.md`.
+
+## Gate
+
+`uv run --locked --python /usr/bin/python3.12 sh tools/check.sh` at ea734d4 (HEAD = origin/main): exit 0. ruff format and check clean, pyright 0 errors, 14 contracts kept, arch and system map current, repo_lint 0 errors / 6 warnings / 0 debts, reviews 4 reviewers / 0 errors, **265 passed** in 161 s.
+
+## Scope
+
+AC's commits touch only `agents/COLLAB.md` (claim row), `agents/research/accuracy/**`, `src/hangar/system/experiments/aerial/register.py`, `src/hangar/sim/experiments/drone/{world,profiles}.py`, `src/hangar/sim/ground/execute.py`, `tests/test_drone_scan.py` and `arch/hsc.architecture.{json,mmd}`. All except `arch/` are in the ledger claim (row 42 at f1958e4). The `arch/` change is the generated graph only (two edges from other threads' imports), and the caller allowed it. No change to `pyproject.toml` ignores or the `repo_lint` DEBT list.
+
+## Truth boundary (checked)
+
+- `register.py`: reads only observation fields (`points_local`, `R_est`, `c_est`, `fixes.*`). `navcam_R` and `navcam_att_sigma` are noisy Sim measurements (true R times a random small rotation from a separate RNG stream, `world.py:325-326`), the same kind of input as the existing `navcam` position fix. Observed: no truth.
+- `reregister.py` `localize`/`ground_cloud`: read only `pub/platforms.json`, `pub/obs` and `pub/result/cloud.ply` (public products). The fuse step runs as `python -I -m hangar.pipeline.system_side fuse` with a stripped env. `fuse` replaces `result/cloud.ply` with `Path.replace`, which replaces the symlink and does not overwrite the source run (`tiles.py:225-226`). Observed: clean.
+- `revoxel.py`: the System step is the same isolated `system_side fuse`; truth is read only for `judge`. Observed: clean.
+- Sim ground: `range_bias_m` goes into the `execute()` return value, which `sim/platforms/ground.py:68` stores as `self.truth` (private). Observed.
+- Labels: `budget.py:1` and `underside.py:6` say they read truth (D25); `reregister.py:9` and `revoxel.py:1` say Evaluation. For `footprint.py:1`, see N3.
+
+## README numbers vs measured results (checked)
+
+Every row in both registration tables (`agents/research/accuracy/README.md:41-45, 99-103`) and the claims at lines 105-109 match `runs/accuracy/{concave-a2,concave-a,concave-a-ac234-reg}/results.json` and `runs/accuracy/concave-a-ac234/{score,budget}.json`. The fresh run measured 66.49 % / 98.21 % / 1.644 mm, with ground point RMS 2.42 mm. ICP σ 2 mm measured footprint 3.078 mm, along-look 2.004 mm. The anchor measured 66.50 % / 1.717 mm with footprint 4.103 mm. Observed, but only on this machine's untracked `runs/`.
+
+## RegParams backward compatibility
+
+The new fields (`pair_reach`, `attitude`, `anchor_sigma_m`, `anchor_samples`) all have defaults. `samples` and `pair_reach` are back at their old behaviour (300, 1.0). All existing constructor calls still work: `system/acquire/drone.py:55-57` and `tools/drone_scan.py:88-94` (Observed, and the gate passes). Behaviour does change for every preset through the new `icp_sigma_m` default; see N1.
+
+## Findings
+
+| # | Finding | Location | Grade | Class | Smallest fix |
+|---|---|---|---|---|---|
+| B1 | **Dead, duplicate anchor code in a System module.** `Reference`, `_anchor_terms`, `RegParams.anchor_sigma_m`, `anchor_samples` and `register(..., ground=)` have no caller in `src/` or `tools/`. They are reached only from `reregister.py` and the test. The README says the anchor was measured with no gain and is "not wired". They also re-implement an existing concept under a new name: `system/fusion/anchors.py:27,43` `AnchorParams`/`GroundAnchor` (FU-1, "point-to-plane terms for drone registration", fusion README:21). | `src/hangar/system/experiments/aerial/register.py:54-56, 208-221, 224, 253-278`; `tests/test_drone_scan.py:100-110` | Observed | block | Remove the anchor path from `register.py` and the anchor half of the test. If the anchor variant should stay reproducible, build it in `agents/research/accuracy/` on `fusion.anchors.GroundAnchor`. |
+| B2 | **Module docs did not move with code.** (a) The sim.drone README still says the nav camera reports a position fix only. AC-3 adds an attitude fix and `extrinsic_rad` (this README is inside AC's claim). (b) The system.aerial README contract lists `register(observations, RegParams)` with fixes and icp only, and Behavior says overlap σ 0.5 mm. The default is now 2 mm, plus an attitude prior. (c) The sim.ground README says targets get P50-derived noise only. AC-4 now shifts them by the per-setup range bias and returns `range_bias_m` to the Judge. | `src/hangar/sim/experiments/drone/README.md:45`; `src/hangar/system/experiments/aerial/README.md:30-31`; `src/hangar/sim/ground/README.md:21,27` | Observed | block | One sentence each: (a) attitude σ formula and `navcam_R`; (b) attitude prior, σ 2 mm; (c) the bias shifts targets, and `range_bias_m` in the Judge output. (b) and (c) are outside the claim, so claim them or ask their owners (codex for system.aerial). |
+| B3 | **Research README contradicts the code it changed.** The datasheet table says Sim is "2.5 mm @ 50 m" and wall-target offset "**Not applied**". After b68a29a it is 2.0 mm @ 100 m and applied. Line 114 cites the prototype `regvariants.py`, which b68a29a deleted. Line 3 says changes in `src/` are requests to OL, but AC now made its own `src/` changes. | `agents/research/accuracy/README.md:3, 84, 87, 114` | Observed | block | Mark lines 84 and 87 as "before AC-4" or update them to the current Sim. On line 114, change the reference to "`regvariants.py` at bd6cf99". On line 3, say AC-2..AC-4 were built here under the claim. |
+| B4 | **No handoff entry in the ledger.** Row 42 still reads "Now building AC-2..AC-4" and keeps all claims. No handoff entry names the last passing command, the current failure, the measured result or the next experiment, or releases the paths. | `agents/COLLAB.md:42` | Observed | block | Add the handoff entry (check.sh 265 passed at ea734d4; 66.49 % / 1.643 mm, footprint 3.08 mm; next experiment) and release or keep each claimed path explicitly. |
+| N1 | `icp_sigma_m` 0.5 → 2 mm changes every ICP preset (`ts+icp`, `cameras+icp`, `onboard+icp` in `tools/drone_scan.py` and `system/acquire/drone.py`). It was measured only on navcam+icp, concave a. The drone-scan suite numbers in engineering § Drone scan predate the change. | `register.py:39-42` | Inferred | note | Re-run the `tools/drone_scan.py` suite once (or the small test case), or record that its numbers predate σ 2 mm. |
+| N2 | The `reregister.py` variant `default` changed meaning across b68a29a, a481015 and 0357d62. The "Same captures, both" row (stored as `default` in `runs/accuracy/concave-a/results.json`) has no named variant at HEAD, so the Reproduce command at README:128 doesn't reproduce table 2 as labelled. | `agents/research/accuracy/reregister.py:47-57`; README:100-102, 128 | Observed | note | Add a `pairs-attitude` variant and label each table row with its variant name. |
+| N3 | `footprint.py` says "Evaluation-side" but not that it reads `private/private.json` (truth, D25), unlike `budget.py` and `underside.py`. | `agents/research/accuracy/footprint.py:1` | Observed | note | Add "reads truth (D25)" to the docstring. |
+| N4 | `reregister.py` runs the System registration in-process, in the same Evaluation process that has already loaded `private.json`. The data flow touches only `pub/`, but unlike `fuse` it is not process-isolated. | `reregister.py:77-100, 123-130` | Observed | note | Acceptable for research. Say so in the docstring, or run localize through `system_side` if it is ever promoted. |
+| N5 | The anchor reference takes `platform == 0` voxels from the merged joint cloud. Voxels with drone contributions (`mask == 3`) carry the original drone registration into the "fixed" ground reference, which slightly biases the anchor measurement. | `reregister.py:66-73`; `tiles.py:181` | Inferred | note | Build the reference from `GroundStage.returns` instead. This is moot if B1 removes the path. |
+| N6 | AC-3's gain rests on an assumed camera-to-scanner extrinsic of 0.03°. The `_navcam_fix` docstring says the scanner points on its own gimbal, so the chain includes gimbal encoders as well as the fixed mount, and 0.03° may be optimistic. It is labelled as an assumption. | `src/hangar/sim/experiments/drone/profiles.py:259-261`; `world.py:296-299` | Inferred | note | Run one sensitivity check at 0.1° on concave a and record it in the research README. |
+| N7 | `register.py` docstrings repeat measured numbers (RMS and footprint mm) that live in the research README, so the same fact has two homes. | `register.py:39-42, 48-51` | Observed | note | Keep the pointer to `agents/research/accuracy` and drop the numbers. |
+| N8 | `arch/` is not in the ledger claim. The change is a generated regeneration only, and the caller allowed it. | `arch/hsc.architecture.mmd:86,94` | Observed | note | None. |
+
+Blocks: 4. Notes: 8.

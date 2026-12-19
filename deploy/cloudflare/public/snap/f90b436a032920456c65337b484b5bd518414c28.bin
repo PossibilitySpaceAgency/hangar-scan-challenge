@@ -1,0 +1,99 @@
+{
+ "schema": "hsc.coverage/1",
+ "installation": "multiview8c03",
+ "grid": {
+  "origin_m": [
+   -39.5,
+   -35.5,
+   0.5
+  ],
+  "pitch_m": 1.0,
+  "shape": [
+   80,
+   72,
+   31
+  ]
+ },
+ "crane_x_m": -12.0,
+ "denominator_cells": 155297,
+ "min_views_required": 3,
+ "stats": {
+  "denominator": "in-volume cells of the empty hangar (no object)",
+  "pitch_m": 1.0,
+  "structure_margin_m": 0.3,
+  "cells": 155297,
+  "cells_roof_cavity": 18400,
+  "views_ge1_pct": 99.833,
+  "views_ge2_pct": 99.121,
+  "views_ge3_pct": 92.414,
+  "cavity_views_ge3_pct": 86.484,
+  "sep60_pct": 85.83,
+  "gsd_p50_mm": 8.78,
+  "gsd_p95_mm": 19.77,
+  "gsd_max_mm": 31.63
+ },
+ "per_camera": [
+  {
+   "id": "low--",
+   "cells_seen": 139236
+  },
+  {
+   "id": "low+-",
+   "cells_seen": 138847
+  },
+  {
+   "id": "low-+",
+   "cells_seen": 136727
+  },
+  {
+   "id": "low++",
+   "cells_seen": 135713
+  },
+  {
+   "id": "roof--",
+   "cells_seen": 76175
+  },
+  {
+   "id": "roof+-",
+   "cells_seen": 87899
+  },
+  {
+   "id": "roof-+",
+   "cells_seen": 75539
+  },
+  {
+   "id": "roof++",
+   "cells_seen": 87931
+  }
+ ],
+ "blockers": [
+  {
+   "part": "crane_bridge",
+   "cells": 20090
+  },
+  {
+   "part": "deck_6m",
+   "cells": 9417
+  },
+  {
+   "part": "crane_hook_trolley",
+   "cells": 1743
+  },
+  {
+   "part": "stairs",
+   "cells": 1410
+  },
+  {
+   "part": "runway_beams",
+   "cells": 164
+  },
+  {
+   "part": "guardrail_12m",
+   "cells": 142
+  },
+  {
+   "part": "guardrail_6m",
+   "cells": 112
+  }
+ ]
+}

@@ -1,0 +1,156 @@
+# Shared site fit-out: network, compute, survey control, safety. Camera sets are separate bases.
+# Not a system on its own (underscore = base for `extends`). Schema: config/assemblies/README.md.
+schema = "hsc.assembly/1"
+id = "_site-base"
+title = "Site fit-out (base)"
+stage = "research"
+date = "2026-12-17"
+
+assumptions = [
+  "Prices are public list, distributor or secondhand prices found on 2026-12-17, not quotes. Where the catalogue gives one price, the range is +/-10 % for list, +/-15 % for one distributor, +/-20 % for a price seen only in a search snippet and +/-30 % for secondhand or an estimate.",
+  "Lines with basis 'estimate' are engineer judgement; the Notes column says how each was formed. Quote-only products carry a placeholder price for the budget, not a comparable price.",
+  "The hangar's own structure (catwalks, crane, columns) carries every mount; no structural assessment was made beyond clamp ratings.",
+  "Fiducials and survey targets are not perception sensors (challenge FAQ) but are shown in the simulation and priced here.",
+]
+exclusions = [
+  "Facility power beyond the listed catwalk drops, transport, import duties, sales tax and integration labour (GMR's sample BOM gives 400-1,000 h at $150/h as a guide).",
+  "Spares and consumables beyond one battery set per vehicle.",
+]
+
+[[group]]
+id = "compute"
+title = "Compute and networking"
+
+[[group]]
+id = "survey"
+title = "Survey control and fiducials"
+
+[[group]]
+id = "safety"
+title = "Safety"
+
+[[group]]
+id = "integration"
+title = "Integration and fabrication"
+
+# --- Compute and networking
+
+[[line]]
+group = "compute"
+item = "Reconstruction and planning workstation"
+ref = "dell-pro-max-t2-rtx-pro-6000"
+qty = 1
+justification = "Runs envelope carving, registration and fusion of tens of millions of points on site, so the PLY is ready minutes after the last capture. A 96 GB GPU holds the whole hangar voxel grid; a 24 GB card would force tiling and multiply the time to a finished cloud."
+
+[[line]]
+group = "compute"
+item = "Run storage (NAS)"
+ref = "synology-rs2423rpplus"
+qty = 1
+
+[[line]]
+group = "compute"
+item = "NAS drives, 24 TB"
+ref = "seagate-exos-x24-24tb"
+qty = 4
+note = "4 drives (RAID 6, about 48 TB usable) is enough for raw captures of several full runs."
+
+[[line]]
+group = "compute"
+item = "PoE switch (core plus two catwalk edge nodes)"
+ref = "ubiquiti-usw-pro-max-24-poe"
+qty = 3
+note = "Edge switches at the far catwalk corners keep every copper run under 100 m."
+
+[[line]]
+group = "compute"
+item = "Wi-Fi 7 access point"
+ref = "ubiquiti-u7-pro-outdoor"
+qty = 8
+note = "Co-located with the cameras on the 12 m catwalk so robots and drones under the wings see an AP from two sides. Walk test before freezing positions."
+
+[[line]]
+group = "compute"
+item = "Cat6A cable, CMR-rated"
+ref = "cat6a-futp-outdoor-1000ft"
+qty = 1000
+note = "About 16 drops x 52 m plus slack. Buy CMR/CMP-rated indoor cable (same price class): PE-jacket outdoor cable is limited to 15 m inside a building (NEC 800.48)."
+
+[[line]]
+group = "compute"
+item = "Fibre uplinks to catwalk edge switches"
+make = "Various"
+model = "OS2 duplex single-mode, pre-terminated, about 120 m x 2, plus SFP modules"
+qty = 2
+price = { point_usd = 450, low_usd = 300, high_usd = 800, basis = "estimate", src = "estimate, see note", note = "Engineer estimate for a 120 m pre-terminated OS2 duplex run with two 10G SFP+ modules; Ubiquiti's 30.5 m patch leads are too short. Replace with a cable-house quote." }
+
+[[line]]
+group = "compute"
+item = "UPS, 3 kVA rack"
+ref = "apc-smt3000rm2uc"
+qty = 1
+
+# --- Survey control and fiducials
+
+[[line]]
+group = "survey"
+item = "Control network survey"
+ref = "survey-control-network"
+qty = 3
+note = "Two field days plus one office day. A survey crew sets every target in one hangar datum before the first scan; the system's sensors then localize against these targets at run time (Rule 8)."
+
+[[line]]
+group = "survey"
+item = "AprilTag panels, matte"
+ref = "apriltag-acm-panel"
+qty = 55
+note = "m2: the 152 wall panels the simulation resects on (every 8 m along each wall at 1.5, 4, 9 and 16 m; system.ground.localize.fiducial_layout), 0.6 m square. Fiducials are not perception sensors; they appear in the simulation and the BOM."
+
+[[line]]
+group = "survey"
+item = "Scan spheres, 145 mm (6 per set)"
+ref = "rothbucher-sphere-set-ks3"
+qty = 2
+
+[[line]]
+group = "survey"
+item = "Black-and-white planar targets (4 per kit)"
+ref = "myzox-st-6s4m-targets"
+qty = 3
+
+# --- Safety
+
+[[line]]
+group = "safety"
+item = "Status light tower (PoE)"
+ref = "patlite-la6-poe"
+qty = 2
+note = "At the personnel doors: shows when autonomous vehicles are active."
+
+[[line]]
+group = "safety"
+item = "Wireless emergency stop"
+ref = "fort-wireless-estop"
+qty = 2
+price = { point_usd = 3500, low_usd = 2000, high_usd = 6000, basis = "estimate", src = "https://fortrobotics.com", note = "FORT publishes no price (quote required). Engineer estimate for a handheld transmitter plus receiver per controlled system. Replace with a quote." }
+
+# --- Integration and fabrication
+
+[[line]]
+group = "integration"
+item = "Strut channel, 10 ft"
+ref = "unistrut-p1000t-10ft"
+qty = 20
+
+[[line]]
+group = "integration"
+item = "Beam clamps"
+ref = "unistrut-p2786-beam-clamp"
+qty = 40
+
+[[line]]
+group = "integration"
+item = "Catwalk power drop"
+ref = "catwalk-power-drop"
+qty = 2
+note = "Only where a dock or charger sits on a catwalk."

@@ -1,0 +1,46 @@
+/* Shared controls for secondary views. Keep print and standalone report styles separate. */
+body .hint { z-index:2100; max-width:min(300px, calc(100vw - 16px)); overflow-wrap:anywhere }
+body :is(.secondary-close, .sc-x, button.rr-x, .bom-x) {
+  display:inline-grid; place-items:center; flex:none; width:32px; height:32px;
+  padding:0; border:0; border-radius:6px; background:transparent; color:var(--dim);
+  cursor:pointer; font:20px/1 var(--font);
+}
+body :is(.secondary-close, .sc-x, button.rr-x, .bom-x):hover { background:var(--hover); color:var(--ink) }
+.secondary-close svg { width:16px; height:16px }
+dialog .secondary-header {
+  display:flex; align-items:center; justify-content:space-between; gap:12px;
+  padding:8px 12px 8px 18px; border-bottom:1px solid var(--line);
+  background:var(--panel); font:600 var(--heading)/1.4 var(--font);
+}
+.secondary-header :is(h1,h2) { margin:0; font:inherit }
+dialog.submission-reader { padding:0 }
+dialog.submission-reader .secondary-header { position:sticky; top:0; z-index:1 }
+dialog.submission-reader p { font:16px/1.55 var(--serif) }
+dialog.submission-reader > :is(h2,p) { margin-inline:24px }
+dialog.submission-reader::backdrop, dialog#rules::backdrop { backdrop-filter:blur(3px) }
+dialog.tr .tr-print {
+  padding:6px 14px; border:1px solid var(--gold); border-radius:999px;
+  background:var(--gold); color:var(--on-gold); font:600 var(--body)/1.3 var(--font);
+}
+dialog.tr .tr-print:hover { background:var(--gold-hover); text-decoration:none }
+dialog.tr header { display:grid; grid-template-columns:auto 1fr auto auto }
+dialog.tr .tr-tabs { grid-column:1 / -1; grid-row:2 }
+dialog.tr .grow { display:none }
+dialog.tr .tr-sets { justify-self:end }
+dialog.tr :is(.tr-print,.tr-sets button):focus-visible { outline:2px solid var(--blue); outline-offset:-2px }
+@media (max-width:720px) {
+  dialog.tr header { grid-template-columns:1fr auto auto }
+  dialog.tr .tr-sets { grid-column:1 / -1; grid-row:3; justify-self:start }
+}
+@media print { .hint, .hcard { display:none } }
+
+dialog.rr.rr-empty { width:min(440px,92vw); height:fit-content; max-height:90vh }
+.rr-empty .rr-bar { border:0; padding-bottom:0 }
+.rr-empty .rr-tabs, .rr-empty [data-act=print] { display:none }
+.rr-empty .rr-body { padding-top:0 }
+.rr-empty h2 { margin:0; font-size:18px }
+.rr-empty p { color:var(--dim); line-height:1.5 }
+.rr-empty [data-act=cloud] {
+  border:0; border-radius:999px; background:var(--gold); color:var(--on-gold);
+  padding:8px 14px; cursor:pointer; font-weight:600;
+}

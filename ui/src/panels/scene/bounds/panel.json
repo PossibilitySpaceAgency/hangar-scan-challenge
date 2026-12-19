@@ -1,0 +1,1 @@
+{"id":"scene.bounds","title":"Map and search space","stage":"Scene","sub_stage":"bounds","slot":"results","order":1,"status":"fixed","tooltip":"Map extrema in metres. Volume equals included cell count times pitch cubed."}

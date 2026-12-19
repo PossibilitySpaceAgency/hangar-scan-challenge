@@ -1,0 +1,1 @@
+{"id":"acquire.stations","title":"Acquisition log","stage":"Acquire","sub_stage":"stations","slot":"results","order":1,"status":"fixed","tooltip":"Instrument time by scan phase. Sensors can run in parallel."}

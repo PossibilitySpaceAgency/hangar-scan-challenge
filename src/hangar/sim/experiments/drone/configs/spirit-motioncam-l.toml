@@ -1,0 +1,18 @@
+# One Ascent Spirit, as Corey picked 12/17 20:07 PT ("2+ ascent spirits then (quantity calculated
+# against the 787)"). Load with hangar.sim.experiments.drone.load_config("spirit-motioncam-l"); a
+# fleet sim makes one DroneSim per robot (override `id` and `dock_m`). Sources: profiles.py SPIRIT
+# and agents/research/drone-platform/README.md.
+id = "drone-1"
+airframe = "ascent-spirit"        # catalog id
+sim_airframe = "spirit"           # profiles.AIRFRAMES key
+scanner = "l"                     # MotionCam-3D L, standoff 1.25 m
+mount_down_deg = 45.0             # scanner fixed to the body, 45 deg below horizontal; aims by yaw (no gimbal)
+navcam = true                     # onboard Lucid TRT245S resecting on wall targets (1 sensor)
+trackers = "none"                 # no total stations (D34, D35)
+power = "battery"                 # one pack pair per scan, no dock (D38)
+swap_s = 0.0
+endurance_s = 2280.0              # 38 min derived (2 batteries, ~2.1 kg payload); planner uses 80 %
+dock_m = [36.0, -32.0, 0.0]       # home pad, SE corner (D37)
+rth_z_m = 18.5                    # default transit height; the planner raises it over tall regions
+role = "overhead"
+target_spacing_m = 0.5

@@ -1,0 +1,97 @@
+# System write-up appended to the end of the BOM PDF (challenge item S6: architecture, scan
+# strategy, position estimation, registration and merging). Same [[writeup]] schema as an
+# assembly. Owner: the write-up thread (claim in agents/COLLAB.md). Every number cites
+# docs/engineering.md. "TBD" marks a platform pick or result still open: grep for it before
+# submission; none may remain.
+schema = "hsc.writeup/1"
+date = "2026-12-18"
+
+[[writeup]]
+heading = "Summary"
+body = """Eight fixed cameras find the unknown object and carve a conservative envelope of where it can be. The envelope becomes a scan plan for one Boston Dynamics Spot carrying a RIEGL VZ-600i laser scanner and two Ascent Spirit drones each carrying a Photoneo MotionCam-3D L structured-light scanner. Every vehicle locates itself against one surveyed wall-target network (Spot by resection in its own scans, the drones with an onboard navigation camera), so all clouds land in the hangar frame before fusion. The output is one object-only PLY in which every point is a simulated measurement with its sensor and scan recorded.
+
+Assembly ground-drone (BOM above): 15 sensors of the 20 allowed, $458k point estimate ($365k to $602k). The system is designed for ground-friendly real-world objects (machines, vehicles, structures); the 787 is reported as a stress case."""
+
+[[writeup]]
+heading = "Architecture"
+body = """The code is split into six parts with a firewall between truth and the system under test. Sim is the only part that reads an object mesh; it renders camera frames, scanner returns and platform motion with derated commercial specs. System receives only the hangar map, the installation file and Sim's measurements, and writes the envelope, the scan plan, pose estimates and the PLY. Judge scores the PLY against truth offline. Catalog, Design and Site supply products, layouts and the map. Import contracts (import-linter, 14 contracts) fail the build if System imports anything that can reach truth, and System runs in its own process with no truth files in its folder.
+
+Pipeline:
+• Discovery: 8 fixed cameras, before and after frames, change masks, silhouette carving on a 0.5 m grid into ruled-out, candidate and unresolved space.
+• Planning: the envelope boundary becomes scan targets with a facing direction and an access hint (under, ground, elevated, overhead), split between the two platforms.
+• Acquisition: the ground robot drives to planned stations and scans; the drone flies planned captures over surfaces the ground robot cannot reach.
+• Localisation: every platform and sensor pose is estimated from measurements, never read from Sim.
+• Registration and fusion: both clouds join in the hangar frame, refined on their overlap, cropped to the envelope and thinned.
+• Output: one PLY plus a run report and a collision log."""
+
+[[writeup]]
+heading = "Why a ground robot and a drone"
+body = """On the 787 the two platforms split the work by surface direction. About 31 % of the prototype envelope boundary faces up and 16 % faces down (overhead 1,892 m², under 992 m², elevated sides 1,836 m², low sides 1,398 m²). A ground scanner sees undersides, gear bays and low sides well and wing and fuselage tops poorly. A drone sees tops and high sides and must never fly under the object. Each platform covers what the other cannot reach safely, and the 3 to 6 m side band is scanned by both, which gives the overlap that ties the two clouds together.
+
+This is also a business choice, not only a score choice. A hangar scanning service meets more than one job: aircraft, rockets beside walls, machines, parts on stands, structures taller than any mast. A ground robot alone fails on tall or wall-backed objects; a drone alone fails under wings and on undersides. We budget for one ground robot and two drones. Compact jobs can leave drones parked. A single specialised rig may score higher on this test set and still be the wrong product to operate."""
+
+[[writeup]]
+heading = "Scan strategy"
+body = """The envelope drives everything after discovery. Space the cameras rule out is free to move in. Candidate and unresolved space, inflated by a safety margin, is keep-out for every vehicle, but the cameras can miss thin obstacles.
+
+Spot: candidate stations on a 2 m floor grid within 25 m of the envelope. A station is kept if its base clears every low search cell and its scanner head clears the map and the envelope; this is how the planner finds drivable space under a wing. A greedy set cover adds stations by newly dense target faces (expected point spacing 4 mm or better, with the map and envelope as occluders) until a station adds under 1 %. At each stop the VZ-600i scans only the window that covers that station's targets: its ROS 2 driver sets the window's start, stop and step angles. A window takes about 5 to 20 s of scanning at 3 mm spacing, plus about 70 s of setup, start and stop per stop (a conservative model; RIEGL material suggests 7 to 12 s, so Spot's times are pessimistic), against about 6 minutes for a full dome, so Spot fit 9 to 19 stops versus 3 or 4 X9 full domes in a separate 32-minute ground study.
+
+Drones: plan against what Spot's plan leaves (its per-face residual), so they fly only where the ground cannot see: mostly up-facing and high surfaces. Captures sit at the scanner's working distance along each target's normal, in free space only and never under the object. The scanner is fixed 45° down and the drone yaws to aim. A LightWare SF45/B lidar on each drone brakes it and holds short of anything the plan missed; the capture is then skipped. The planner dispatches one or two drones from the predicted residual area and the time one pack allows (at least one always flies, since a predicted-empty residual left the battery tray's bays unscanned; that lone drone finishes by Spot's planned return); active drones split the residual into bands. Each flies one battery pair per scan, with no dock, and keeps a 21.3 % reserve after the flight home.
+
+The vehicles run in parallel and all finish at home in the SE corner. The drones' battery sets the end of the scan, about 30 minutes; Spot stops earlier when no station adds new dense surface."""
+
+[[writeup]]
+heading = "Position estimation"
+body = """No pose is read from the simulator. Every sensor and platform pose is estimated from simulated measurements with realistic noise.
+• Fixed cameras: installation survey poses. The crane position used to mask the bridge comes from its controller with σ 50 mm.
+• Ground robot: it stops to scan, and the scanner resects its pose from surveyed wall targets in its own scan. Measured on the 787: 0.3 to 0.8 mm and under 7 arcseconds per station, with no odometry in the loop.
+• Drones: an onboard navigation camera resects on the surveyed wall targets at every hover and feeds the autopilot; overlap ICP between captures and anchor terms to Spot's cloud refine it. No total station or tether. Measured on the concave machine: 2.5 mm RMS, 4 mm p95 at the capture footprint. On the 20 m guyed mast, where few targets are in view from high up, the camera alone gave 11 to 17 mm and ICP plus the ground anchor carried the rest. Onboard odometry alone was off by 86 to 330 mm and is never used as an anchor."""
+
+[[writeup]]
+heading = "Registration and merging"
+body = """Every vehicle is tied to the same surveyed target network, so its cloud starts in the hangar frame. Spot's stations are the anchor: their estimated poses stay fixed during fusion. Each drone capture is adjusted jointly with its navigation-camera fix, drone-drone overlap ICP and anchor terms that pull it onto Spot's cloud where they overlap; a capture that disagrees with the anchor by more than three sigma keeps its camera-only pose. In a separate rover study with a 7.1 mm total-station offset, anchoring cut drone footprint RMS from 7.2 to 2.0 mm and merged RMS from 2.65 to 0.91 mm.
+
+Merging: transform each scan by its estimated pose, crop to the envelope's candidate and unresolved space plus a margin (this removes floor, walls and hangar structure without reading truth), and merge on a 1.5 mm voxel grid with inverse-variance weights, stepping the voxel up to at most 4 mm if the PLY must shrink for the hosted run. Every point keeps its vehicle, sensor and scan. No point is inferred, interpolated or meshed. The robots never touch the object by plan. Any contact along a swept path is detected and logged as a collision by the simulator."""
+
+[[writeup]]
+heading = "Results so far"
+body = """Simulation of the full system (eight cameras, Spot with the VZ-600i, and one or two Spirits as the planner dispatches them), scored by our own Judge against the object mesh at 3 mm and 100 mm (both reported because the brief and the results page differ). Two revisions, kept apart: the frozen baseline at commit c436e50, and the one-drone-floor correction at aa64f33 (c436e50 plus a rule that at least one drone always flies, made after the freeze because with no drone the battery tray's bay floors got no points). The air compressor, battery tray and truck cap rows were rerun at aa64f33; every other row is the c436e50 baseline. Seed 7, placement a, 200,000 Judge samples. Times include the return to the pads and exclude compute. No contact was logged in any run (object, hangar, drone-to-drone and Spot-to-drone are all checked).
+• Marine propeller (1 drone): 91.6 % at 3 mm, 97.9 % at 100 mm, 1.96 mm RMS, 24.3 minutes.
+• Portable air compressor (1 drone): 77.7 % / 99.5 %, 2.78 mm, 10.5 minutes.
+• Engine inlet ring (2): 74.8 % / 85.9 %, 2.77 mm, 16.0 minutes.
+• ABB IRB 6700 arm (1): 71.9 % / 97.3 %, 2.27 mm, 14.4 minutes.
+• Perseverance rover (1): 69.5 % / 98.0 %, 2.40 mm, 22.9 minutes.
+• Global Hawk UAV (2): 68.8 % / 85.7 %, 1.99 mm, 26.7 minutes.
+• Welded battery tray (1): 64.6 % / 99.2 %, 2.92 mm, 13.0 minutes.
+• Pickup truck cap (1): 63.1 % / 100 %, 3.15 mm, 15.7 minutes.
+• Ship hull block (2): 42.7 % / 77.6 %, 3.21 mm, 28.0 minutes.
+• 787 stress case (2): 36.2 % / 86.9 %, 2.11 mm, 25.9 minutes. Finishing its tops would take about 30 one-pack drone sorties, so the system is not sized on it.
+Known limits, reported rather than hidden: process vessel 36.1 % / 82.2 %, patrol vessel 33.9 % / 66.6 %, Space Shuttle orbiter 32.6 % / 71.3 % (large objects: one battery's views reach about a third at 3 mm); crawler-transporter 7.7 % / 40.4 % (hall-filling); steel truss bridge 0.8 % / 1.8 % (thin open lattice; Spot planned no stops, cause not yet diagnosed).
+Held-out placement b, same code (cloud cross-check, 50,000 samples): small part 82.1 % / 100 % (with the one-drone floor, aa64f33), concave machine 71.1 % / 98.6 %, guyed mast 87.0 % / 96.5 %, all with 0 contacts. Small-part b was opened once earlier and led to a drone deconfliction fix; the other placements were not tuned on.
+Discovery keeps 100 % of every non-thin object's true surface inside the envelope with no false positives on the empty hangar; guy wires thinner than a pixel are the known loss. At 3 mm the result is bound by viewpoints more than by pose error: with zero pose and range error, a sparser concave-machine plan gained only 2.5 points. Fixed-scanner fallback on the 787: 85.2 % / 95.8 %, kept as insurance only."""
+
+[[writeup]]
+heading = "Premium hardware: cost against benefit"
+body = """Each premium line carries its justification in the Notes column. The reasoning behind them:
+• RIEGL VZ-600i on Spot: the only survey-grade scanner found with an open API for windowed scans. In a 32-minute ground study it fit 9 to 19 stops versus 3 to 4 X9 full domes, gaining 3.2 to 20.8 percentage points at 3 mm. Its price is not published; the BOM carries an estimate from a government purchase ceiling.
+• Spot: walks stairs, steps and ramps and carries the scanner close under objects; the wheeled alternative tied on coverage but cannot leave a flat floor.
+• Two Ascent Spirits with structured light: plain matte surfaces defeat photogrammetry, so the drones carry an active scanner. Small coaxial airframes with guarded rotors make a bump survivable, and the second drone finishes tall objects within one battery.
+• High-resolution roof cameras: a tight envelope needs several cameras looking down on every surface; the chosen layout lifts the 787's up-facing surface seen by two or more cameras from 20 % to 96 % over the previous layout.
+• Left out on purpose: total stations (the drones' own cameras on the wall targets were as good on feature-rich objects), tethers (collision risk) and drone docks.
+System total: $458k point estimate, $365k to $602k. About $239k of it rests on estimates (the scanner, drones, Spot Dock, survey and install labour, custom parts), which are marked as estimates in the BOM."""
+
+[[writeup]]
+heading = "How it was engineered"
+body = """The system was built by parallel AI agents (Claude and Codex) directed by one engineer. Each architecture was explored in its own thread and scored on the same cases by the same Judge, at a stated level of realism (ideal viewpoints, commercial sensor, or executable with estimated poses), so rows of different realism were never compared as equals. A shared ledger records who owns which files, each handoff with its last passing command, and every disagreement with the test that would settle it. Only decisions quoted from the engineer are binding; agent conventions are labelled as such.
+
+Pre-handoff checks include lint, type checks, import contracts that enforce the truth firewall, a generated module graph, repo-standard checks, and the test suite. Independent reviewer agents check each handoff, the user interface, and compliance: a rules audit maps every published challenge rule to the test or file that meets it."""
+
+[[writeup]]
+heading = "Limits and open items"
+body = """• Results are from simulation with derated commercial specs, on our own synthetic test objects; the separate example suite includes severe misses on the truss bridge and crawler-transporter.
+• VZ-600i window times are derived from the datasheet; RIEGL has not confirmed per-window overhead or pattern limits.
+• Prices for the VZ-600i, Ascent Spirit and Spot Dock are estimates; vendors sell on quote only.
+• Thin features under one camera pixel can be lost at discovery; the envelope keeps them unresolved when it can, not ruled out.
+• Drone obstacle avoidance is idealised. The Sim brakes the drone for any obstacle of any size within 20 m in any direction. The real SF45/B scans a single plane (up to 320°, 0.2 to 50 m, ±5 to 10 cm), so it would miss obstacles above or below that plane, and its detection of 4 to 6 mm wires is unverified. The envelope keep-out remains the primary protection.
+• Collision checks use simplified bodies (spheres and capsules, not product meshes) sampled along the trajectories, so a brief contact between samples or by a part outside the body can be missed.
+• Truth separation is by process, working directory and import contracts, not an OS sandbox: System runs as the same user. Code review and the import contracts show it never reads truth; they do not make it impossible."""

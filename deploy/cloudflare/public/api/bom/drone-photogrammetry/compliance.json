@@ -1,0 +1,67 @@
+{
+ "schema": "hsc.compliance/1",
+ "assembly": "drone-photogrammetry",
+ "stage": "research",
+ "status": "warn",
+ "sensor_count": {
+  "yes": 10.0,
+  "unclear": 0.0,
+  "no": 0.0
+ },
+ "checks": [
+  {
+   "id": "R4-count",
+   "rule": "Rule 4: at most 20 perception sensors",
+   "status": "pass",
+   "detail": ""
+  },
+  {
+   "id": "R4-unclear",
+   "rule": "Rule 4: still at most 20 if unclear ones count",
+   "status": "pass",
+   "detail": ""
+  },
+  {
+   "id": "R2-datasheet",
+   "rule": "Rule 2: datasheet link per sensor",
+   "status": "pass",
+   "detail": ""
+  },
+  {
+   "id": "R2-noise",
+   "rule": "Rule 2: noise or accuracy per range sensor, resolution per camera",
+   "status": "pass",
+   "detail": ""
+  },
+  {
+   "id": "R3-battery",
+   "rule": "Rule 3: runtime and charge time per battery platform",
+   "status": "pass",
+   "detail": ""
+  },
+  {
+   "id": "R13-priced",
+   "rule": "Rule 13: every line priced with a source",
+   "status": "pass",
+   "detail": ""
+  },
+  {
+   "id": "R13-premium",
+   "rule": "Rule 13: premium lines (>= $10,000) justified",
+   "status": "pass",
+   "detail": ""
+  },
+  {
+   "id": "R16-models",
+   "rule": "Rule 16: product model (URDF/CAD) per sensor and platform",
+   "status": "warn",
+   "detail": "axis-q1809-le, dji-zenmuse-p1"
+  },
+  {
+   "id": "selected",
+   "rule": "Every product is marked selected in the catalogue",
+   "status": "warn",
+   "detail": "dji-matrice-400, dji-tb100-bs100, dji-zenmuse-p1, hoodman-hdlp-5"
+  }
+ ]
+}

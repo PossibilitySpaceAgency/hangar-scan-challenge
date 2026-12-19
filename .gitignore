@@ -1,0 +1,55 @@
+# .local/ holds gated challenge data only: site/ (map, digest, sample BOM) and objects/ (test
+# meshes) are tracked for cloud sessions (D16). Agent notes, audits and research live in agents/.
+/.local/*
+!/.local/objects/
+!/.local/site/
+/.local/participant-access.md
+/.local/cad/
+/.local/downloads/
+/.local/objects/*/raw/
+/.local/objects/.pydeps/
+/.local/**/*.npz
+/.local/**/__pycache__/
+.venv/
+__pycache__/
+.pytest_cache/
+.ruff_cache/
+.hypothesis/
+.import_linter_cache/
+*.egg-info/
+/sample-bom.pdf
+/runs/
+.DS_Store
+
+# Local credentials and machine-specific settings
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+/.claude/settings.local.json
+
+# Keep challenge downloads and experiment output local
+/assets/
+/downloads/
+/private.json
+*.[Ss][Tt][Ll]
+*.[Pp][Ll][Yy]
+*.zip
+*.3mf
+*.step
+*.obj
+
+# Generated build and test artifacts
+node_modules/
+/build/
+/dist/
+.coverage*
+*.py[cod]
+*.so
+*.dylib
+
+# Small meshes cloud sessions need (D10); vehicle-group is 42 MB and stays local
+!/.local/site/assets/*.stl
+!/.local/objects/*/model.stl
+/.local/objects/vehicle-group/model.stl

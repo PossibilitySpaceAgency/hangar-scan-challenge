@@ -1,0 +1,320 @@
+[
+ {
+  "run": "battery-tray",
+  "judge_3mm": 0.64565,
+  "judge_rms_mm": 2.9205937564584783,
+  "before": {
+   "verdict": "review",
+   "grade3": 0.205,
+   "unverified": 0.7983,
+   "open": [
+    "unverified",
+    "uncertainty",
+    "gaps"
+   ],
+   "action": "Send the drone to face F9 (top at (6.7, 5.2, 0.7) m): the cameras flagged it, the scan measured no surface there. 24 m\u00b2 of flagged faces are unverified in all; start with the largest."
+  },
+  "after": {
+   "verdict": "pass",
+   "grade3": 0.752,
+   "unverified": 0.0,
+   "open": [],
+   "action": "Release the scan: every check passed."
+  }
+ },
+ {
+  "run": "air-compressor",
+  "judge_3mm": 0.78923,
+  "judge_rms_mm": 2.4688653799920917,
+  "before": {
+   "verdict": "review",
+   "grade3": 0.331,
+   "unverified": 0.7705,
+   "open": [
+    "unverified",
+    "uncertainty",
+    "gaps"
+   ],
+   "action": "Send the drone to face F7 (top at (-7.1, -11.1, 0.7) m): the cameras flagged it, the scan measured no surface there. 24 m\u00b2 of flagged faces are unverified in all; start with the largest."
+  },
+  "after": {
+   "verdict": "pass",
+   "grade3": 0.789,
+   "unverified": 0.0082,
+   "open": [],
+   "action": "Release the scan: every check passed."
+  }
+ },
+ {
+  "run": "industrial-arm",
+  "judge_3mm": 0.720405,
+  "judge_rms_mm": 2.280352133613013,
+  "before": {
+   "verdict": "review",
+   "grade3": 0.371,
+   "unverified": 0.7418,
+   "open": [
+    "unverified",
+    "uncertainty",
+    "gaps"
+   ],
+   "action": "Send the ground robot to face F9 (\u2212x at (7.0, 6.5, 1.0) m): the cameras flagged it, the scan measured no surface there. 34 m\u00b2 of flagged faces are unverified in all; start with the largest."
+  },
+  "after": {
+   "verdict": "review",
+   "grade3": 0.807,
+   "unverified": 0.0275,
+   "open": [
+    "gaps"
+   ],
+   "action": "Look into gap G5 (1 m\u00b3 at (4.7, 7.0, 0.2) m): no returns, so a part could hide there."
+  }
+ },
+ {
+  "run": "truck-cap",
+  "judge_3mm": 0.63929,
+  "judge_rms_mm": 2.4861809409436195,
+  "before": {
+   "verdict": "review",
+   "grade3": 0.341,
+   "unverified": 0.7735,
+   "open": [
+    "unverified",
+    "uncertainty",
+    "gaps"
+   ],
+   "action": "Send the drone to face F8 (top at (-19.0, 6.9, 0.7) m): the cameras flagged it, the scan measured no surface there. 35 m\u00b2 of flagged faces are unverified in all; start with the largest."
+  },
+  "after": {
+   "verdict": "pass",
+   "grade3": 0.786,
+   "unverified": 0.0,
+   "open": [],
+   "action": "Release the scan: every check passed."
+  }
+ },
+ {
+  "run": "marine-propeller",
+  "judge_3mm": 0.91504,
+  "judge_rms_mm": 1.9730454987975607,
+  "before": {
+   "verdict": "review",
+   "grade3": 0.363,
+   "unverified": 0.5103,
+   "open": [
+    "unverified",
+    "uncertainty",
+    "gaps"
+   ],
+   "action": "Send the ground robot to face F2 (+x at (16.8, 9.3, 0.5) m): the cameras flagged it, the scan measured no surface there. 31 m\u00b2 of flagged faces are unverified in all; start with the largest."
+  },
+  "after": {
+   "verdict": "pass",
+   "grade3": 0.803,
+   "unverified": 0.0412,
+   "open": [],
+   "action": "Release the scan: every check passed."
+  }
+ },
+ {
+  "run": "small-part",
+  "judge_3mm": 0.73087,
+  "judge_rms_mm": 1.8667591710714386,
+  "before": {
+   "verdict": "review",
+   "grade3": 0.254,
+   "unverified": 0.2778,
+   "open": [
+    "unverified",
+    "uncertainty",
+    "gaps"
+   ],
+   "action": "Send the ground robot to face F6 (\u2212x at (4.5, 5.0, 1.2) m): the cameras flagged it, the scan measured no surface there. 4 m\u00b2 of flagged faces are unverified in all; start with the largest."
+  },
+  "after": {
+   "verdict": "pass",
+   "grade3": 0.783,
+   "unverified": 0.037,
+   "open": [],
+   "action": "Release the scan: every check passed."
+  }
+ },
+ {
+  "run": "concave-machine",
+  "judge_3mm": 0.692265,
+  "judge_rms_mm": 2.413674271770148,
+  "before": {
+   "verdict": "review",
+   "grade3": 0.246,
+   "unverified": 0.6826,
+   "open": [
+    "unverified",
+    "uncertainty",
+    "gaps"
+   ],
+   "action": "Send the ground robot to face F16 (+y at (9.2, -5.6, 0.8) m): the cameras flagged it, the scan measured no surface there. 50 m\u00b2 of flagged faces are unverified in all; start with the largest."
+  },
+  "after": {
+   "verdict": "review",
+   "grade3": 0.76,
+   "unverified": 0.0034,
+   "open": [
+    "gaps"
+   ],
+   "action": "Look into gap G4 (6 m\u00b3 at (3.5, -11.5, 0.3) m): no returns, so a part could hide there."
+  }
+ },
+ {
+  "run": "truss-bridge",
+  "judge_3mm": 0.00756,
+  "judge_rms_mm": 3.042982920792559,
+  "before": {
+   "verdict": "review",
+   "grade3": 0.083,
+   "unverified": 0.9971,
+   "open": [
+    "unverified",
+    "uncertainty",
+    "gaps"
+   ],
+   "action": "Send the ground robot to face F0 (underside at (18.9, -7.2, 8.9) m): the cameras flagged it, the scan measured no surface there. 19496 m\u00b2 of flagged faces are unverified in all; start with the largest."
+  },
+  "after": {
+   "verdict": "fail",
+   "grade3": 0.764,
+   "unverified": 0.9937,
+   "open": [
+    "unverified",
+    "gaps"
+   ],
+   "action": "Send the ground robot to face F0 (underside at (18.9, -7.2, 8.9) m): the cameras flagged it, the scan measured no surface there. 19431 m\u00b2 of flagged faces are unverified in all; start with the largest."
+  }
+ },
+ {
+  "run": "plate",
+  "judge_3mm": 0.394655,
+  "judge_rms_mm": 1.7604541748663296,
+  "before": {
+   "verdict": "fail",
+   "grade3": 0.303,
+   "unverified": 0.163,
+   "open": [
+    "found",
+    "contacts",
+    "unverified",
+    "uncertainty",
+    "gaps"
+   ],
+   "action": "Inspect the object for damage at (-16.5, -17.0, 0.1) m (ground robot (station 9) hit object; 3 contact(s) in all) before releasing the scan."
+  },
+  "after": {
+   "verdict": "fail",
+   "grade3": 0.77,
+   "unverified": 0.0,
+   "open": [
+    "found",
+    "contacts",
+    "gaps"
+   ],
+   "action": "Inspect the object for damage at (-16.5, -17.0, 0.1) m (ground robot (station 9) hit object; 3 contact(s) in all) before releasing the scan."
+  }
+ },
+ {
+  "run": "corner",
+  "judge_3mm": 0.0,
+  "judge_rms_mm": null,
+  "before": {
+   "verdict": "fail",
+   "grade3": null,
+   "unverified": 0.0,
+   "open": [
+    "found",
+    "uncertainty"
+   ],
+   "action": "Do not release: no object surface was measured. Explore the 1245 m\u00b3 the cameras could not clear (blind corners, small parts) with the ground robot and drone, then rescan."
+  },
+  "after": {
+   "verdict": "fail",
+   "grade3": null,
+   "unverified": 0.0,
+   "open": [
+    "found",
+    "uncertainty"
+   ],
+   "action": "Do not release: no object surface was measured. Explore the 1245 m\u00b3 the cameras could not clear (blind corners, small parts) with the ground robot and drone, then rescan."
+  }
+ },
+ {
+  "run": "tiny",
+  "judge_3mm": 0.0,
+  "judge_rms_mm": null,
+  "before": {
+   "verdict": "fail",
+   "grade3": null,
+   "unverified": 0.0,
+   "open": [
+    "found",
+    "uncertainty"
+   ],
+   "action": "Do not release: no object surface was measured. Explore the 1248 m\u00b3 the cameras could not clear (blind corners, small parts) with the ground robot and drone, then rescan."
+  },
+  "after": {
+   "verdict": "fail",
+   "grade3": null,
+   "unverified": 0.0,
+   "open": [
+    "found",
+    "uncertainty"
+   ],
+   "action": "Do not release: no object surface was measured. Explore the 1248 m\u00b3 the cameras could not clear (blind corners, small parts) with the ground robot and drone, then rescan."
+  }
+ },
+ {
+  "run": "wall",
+  "judge_3mm": 0.596915,
+  "judge_rms_mm": 2.161504568054535,
+  "before": {
+   "verdict": "review",
+   "grade3": 0.334,
+   "unverified": 0.533,
+   "open": [
+    "unverified",
+    "uncertainty",
+    "gaps"
+   ],
+   "action": "Send the ground robot to face F7 (\u2212x at (36.3, -0.9, 1.1) m): the cameras flagged it, the scan measured no surface there. 26 m\u00b2 of flagged faces are unverified in all; start with the largest."
+  },
+  "after": {
+   "verdict": "review",
+   "grade3": 0.806,
+   "unverified": 0.1624,
+   "open": [
+    "unverified"
+   ],
+   "action": "Send the ground robot to face F12 (\u2212y at (39.0, -1.8, 1.3) m): the cameras flagged it, the scan measured no surface there. 8 m\u00b2 of flagged faces are unverified in all; start with the largest."
+  }
+ },
+ {
+  "run": "small",
+  "judge_3mm": 0.66771,
+  "judge_rms_mm": 1.6933284528187693,
+  "before": {
+   "verdict": "review",
+   "grade3": 0.373,
+   "unverified": 0.2778,
+   "open": [
+    "unverified",
+    "uncertainty",
+    "gaps"
+   ],
+   "action": "Send the ground robot to face F6 (\u2212x at (4.5, 5.0, 1.2) m): the cameras flagged it, the scan measured no surface there. 4 m\u00b2 of flagged faces are unverified in all; start with the largest."
+  },
+  "after": {
+   "verdict": "pass",
+   "grade3": 0.739,
+   "unverified": 0.0926,
+   "open": [],
+   "action": "Release the scan: every check passed."
+  }
+ }
+]

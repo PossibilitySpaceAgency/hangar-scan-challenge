@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GMR-HSC-UI</title>
+</head>
+<body>
+<div class="topbar" role="banner">
+  <a class="brand" aria-label="Open Blueprint" data-hint="Open Blueprint" id="blueprint" data-plan-id="SHELL.map" href="/arch/system-map.html#tab=plan" aria-haspopup="dialog" aria-controls="blueprint-window"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="var(--gold)" stroke-width="2.3" aria-hidden="true"><path d="M3 10V6l9-4 9 4v4M3 14v4l9 4 9-4v-4M1 12h22M12 15v6"/></svg></a>
+  <button class="cv" id="input-tab" aria-haspopup="dialog" data-plan-id="SHELL.run" data-hint="Choose an example object, open a recent scan or upload an STL"><b id="object-name">UPLOAD</b></button>
+  <nav class="cvs" id="stages" data-plan-id="SHELL.strip" aria-label="Workflow stages"></nav>
+  <span class="grow"></span>
+  <div class="utilities">
+    <button class="cv" id="bom-tab" data-plan-id="SHELL.bom" aria-controls="bom" aria-expanded="false" aria-haspopup="dialog">BOM</button>
+    <div class="acts">
+      <button class="cv utility" id="report-btn" data-plan-id="SHELL.report" data-report="" aria-haspopup="dialog" aria-label="Run report" data-hint="Run report">Report</button>
+      <button class="cv utility" id="trade-btn" data-plan-id="SHELL.trade" data-trade="" aria-haspopup="dialog" aria-label="Compare trade studies" data-hint="Trade studies">Compare</button>
+      <button class="cv utility" id="rules-btn" data-plan-id="SHELL.rules" aria-haspopup="dialog" aria-controls="rules" aria-label="Challenge rules" data-hint="Challenge rules">Rules</button>
+      <label class="cv utility" id="theme"><span></span><select aria-label="Theme"><option value="auto">System</option><option value="light">Light</option><option value="dark">Dark</option></select></label>
+    </div>
+  </div>
+</div>
+<aside id="bom" aria-label="Bill of materials" hidden></aside>
+<main id="workspace">
+  <div class="vp"></div>
+  <aside class="float" id="left" aria-label="Stage controls"></aside>
+  <aside class="float" id="right" aria-label="Outputs"></aside>
+  <div class="toolbar" id="tools" role="toolbar" aria-label="View and layers"></div>
+</main>
+<div class="dock" id="dock" data-plan-id="SHELL.dock" role="contentinfo" aria-label="Simulation and playback"><div id="dock-controls"></div></div>
+<dialog id="blueprint-window" aria-labelledby="blueprint-title">
+  <form method="dialog" class="secondary-header"><h2 id="blueprint-title">Blueprint</h2><button class="secondary-close" aria-label="Close Blueprint"></button></form>
+  <iframe title="Blueprint views"></iframe>
+</dialog>
+<dialog id="input" aria-labelledby="input-title">
+  <form method="dialog"><h2 id="input-title">Choose an object</h2><button>Close</button></form>
+  <h3>Upload an object</h3>
+  <div id="upload-row"><input type="file" id="upload-stl" aria-label="Choose STL" accept=".stl" disabled><button id="start-scan" disabled>Start scan</button></div>
+  <span id="upload-note"></span><div role="status" id="input-message"></div>
+  <h3>Recent scans</h3><div id="history"></div>
+  <h3>Example objects</h3><div id="examples"></div>
+</dialog>
+<dialog id="rules" aria-labelledby="rules-title">
+  <form method="dialog" class="secondary-header"><h2 id="rules-title">Challenge rules</h2><button class="secondary-close" aria-label="Close"></button></form>
+  <div class="rules-search"><input type="search" id="rules-q" placeholder="Search rules" aria-label="Search rules" aria-controls="rules-list" autofocus></div>
+  <div class="rules-body">
+    <details class="readiness"><summary>Submission readiness</summary><div></div></details>
+    <div id="rules-list"></div>
+  </div>
+</dialog>
+<script type="module" src="/src/main.js"></script>
+</body>
+</html>

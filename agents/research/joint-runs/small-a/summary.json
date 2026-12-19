@@ -1,0 +1,1666 @@
+{
+ "object": "small-part/model.stl",
+ "placement": {
+  "x_m": 5.0,
+  "y_m": 5.0,
+  "yaw_deg": 0.0,
+  "z_m": 0.0
+ },
+ "stage": "ground-drone",
+ "stage_config": "ground-drone.json",
+ "points": 958182,
+ "sensors": [
+  "ground:riegl-vz-600i",
+  "drone:photoneo-motioncam3d-l"
+ ],
+ "envelope_m3": {
+  "excluded": 20622.375,
+  "ruled_out": 156559.0,
+  "candidate": 2.25,
+  "unresolved": 1376.375
+ },
+ "rays": 115261677,
+ "scan_time_s": {
+  "cameras": 2.0,
+  "rounds": [
+   1011.5,
+   127.3,
+   466.4
+  ],
+  "total": 1013.5,
+  "upper_bound": 1013.5,
+  "per_platform": {
+   "ground": 1011.5,
+   "drone": 593.7
+  },
+  "note": "Ground and drone in parallel from home (SE); the slower robot's return ends the scan. Compute excluded."
+ },
+ "collisions": [],
+ "collision_rounds_checked": 3,
+ "rounds": 3,
+ "pose_error": {
+  "ground/riegl-vz-600i/0": {
+   "position_mm": 0.51,
+   "rotation_arcsec": 1.1
+  },
+  "ground/riegl-vz-600i/1": {
+   "position_mm": 0.34,
+   "rotation_arcsec": 3.6
+  },
+  "ground/riegl-vz-600i/2": {
+   "position_mm": 0.46,
+   "rotation_arcsec": 1.9
+  },
+  "ground/riegl-vz-600i/3": {
+   "position_mm": 0.37,
+   "rotation_arcsec": 1.3
+  },
+  "ground/riegl-vz-600i/4": {
+   "position_mm": 0.45,
+   "rotation_arcsec": 1.7
+  },
+  "ground/riegl-vz-600i/5": {
+   "position_mm": 0.65,
+   "rotation_arcsec": 1.2
+  },
+  "ground/riegl-vz-600i/6": {
+   "position_mm": 0.42,
+   "rotation_arcsec": 2.0
+  },
+  "ground/riegl-vz-600i/7": {
+   "position_mm": 0.5,
+   "rotation_arcsec": 1.7
+  },
+  "ground/riegl-vz-600i/8": {
+   "position_mm": 0.71,
+   "rotation_arcsec": 0.7
+  },
+  "ground/riegl-vz-600i/9": {
+   "position_mm": 1.01,
+   "rotation_arcsec": 3.0
+  },
+  "drone/photoneo-motioncam3d-l/0": {
+   "position_mm": 6.67,
+   "rotation_arcsec": 24.7,
+   "footprint_mm": 6.677254130499182
+  },
+  "drone/photoneo-motioncam3d-l/1": {
+   "position_mm": 2.0,
+   "rotation_arcsec": 118.3,
+   "footprint_mm": 2.0263274234856095
+  },
+  "drone/photoneo-motioncam3d-l/2": {
+   "position_mm": 3.84,
+   "rotation_arcsec": 44.3,
+   "footprint_mm": 3.7238182319159634
+  },
+  "drone/photoneo-motioncam3d-l/3": {
+   "position_mm": 0.81,
+   "rotation_arcsec": 147.4,
+   "footprint_mm": 1.4148216540630032
+  },
+  "drone/photoneo-motioncam3d-l/4": {
+   "position_mm": 2.0,
+   "rotation_arcsec": 29.4,
+   "footprint_mm": 2.046304612373272
+  },
+  "drone/photoneo-motioncam3d-l/5": {
+   "position_mm": 3.23,
+   "rotation_arcsec": 45.5,
+   "footprint_mm": 3.2949410458751878
+  },
+  "drone/photoneo-motioncam3d-l/6": {
+   "position_mm": 3.8,
+   "rotation_arcsec": 92.7,
+   "footprint_mm": 3.739608862952056
+  },
+  "drone/photoneo-motioncam3d-l/7": {
+   "position_mm": 4.02,
+   "rotation_arcsec": 15.4,
+   "footprint_mm": 3.9721568432203798
+  },
+  "drone/photoneo-motioncam3d-l/8": {
+   "position_mm": 0.83,
+   "rotation_arcsec": 92.2,
+   "footprint_mm": 0.9138274241072134
+  },
+  "drone/photoneo-motioncam3d-l/9": {
+   "position_mm": 2.11,
+   "rotation_arcsec": 196.5,
+   "footprint_mm": 2.4724533967683495
+  },
+  "drone/photoneo-motioncam3d-l/10": {
+   "position_mm": 4.88,
+   "rotation_arcsec": 35.2,
+   "footprint_mm": 4.884607923990638
+  },
+  "drone/photoneo-motioncam3d-l/11": {
+   "position_mm": 0.75,
+   "rotation_arcsec": 169.3,
+   "footprint_mm": 0.4001030042879127
+  },
+  "drone/photoneo-motioncam3d-l/12": {
+   "position_mm": 2.9,
+   "rotation_arcsec": 98.0,
+   "footprint_mm": 2.664766377306733
+  },
+  "drone/photoneo-motioncam3d-l/13": {
+   "position_mm": 0.54,
+   "rotation_arcsec": 91.3,
+   "footprint_mm": 0.7580561545808869
+  },
+  "drone/photoneo-motioncam3d-l/14": {
+   "position_mm": 1.01,
+   "rotation_arcsec": 84.4,
+   "footprint_mm": 0.6807583205525563
+  },
+  "drone/photoneo-motioncam3d-l/15": {
+   "position_mm": 2.21,
+   "rotation_arcsec": 36.0,
+   "footprint_mm": 2.219106802587641
+  },
+  "drone/photoneo-motioncam3d-l/16": {
+   "position_mm": 1.3,
+   "rotation_arcsec": 43.5,
+   "footprint_mm": 1.2875554969764624
+  },
+  "drone/photoneo-motioncam3d-l/17": {
+   "position_mm": 3.13,
+   "rotation_arcsec": 14.6,
+   "footprint_mm": 3.1214856307717485
+  },
+  "drone/photoneo-motioncam3d-l/18": {
+   "position_mm": 3.0,
+   "rotation_arcsec": 66.1,
+   "footprint_mm": 3.0086027579875143
+  },
+  "drone/photoneo-motioncam3d-l/19": {
+   "position_mm": 1.61,
+   "rotation_arcsec": 116.7,
+   "footprint_mm": 1.65849060462806
+  },
+  "drone/photoneo-motioncam3d-l/20": {
+   "position_mm": 2.02,
+   "rotation_arcsec": 39.8,
+   "footprint_mm": 2.0304113705537965
+  },
+  "drone/photoneo-motioncam3d-l/21": {
+   "position_mm": 1.3,
+   "rotation_arcsec": 66.1,
+   "footprint_mm": 1.2971410840422377
+  },
+  "drone/photoneo-motioncam3d-l/22": {
+   "position_mm": 3.3,
+   "rotation_arcsec": 110.5,
+   "footprint_mm": 3.234846513719658
+  },
+  "drone/photoneo-motioncam3d-l/23": {
+   "position_mm": 2.67,
+   "rotation_arcsec": 27.2,
+   "footprint_mm": 2.5811490293856787
+  },
+  "drone/photoneo-motioncam3d-l/24": {
+   "position_mm": 1.41,
+   "rotation_arcsec": 72.5,
+   "footprint_mm": 1.4610048609373725
+  },
+  "drone/photoneo-motioncam3d-l/25": {
+   "position_mm": 2.37,
+   "rotation_arcsec": 32.2,
+   "footprint_mm": 2.404957682321839
+  },
+  "drone/photoneo-motioncam3d-l/26": {
+   "position_mm": 1.8,
+   "rotation_arcsec": 50.9,
+   "footprint_mm": 1.9049166506870638
+  },
+  "drone/photoneo-motioncam3d-l/27": {
+   "position_mm": 2.0,
+   "rotation_arcsec": 41.6,
+   "footprint_mm": 1.9696170405857247
+  },
+  "drone/photoneo-motioncam3d-l/28": {
+   "position_mm": 1.69,
+   "rotation_arcsec": 27.8,
+   "footprint_mm": 1.6729310999897182
+  },
+  "drone/photoneo-motioncam3d-l/29": {
+   "position_mm": 3.43,
+   "rotation_arcsec": 29.9,
+   "footprint_mm": 3.513090735071843
+  },
+  "drone/photoneo-motioncam3d-l/30": {
+   "position_mm": 2.48,
+   "rotation_arcsec": 177.7,
+   "footprint_mm": 2.1320675229454054
+  },
+  "drone/photoneo-motioncam3d-l/31": {
+   "position_mm": 5.38,
+   "rotation_arcsec": 98.0,
+   "footprint_mm": 5.285700992210283
+  },
+  "drone/photoneo-motioncam3d-l/32": {
+   "position_mm": 5.9,
+   "rotation_arcsec": 29.1,
+   "footprint_mm": 5.941498688267976
+  },
+  "drone/photoneo-motioncam3d-l/33": {
+   "position_mm": 3.1,
+   "rotation_arcsec": 65.7,
+   "footprint_mm": 2.982449143725245
+  },
+  "drone/photoneo-motioncam3d-l/34": {
+   "position_mm": 4.46,
+   "rotation_arcsec": 104.1,
+   "footprint_mm": 4.381784712306386
+  },
+  "drone/photoneo-motioncam3d-l/35": {
+   "position_mm": 2.45,
+   "rotation_arcsec": 49.8,
+   "footprint_mm": 2.691628849753518
+  },
+  "drone/photoneo-motioncam3d-l/36": {
+   "position_mm": 4.96,
+   "rotation_arcsec": 83.8,
+   "footprint_mm": 5.010743668900839
+  },
+  "drone/photoneo-motioncam3d-l/37": {
+   "position_mm": 4.01,
+   "rotation_arcsec": 131.3,
+   "footprint_mm": 3.5321430350440273
+  },
+  "drone/photoneo-motioncam3d-l/38": {
+   "position_mm": 1.86,
+   "rotation_arcsec": 36.8,
+   "footprint_mm": 1.931232422895596
+  },
+  "drone/photoneo-motioncam3d-l/39": {
+   "position_mm": 3.15,
+   "rotation_arcsec": 79.7,
+   "footprint_mm": 2.998977842793502
+  },
+  "drone/photoneo-motioncam3d-l/40": {
+   "position_mm": 0.53,
+   "rotation_arcsec": 58.3,
+   "footprint_mm": 0.5880384890257618
+  },
+  "drone/photoneo-motioncam3d-l/41": {
+   "position_mm": 1.6,
+   "rotation_arcsec": 100.2,
+   "footprint_mm": 1.8239140540340195
+  },
+  "drone/photoneo-motioncam3d-l/42": {
+   "position_mm": 2.0,
+   "rotation_arcsec": 110.4,
+   "footprint_mm": 1.9625521236929337
+  },
+  "drone/photoneo-motioncam3d-l/43": {
+   "position_mm": 3.37,
+   "rotation_arcsec": 116.9,
+   "footprint_mm": 3.3417177205162365
+  },
+  "drone/photoneo-motioncam3d-l/44": {
+   "position_mm": 2.68,
+   "rotation_arcsec": 19.4,
+   "footprint_mm": 2.7062596397237044
+  },
+  "drone/photoneo-motioncam3d-l/45": {
+   "position_mm": 0.66,
+   "rotation_arcsec": 25.8,
+   "footprint_mm": 0.7427405030287717
+  },
+  "drone/photoneo-motioncam3d-l/46": {
+   "position_mm": 1.17,
+   "rotation_arcsec": 58.8,
+   "footprint_mm": 1.1310743239246108
+  },
+  "drone/photoneo-motioncam3d-l/47": {
+   "position_mm": 0.99,
+   "rotation_arcsec": 86.8,
+   "footprint_mm": 0.6538796918056564
+  },
+  "drone/photoneo-motioncam3d-l/48": {
+   "position_mm": 3.01,
+   "rotation_arcsec": 95.8,
+   "footprint_mm": 3.1089693457347845
+  },
+  "drone/photoneo-motioncam3d-l/49": {
+   "position_mm": 3.68,
+   "rotation_arcsec": 76.9,
+   "footprint_mm": 3.257636444952448
+  },
+  "drone/photoneo-motioncam3d-l/50": {
+   "position_mm": 1.59,
+   "rotation_arcsec": 105.1,
+   "footprint_mm": 2.128774654643767
+  },
+  "drone/photoneo-motioncam3d-l/51": {
+   "position_mm": 3.39,
+   "rotation_arcsec": 94.2,
+   "footprint_mm": 3.5554625065255943
+  },
+  "drone/photoneo-motioncam3d-l/52": {
+   "position_mm": 5.92,
+   "rotation_arcsec": 77.1,
+   "footprint_mm": 5.648014951178161
+  },
+  "drone/photoneo-motioncam3d-l/53": {
+   "position_mm": 2.7,
+   "rotation_arcsec": 162.6,
+   "footprint_mm": 3.5114642150272988
+  },
+  "drone/photoneo-motioncam3d-l/54": {
+   "position_mm": 3.64,
+   "rotation_arcsec": 73.1,
+   "footprint_mm": 3.6235229574486505
+  },
+  "drone/photoneo-motioncam3d-l/55": {
+   "position_mm": 3.6,
+   "rotation_arcsec": 55.7,
+   "footprint_mm": 3.3981873448470252
+  },
+  "drone/photoneo-motioncam3d-l/56": {
+   "position_mm": 5.29,
+   "rotation_arcsec": 85.7,
+   "footprint_mm": 5.170583856338257
+  },
+  "drone/photoneo-motioncam3d-l/57": {
+   "position_mm": 3.05,
+   "rotation_arcsec": 54.4,
+   "footprint_mm": 3.0605435608194287
+  },
+  "drone/photoneo-motioncam3d-l/58": {
+   "position_mm": 4.52,
+   "rotation_arcsec": 67.2,
+   "footprint_mm": 4.731164934944106
+  },
+  "drone/photoneo-motioncam3d-l/59": {
+   "position_mm": 3.14,
+   "rotation_arcsec": 110.0,
+   "footprint_mm": 2.9219502648122035
+  },
+  "drone/photoneo-motioncam3d-l/60": {
+   "position_mm": 5.15,
+   "rotation_arcsec": 35.4,
+   "footprint_mm": 5.299404123836322
+  },
+  "drone/photoneo-motioncam3d-l/61": {
+   "position_mm": 1.34,
+   "rotation_arcsec": 132.0,
+   "footprint_mm": 0.9675846021404167
+  },
+  "drone/photoneo-motioncam3d-l/62": {
+   "position_mm": 3.94,
+   "rotation_arcsec": 58.1,
+   "footprint_mm": 3.928764499125132
+  },
+  "drone/photoneo-motioncam3d-l/63": {
+   "position_mm": 2.64,
+   "rotation_arcsec": 83.7,
+   "footprint_mm": 2.504635558856297
+  },
+  "drone/photoneo-motioncam3d-l/64": {
+   "position_mm": 2.06,
+   "rotation_arcsec": 81.5,
+   "footprint_mm": 1.944826059465595
+  },
+  "drone/photoneo-motioncam3d-l/65": {
+   "position_mm": 3.4,
+   "rotation_arcsec": 63.0,
+   "footprint_mm": 3.5973675496399378
+  },
+  "drone/photoneo-motioncam3d-l/66": {
+   "position_mm": 2.01,
+   "rotation_arcsec": 74.2,
+   "footprint_mm": 2.356991499713458
+  },
+  "drone/photoneo-motioncam3d-l/67": {
+   "position_mm": 1.83,
+   "rotation_arcsec": 20.9,
+   "footprint_mm": 1.769736982189582
+  },
+  "drone/photoneo-motioncam3d-l/68": {
+   "position_mm": 1.52,
+   "rotation_arcsec": 23.8,
+   "footprint_mm": 1.5794795602759433
+  },
+  "drone/photoneo-motioncam3d-l/69": {
+   "position_mm": 1.33,
+   "rotation_arcsec": 88.1,
+   "footprint_mm": 1.1990063960226158
+  },
+  "drone/photoneo-motioncam3d-l/70": {
+   "position_mm": 1.46,
+   "rotation_arcsec": 210.8,
+   "footprint_mm": 1.1629859166891858
+  },
+  "drone/photoneo-motioncam3d-l/71": {
+   "position_mm": 1.46,
+   "rotation_arcsec": 66.8,
+   "footprint_mm": 1.3472461953462078
+  },
+  "drone/photoneo-motioncam3d-l/72": {
+   "position_mm": 3.22,
+   "rotation_arcsec": 138.2,
+   "footprint_mm": 3.4172068370951116
+  },
+  "drone/photoneo-motioncam3d-l/73": {
+   "position_mm": 1.77,
+   "rotation_arcsec": 41.1,
+   "footprint_mm": 1.8191980789757076
+  },
+  "drone/photoneo-motioncam3d-l/74": {
+   "position_mm": 3.86,
+   "rotation_arcsec": 112.1,
+   "footprint_mm": 3.7082138170370285
+  },
+  "drone/photoneo-motioncam3d-l/75": {
+   "position_mm": 4.58,
+   "rotation_arcsec": 61.3,
+   "footprint_mm": 4.5141271694464615
+  },
+  "drone/photoneo-motioncam3d-l/76": {
+   "position_mm": 2.91,
+   "rotation_arcsec": 48.4,
+   "footprint_mm": 2.7999616435901777
+  },
+  "drone/photoneo-motioncam3d-l/77": {
+   "position_mm": 3.03,
+   "rotation_arcsec": 74.0,
+   "footprint_mm": 2.8484008890149766
+  },
+  "drone/photoneo-motioncam3d-l/78": {
+   "position_mm": 2.18,
+   "rotation_arcsec": 27.7,
+   "footprint_mm": 2.12981860905323
+  },
+  "drone/photoneo-motioncam3d-l/79": {
+   "position_mm": 1.4,
+   "rotation_arcsec": 20.2,
+   "footprint_mm": 1.400884230113978
+  },
+  "drone/photoneo-motioncam3d-l/80": {
+   "position_mm": 1.6,
+   "rotation_arcsec": 24.2,
+   "footprint_mm": 1.679989704813742
+  },
+  "drone/photoneo-motioncam3d-l/81": {
+   "position_mm": 2.37,
+   "rotation_arcsec": 27.5,
+   "footprint_mm": 2.347885170509879
+  },
+  "drone/photoneo-motioncam3d-l/82": {
+   "position_mm": 4.92,
+   "rotation_arcsec": 73.7,
+   "footprint_mm": 5.0414654261793395
+  },
+  "drone/photoneo-motioncam3d-l/83": {
+   "position_mm": 1.19,
+   "rotation_arcsec": 34.2,
+   "footprint_mm": 1.30681460328818
+  },
+  "drone/photoneo-motioncam3d-l/84": {
+   "position_mm": 3.75,
+   "rotation_arcsec": 146.7,
+   "footprint_mm": 3.692613109405687
+  },
+  "drone/photoneo-motioncam3d-l/85": {
+   "position_mm": 2.21,
+   "rotation_arcsec": 114.6,
+   "footprint_mm": 2.437925783045644
+  },
+  "drone/photoneo-motioncam3d-l/86": {
+   "position_mm": 3.3,
+   "rotation_arcsec": 178.1,
+   "footprint_mm": 3.3327711874363937
+  },
+  "drone/photoneo-motioncam3d-l/87": {
+   "position_mm": 1.58,
+   "rotation_arcsec": 102.6,
+   "footprint_mm": 1.7471845285294076
+  },
+  "drone/photoneo-motioncam3d-l/88": {
+   "position_mm": 3.36,
+   "rotation_arcsec": 116.3,
+   "footprint_mm": 3.574440708840379
+  },
+  "drone/photoneo-motioncam3d-l/89": {
+   "position_mm": 3.3,
+   "rotation_arcsec": 30.1,
+   "footprint_mm": 3.450799430657758
+  },
+  "drone/photoneo-motioncam3d-l/90": {
+   "position_mm": 0.96,
+   "rotation_arcsec": 63.7,
+   "footprint_mm": 1.1153894500464077
+  },
+  "drone/photoneo-motioncam3d-l/91": {
+   "position_mm": 1.1,
+   "rotation_arcsec": 85.6,
+   "footprint_mm": 0.7514792899528346
+  },
+  "drone/photoneo-motioncam3d-l/92": {
+   "position_mm": 1.06,
+   "rotation_arcsec": 50.8,
+   "footprint_mm": 0.9617763221252661
+  },
+  "drone/photoneo-motioncam3d-l/93": {
+   "position_mm": 2.82,
+   "rotation_arcsec": 42.3,
+   "footprint_mm": 2.991527698938125
+  },
+  "drone/photoneo-motioncam3d-l/94": {
+   "position_mm": 6.78,
+   "rotation_arcsec": 63.8,
+   "footprint_mm": 6.459555290260923
+  },
+  "drone/photoneo-motioncam3d-l/95": {
+   "position_mm": 2.72,
+   "rotation_arcsec": 131.7,
+   "footprint_mm": 2.453518127421127
+  },
+  "drone/photoneo-motioncam3d-l/96": {
+   "position_mm": 2.17,
+   "rotation_arcsec": 20.8,
+   "footprint_mm": 2.208676158505063
+  },
+  "drone/photoneo-motioncam3d-l/97": {
+   "position_mm": 5.72,
+   "rotation_arcsec": 99.2,
+   "footprint_mm": 5.664575793251207
+  },
+  "drone/photoneo-motioncam3d-l/98": {
+   "position_mm": 4.99,
+   "rotation_arcsec": 55.2,
+   "footprint_mm": 4.96737683140244
+  },
+  "drone/photoneo-motioncam3d-l/99": {
+   "position_mm": 5.34,
+   "rotation_arcsec": 40.9,
+   "footprint_mm": 5.4112008955958535
+  },
+  "drone/photoneo-motioncam3d-l/100": {
+   "position_mm": 1.92,
+   "rotation_arcsec": 139.4,
+   "footprint_mm": 2.2340636394830633
+  },
+  "drone/photoneo-motioncam3d-l/101": {
+   "position_mm": 1.59,
+   "rotation_arcsec": 100.7,
+   "footprint_mm": 1.5620836480362355
+  },
+  "drone/photoneo-motioncam3d-l/102": {
+   "position_mm": 2.18,
+   "rotation_arcsec": 51.3,
+   "footprint_mm": 2.125953989300062
+  },
+  "drone/photoneo-motioncam3d-l/103": {
+   "position_mm": 5.36,
+   "rotation_arcsec": 125.4,
+   "footprint_mm": 5.655333961772058
+  },
+  "drone/photoneo-motioncam3d-l/104": {
+   "position_mm": 4.3,
+   "rotation_arcsec": 156.8,
+   "footprint_mm": 3.918267492066396
+  },
+  "drone/photoneo-motioncam3d-l/105": {
+   "position_mm": 3.28,
+   "rotation_arcsec": 85.2,
+   "footprint_mm": 3.541926965776831
+  },
+  "drone/photoneo-motioncam3d-l/106": {
+   "position_mm": 2.74,
+   "rotation_arcsec": 97.2,
+   "footprint_mm": 2.3962626921175483
+  },
+  "drone/photoneo-motioncam3d-l/107": {
+   "position_mm": 2.23,
+   "rotation_arcsec": 17.0,
+   "footprint_mm": 2.171699731610259
+  },
+  "drone/photoneo-motioncam3d-l/108": {
+   "position_mm": 2.13,
+   "rotation_arcsec": 63.7,
+   "footprint_mm": 2.051877646938836
+  },
+  "drone/photoneo-motioncam3d-l/109": {
+   "position_mm": 0.88,
+   "rotation_arcsec": 52.9,
+   "footprint_mm": 0.8449084864190625
+  },
+  "drone/photoneo-motioncam3d-l/110": {
+   "position_mm": 1.7,
+   "rotation_arcsec": 84.3,
+   "footprint_mm": 1.6873936621107655
+  },
+  "drone/photoneo-motioncam3d-l/111": {
+   "position_mm": 3.91,
+   "rotation_arcsec": 174.1,
+   "footprint_mm": 4.022923551770601
+  },
+  "drone/photoneo-motioncam3d-l/112": {
+   "position_mm": 3.45,
+   "rotation_arcsec": 71.2,
+   "footprint_mm": 3.4969818795079846
+  },
+  "drone/photoneo-motioncam3d-l/113": {
+   "position_mm": 3.6,
+   "rotation_arcsec": 108.1,
+   "footprint_mm": 3.635820353882998
+  },
+  "drone/photoneo-motioncam3d-l/114": {
+   "position_mm": 1.58,
+   "rotation_arcsec": 94.4,
+   "footprint_mm": 1.369101907038492
+  },
+  "drone/photoneo-motioncam3d-l/115": {
+   "position_mm": 3.08,
+   "rotation_arcsec": 77.9,
+   "footprint_mm": 2.8421117094357453
+  },
+  "drone/photoneo-motioncam3d-l/116": {
+   "position_mm": 2.24,
+   "rotation_arcsec": 124.1,
+   "footprint_mm": 2.6070236513476974
+  },
+  "drone/photoneo-motioncam3d-l/117": {
+   "position_mm": 2.65,
+   "rotation_arcsec": 119.9,
+   "footprint_mm": 2.2434681441817657
+  },
+  "drone/photoneo-motioncam3d-l/118": {
+   "position_mm": 2.07,
+   "rotation_arcsec": 65.6,
+   "footprint_mm": 2.227994365356208
+  },
+  "drone/photoneo-motioncam3d-l/119": {
+   "position_mm": 2.78,
+   "rotation_arcsec": 107.4,
+   "footprint_mm": 2.7498153222362443
+  },
+  "drone/photoneo-motioncam3d-l/120": {
+   "position_mm": 2.96,
+   "rotation_arcsec": 161.8,
+   "footprint_mm": 2.6783572236820485
+  },
+  "drone/photoneo-motioncam3d-l/121": {
+   "position_mm": 2.27,
+   "rotation_arcsec": 83.5,
+   "footprint_mm": 1.9788166174152626
+  },
+  "drone/photoneo-motioncam3d-l/122": {
+   "position_mm": 3.26,
+   "rotation_arcsec": 37.8,
+   "footprint_mm": 3.4735081305038102
+  },
+  "drone/photoneo-motioncam3d-l/123": {
+   "position_mm": 3.24,
+   "rotation_arcsec": 110.1,
+   "footprint_mm": 3.6957990782784864
+  },
+  "drone/photoneo-motioncam3d-l/124": {
+   "position_mm": 1.92,
+   "rotation_arcsec": 65.4,
+   "footprint_mm": 2.178051068618468
+  },
+  "drone/photoneo-motioncam3d-l/125": {
+   "position_mm": 2.79,
+   "rotation_arcsec": 81.4,
+   "footprint_mm": 2.581640341969607
+  },
+  "drone/photoneo-motioncam3d-l/126": {
+   "position_mm": 1.26,
+   "rotation_arcsec": 26.7,
+   "footprint_mm": 1.4138992523302636
+  },
+  "drone/photoneo-motioncam3d-l/127": {
+   "position_mm": 5.62,
+   "rotation_arcsec": 107.0,
+   "footprint_mm": 5.429433861404475
+  },
+  "drone/photoneo-motioncam3d-l/128": {
+   "position_mm": 1.91,
+   "rotation_arcsec": 93.7,
+   "footprint_mm": 1.7501110049969655
+  },
+  "drone/photoneo-motioncam3d-l/129": {
+   "position_mm": 5.5,
+   "rotation_arcsec": 94.7,
+   "footprint_mm": 5.464370900730559
+  },
+  "drone/photoneo-motioncam3d-l/130": {
+   "position_mm": 3.41,
+   "rotation_arcsec": 48.1,
+   "footprint_mm": 3.3033613634734365
+  },
+  "drone/photoneo-motioncam3d-l/131": {
+   "position_mm": 4.02,
+   "rotation_arcsec": 56.9,
+   "footprint_mm": 3.9022271209173716
+  },
+  "drone/photoneo-motioncam3d-l/132": {
+   "position_mm": 2.7,
+   "rotation_arcsec": 137.2,
+   "footprint_mm": 2.5919429934706866
+  },
+  "drone/photoneo-motioncam3d-l/133": {
+   "position_mm": 4.94,
+   "rotation_arcsec": 185.5,
+   "footprint_mm": 4.798732496121267
+  },
+  "drone/photoneo-motioncam3d-l/134": {
+   "position_mm": 3.42,
+   "rotation_arcsec": 63.3,
+   "footprint_mm": 3.3475395766265996
+  },
+  "drone/photoneo-motioncam3d-l/135": {
+   "position_mm": 2.34,
+   "rotation_arcsec": 76.2,
+   "footprint_mm": 2.7247617370687047
+  },
+  "drone/photoneo-motioncam3d-l/136": {
+   "position_mm": 0.73,
+   "rotation_arcsec": 87.0,
+   "footprint_mm": 0.6388623481404699
+  },
+  "drone/photoneo-motioncam3d-l/137": {
+   "position_mm": 1.85,
+   "rotation_arcsec": 56.9,
+   "footprint_mm": 1.8773847907895367
+  },
+  "drone/photoneo-motioncam3d-l/138": {
+   "position_mm": 0.69,
+   "rotation_arcsec": 40.1,
+   "footprint_mm": 0.9184524760032029
+  },
+  "drone/photoneo-motioncam3d-l/139": {
+   "position_mm": 0.81,
+   "rotation_arcsec": 48.1,
+   "footprint_mm": 0.9849209427044646
+  },
+  "drone/photoneo-motioncam3d-l/140": {
+   "position_mm": 0.54,
+   "rotation_arcsec": 57.0,
+   "footprint_mm": 0.7617533578733713
+  },
+  "drone/photoneo-motioncam3d-l/141": {
+   "position_mm": 0.7,
+   "rotation_arcsec": 45.4,
+   "footprint_mm": 0.8520415335316244
+  },
+  "drone/photoneo-motioncam3d-l/142": {
+   "position_mm": 2.25,
+   "rotation_arcsec": 134.6,
+   "footprint_mm": 2.157193778576377
+  },
+  "drone/photoneo-motioncam3d-l/143": {
+   "position_mm": 1.24,
+   "rotation_arcsec": 85.5,
+   "footprint_mm": 1.2489338683556988
+  },
+  "drone/photoneo-motioncam3d-l/144": {
+   "position_mm": 2.17,
+   "rotation_arcsec": 67.6,
+   "footprint_mm": 2.1960200314836458
+  },
+  "drone/photoneo-motioncam3d-l/145": {
+   "position_mm": 1.97,
+   "rotation_arcsec": 75.3,
+   "footprint_mm": 1.946812232932087
+  },
+  "drone/photoneo-motioncam3d-l/146": {
+   "position_mm": 1.12,
+   "rotation_arcsec": 34.2,
+   "footprint_mm": 1.1930187931246041
+  },
+  "drone/photoneo-motioncam3d-l/147": {
+   "position_mm": 3.42,
+   "rotation_arcsec": 123.2,
+   "footprint_mm": 3.7368858221025114
+  },
+  "drone/photoneo-motioncam3d-l/148": {
+   "position_mm": 1.76,
+   "rotation_arcsec": 55.7,
+   "footprint_mm": 2.0017433801212463
+  },
+  "drone/photoneo-motioncam3d-l/149": {
+   "position_mm": 1.42,
+   "rotation_arcsec": 61.8,
+   "footprint_mm": 1.5482706467614546
+  },
+  "drone/photoneo-motioncam3d-l/150": {
+   "position_mm": 4.17,
+   "rotation_arcsec": 107.9,
+   "footprint_mm": 4.409527503330985
+  },
+  "drone/photoneo-motioncam3d-l/151": {
+   "position_mm": 1.59,
+   "rotation_arcsec": 15.9,
+   "footprint_mm": 1.6349767957926733
+  },
+  "drone/photoneo-motioncam3d-l/152": {
+   "position_mm": 0.85,
+   "rotation_arcsec": 79.9,
+   "footprint_mm": 0.612996971669023
+  },
+  "drone/photoneo-motioncam3d-l/153": {
+   "position_mm": 3.01,
+   "rotation_arcsec": 121.0,
+   "footprint_mm": 2.869632222102795
+  },
+  "drone/photoneo-motioncam3d-l/154": {
+   "position_mm": 2.35,
+   "rotation_arcsec": 44.7,
+   "footprint_mm": 2.1495842924080697
+  },
+  "drone/photoneo-motioncam3d-l/155": {
+   "position_mm": 2.73,
+   "rotation_arcsec": 13.8,
+   "footprint_mm": 2.732341398609774
+  },
+  "drone/photoneo-motioncam3d-l/156": {
+   "position_mm": 1.72,
+   "rotation_arcsec": 25.8,
+   "footprint_mm": 1.8240322276954746
+  },
+  "drone/photoneo-motioncam3d-l/157": {
+   "position_mm": 1.41,
+   "rotation_arcsec": 76.0,
+   "footprint_mm": 1.4860496264268586
+  },
+  "drone/photoneo-motioncam3d-l/158": {
+   "position_mm": 4.19,
+   "rotation_arcsec": 38.5,
+   "footprint_mm": 4.027079029233357
+  },
+  "drone/photoneo-motioncam3d-l/159": {
+   "position_mm": 1.93,
+   "rotation_arcsec": 7.1,
+   "footprint_mm": 1.9426961047659004
+  },
+  "drone/photoneo-motioncam3d-l/160": {
+   "position_mm": 5.32,
+   "rotation_arcsec": 43.2,
+   "footprint_mm": 5.184254182862313
+  },
+  "drone/photoneo-motioncam3d-l/161": {
+   "position_mm": 1.75,
+   "rotation_arcsec": 66.7,
+   "footprint_mm": 1.7239430840384922
+  },
+  "drone/photoneo-motioncam3d-l/162": {
+   "position_mm": 3.88,
+   "rotation_arcsec": 40.1,
+   "footprint_mm": 3.9975984774238884
+  },
+  "drone/photoneo-motioncam3d-l/163": {
+   "position_mm": 2.97,
+   "rotation_arcsec": 59.6,
+   "footprint_mm": 2.9840474193379145
+  },
+  "drone/photoneo-motioncam3d-l/164": {
+   "position_mm": 2.21,
+   "rotation_arcsec": 66.2,
+   "footprint_mm": 2.1896987837710187
+  },
+  "drone/photoneo-motioncam3d-l/165": {
+   "position_mm": 1.42,
+   "rotation_arcsec": 113.9,
+   "footprint_mm": 1.2058742898484607
+  },
+  "drone/photoneo-motioncam3d-l/166": {
+   "position_mm": 1.35,
+   "rotation_arcsec": 140.5,
+   "footprint_mm": 0.9281678563052056
+  },
+  "drone/photoneo-motioncam3d-l/167": {
+   "position_mm": 5.17,
+   "rotation_arcsec": 254.1,
+   "footprint_mm": 4.881230646702945
+  },
+  "drone/photoneo-motioncam3d-l/168": {
+   "position_mm": 1.69,
+   "rotation_arcsec": 206.3,
+   "footprint_mm": 1.4179499958824233
+  },
+  "drone/photoneo-motioncam3d-l/169": {
+   "position_mm": 4.11,
+   "rotation_arcsec": 69.4,
+   "footprint_mm": 4.104378278368416
+  },
+  "drone/photoneo-motioncam3d-l/170": {
+   "position_mm": 2.74,
+   "rotation_arcsec": 28.0,
+   "footprint_mm": 2.70254220241524
+  },
+  "drone/photoneo-motioncam3d-l/171": {
+   "position_mm": 3.38,
+   "rotation_arcsec": 128.9,
+   "footprint_mm": 3.1448307730601877
+  },
+  "drone/photoneo-motioncam3d-l/172": {
+   "position_mm": 3.56,
+   "rotation_arcsec": 177.5,
+   "footprint_mm": 3.7289119995139046
+  },
+  "drone/photoneo-motioncam3d-l/173": {
+   "position_mm": 4.09,
+   "rotation_arcsec": 24.3,
+   "footprint_mm": 4.068419399919544
+  },
+  "drone/photoneo-motioncam3d-l/174": {
+   "position_mm": 2.41,
+   "rotation_arcsec": 60.8,
+   "footprint_mm": 2.3013395900942335
+  },
+  "drone/photoneo-motioncam3d-l/175": {
+   "position_mm": 3.86,
+   "rotation_arcsec": 75.3,
+   "footprint_mm": 3.634836241405919
+  },
+  "drone/photoneo-motioncam3d-l/176": {
+   "position_mm": 1.91,
+   "rotation_arcsec": 43.7,
+   "footprint_mm": 1.9096794523205844
+  },
+  "drone/photoneo-motioncam3d-l/177": {
+   "position_mm": 2.87,
+   "rotation_arcsec": 81.0,
+   "footprint_mm": 2.663820347238869
+  },
+  "drone/photoneo-motioncam3d-l/178": {
+   "position_mm": 2.73,
+   "rotation_arcsec": 99.4,
+   "footprint_mm": 2.9919486759466456
+  },
+  "drone/photoneo-motioncam3d-l/179": {
+   "position_mm": 1.72,
+   "rotation_arcsec": 62.4,
+   "footprint_mm": 1.5705939039576229
+  },
+  "drone/photoneo-motioncam3d-l/180": {
+   "position_mm": 1.39,
+   "rotation_arcsec": 22.3,
+   "footprint_mm": 1.434299990300252
+  },
+  "drone/photoneo-motioncam3d-l/181": {
+   "position_mm": 3.05,
+   "rotation_arcsec": 19.7,
+   "footprint_mm": 3.0505320074385573
+  },
+  "drone/photoneo-motioncam3d-l/182": {
+   "position_mm": 3.22,
+   "rotation_arcsec": 18.4,
+   "footprint_mm": 3.2297941049591867
+  },
+  "drone/photoneo-motioncam3d-l/183": {
+   "position_mm": 1.91,
+   "rotation_arcsec": 45.5,
+   "footprint_mm": 2.0786135707237277
+  },
+  "drone/photoneo-motioncam3d-l/184": {
+   "position_mm": 3.38,
+   "rotation_arcsec": 95.0,
+   "footprint_mm": 3.505818016518443
+  },
+  "drone/photoneo-motioncam3d-l/185": {
+   "position_mm": 1.95,
+   "rotation_arcsec": 28.0,
+   "footprint_mm": 2.057654303219016
+  },
+  "drone/photoneo-motioncam3d-l/186": {
+   "position_mm": 0.32,
+   "rotation_arcsec": 103.0,
+   "footprint_mm": 0.6741309599898866
+  },
+  "drone/photoneo-motioncam3d-l/187": {
+   "position_mm": 3.18,
+   "rotation_arcsec": 81.3,
+   "footprint_mm": 3.223707121377219
+  },
+  "drone/photoneo-motioncam3d-l/188": {
+   "position_mm": 3.98,
+   "rotation_arcsec": 35.8,
+   "footprint_mm": 3.9541256117870187
+  },
+  "drone/photoneo-motioncam3d-l/189": {
+   "position_mm": 2.3,
+   "rotation_arcsec": 25.5,
+   "footprint_mm": 2.286646859223664
+  },
+  "drone/photoneo-motioncam3d-l/190": {
+   "position_mm": 3.62,
+   "rotation_arcsec": 31.3,
+   "footprint_mm": 3.7182122830910482
+  },
+  "drone/photoneo-motioncam3d-l/191": {
+   "position_mm": 2.34,
+   "rotation_arcsec": 47.3,
+   "footprint_mm": 2.238729158632202
+  },
+  "drone/photoneo-motioncam3d-l/192": {
+   "position_mm": 2.98,
+   "rotation_arcsec": 10.9,
+   "footprint_mm": 2.9371107913419015
+  },
+  "drone/photoneo-motioncam3d-l/193": {
+   "position_mm": 2.36,
+   "rotation_arcsec": 80.9,
+   "footprint_mm": 2.533900071683566
+  },
+  "drone/photoneo-motioncam3d-l/194": {
+   "position_mm": 3.04,
+   "rotation_arcsec": 53.9,
+   "footprint_mm": 3.0730848359558567
+  },
+  "drone/photoneo-motioncam3d-l/195": {
+   "position_mm": 4.14,
+   "rotation_arcsec": 74.6,
+   "footprint_mm": 4.288724904393829
+  },
+  "drone/photoneo-motioncam3d-l/196": {
+   "position_mm": 4.74,
+   "rotation_arcsec": 83.0,
+   "footprint_mm": 4.973407482494575
+  },
+  "drone/photoneo-motioncam3d-l/197": {
+   "position_mm": 1.23,
+   "rotation_arcsec": 33.0,
+   "footprint_mm": 1.3815180816438912
+  },
+  "drone/photoneo-motioncam3d-l/198": {
+   "position_mm": 3.53,
+   "rotation_arcsec": 133.1,
+   "footprint_mm": 3.4022509070036806
+  },
+  "drone/photoneo-motioncam3d-l/199": {
+   "position_mm": 3.14,
+   "rotation_arcsec": 125.0,
+   "footprint_mm": 2.713273104331778
+  },
+  "drone/photoneo-motioncam3d-l/200": {
+   "position_mm": 2.01,
+   "rotation_arcsec": 81.3,
+   "footprint_mm": 2.287240115405904
+  },
+  "drone/photoneo-motioncam3d-l/201": {
+   "position_mm": 5.34,
+   "rotation_arcsec": 14.7,
+   "footprint_mm": 5.345065655418518
+  },
+  "drone/photoneo-motioncam3d-l/202": {
+   "position_mm": 4.19,
+   "rotation_arcsec": 37.5,
+   "footprint_mm": 4.202049412379887
+  },
+  "drone/photoneo-motioncam3d-l/203": {
+   "position_mm": 1.63,
+   "rotation_arcsec": 124.9,
+   "footprint_mm": 1.9227397989334936
+  },
+  "drone/photoneo-motioncam3d-l/204": {
+   "position_mm": 2.6,
+   "rotation_arcsec": 27.1,
+   "footprint_mm": 2.5129091937914954
+  },
+  "drone/photoneo-motioncam3d-l/205": {
+   "position_mm": 4.28,
+   "rotation_arcsec": 42.5,
+   "footprint_mm": 4.210980755881349
+  },
+  "drone/photoneo-motioncam3d-l/206": {
+   "position_mm": 5.68,
+   "rotation_arcsec": 157.2,
+   "footprint_mm": 6.173719686797883
+  },
+  "drone/photoneo-motioncam3d-l/207": {
+   "position_mm": 3.6,
+   "rotation_arcsec": 13.1,
+   "footprint_mm": 3.5517756043911555
+  },
+  "drone/photoneo-motioncam3d-l/208": {
+   "position_mm": 3.98,
+   "rotation_arcsec": 131.2,
+   "footprint_mm": 4.506680942198977
+  },
+  "drone/photoneo-motioncam3d-l/209": {
+   "position_mm": 0.98,
+   "rotation_arcsec": 96.1,
+   "footprint_mm": 0.6026382345254907
+  },
+  "drone/photoneo-motioncam3d-l/210": {
+   "position_mm": 3.12,
+   "rotation_arcsec": 49.1,
+   "footprint_mm": 3.187649782694083
+  },
+  "drone/photoneo-motioncam3d-l/211": {
+   "position_mm": 1.27,
+   "rotation_arcsec": 129.9,
+   "footprint_mm": 1.5522287736295273
+  },
+  "drone/photoneo-motioncam3d-l/212": {
+   "position_mm": 1.18,
+   "rotation_arcsec": 76.3,
+   "footprint_mm": 1.2000212138223072
+  },
+  "drone/photoneo-motioncam3d-l/213": {
+   "position_mm": 1.08,
+   "rotation_arcsec": 75.9,
+   "footprint_mm": 1.4113075355358708
+  },
+  "drone/photoneo-motioncam3d-l/214": {
+   "position_mm": 1.59,
+   "rotation_arcsec": 77.8,
+   "footprint_mm": 1.535625895192976
+  },
+  "drone/photoneo-motioncam3d-l/215": {
+   "position_mm": 4.57,
+   "rotation_arcsec": 89.3,
+   "footprint_mm": 4.856739313801704
+  },
+  "drone/photoneo-motioncam3d-l/216": {
+   "position_mm": 3.3,
+   "rotation_arcsec": 40.5,
+   "footprint_mm": 3.2969898043117594
+  },
+  "drone/photoneo-motioncam3d-l/217": {
+   "position_mm": 4.0,
+   "rotation_arcsec": 220.7,
+   "footprint_mm": 4.904462939644999
+  },
+  "drone/photoneo-motioncam3d-l/218": {
+   "position_mm": 3.67,
+   "rotation_arcsec": 69.8,
+   "footprint_mm": 3.6795486223617564
+  },
+  "drone/photoneo-motioncam3d-l/219": {
+   "position_mm": 5.81,
+   "rotation_arcsec": 206.0,
+   "footprint_mm": 5.9785680349661945
+  },
+  "drone/photoneo-motioncam3d-l/220": {
+   "position_mm": 2.58,
+   "rotation_arcsec": 43.9,
+   "footprint_mm": 2.6231807554755147
+  },
+  "drone/photoneo-motioncam3d-l/221": {
+   "position_mm": 3.54,
+   "rotation_arcsec": 22.8,
+   "footprint_mm": 3.486058855720301
+  },
+  "drone/photoneo-motioncam3d-l/222": {
+   "position_mm": 3.94,
+   "rotation_arcsec": 53.8,
+   "footprint_mm": 4.075217369483166
+  },
+  "drone/photoneo-motioncam3d-l/223": {
+   "position_mm": 0.6,
+   "rotation_arcsec": 56.1,
+   "footprint_mm": 0.7041599026894473
+  },
+  "drone/photoneo-motioncam3d-l/224": {
+   "position_mm": 3.3,
+   "rotation_arcsec": 23.8,
+   "footprint_mm": 3.2878841982413634
+  },
+  "drone/photoneo-motioncam3d-l/225": {
+   "position_mm": 2.06,
+   "rotation_arcsec": 39.2,
+   "footprint_mm": 1.9842314733532307
+  },
+  "drone/photoneo-motioncam3d-l/226": {
+   "position_mm": 2.19,
+   "rotation_arcsec": 134.2,
+   "footprint_mm": 2.152371542258826
+  },
+  "drone/photoneo-motioncam3d-l/227": {
+   "position_mm": 3.07,
+   "rotation_arcsec": 140.9,
+   "footprint_mm": 3.4934590119005917
+  },
+  "drone/photoneo-motioncam3d-l/228": {
+   "position_mm": 3.61,
+   "rotation_arcsec": 51.2,
+   "footprint_mm": 3.4824819886833027
+  },
+  "drone/photoneo-motioncam3d-l/229": {
+   "position_mm": 1.42,
+   "rotation_arcsec": 8.0,
+   "footprint_mm": 1.3743402375180611
+  },
+  "drone/photoneo-motioncam3d-l/230": {
+   "position_mm": 1.43,
+   "rotation_arcsec": 44.0,
+   "footprint_mm": 1.5678300000431382
+  },
+  "drone/photoneo-motioncam3d-l/231": {
+   "position_mm": 2.05,
+   "rotation_arcsec": 122.9,
+   "footprint_mm": 1.8228543211614792
+  },
+  "drone/photoneo-motioncam3d-l/232": {
+   "position_mm": 4.4,
+   "rotation_arcsec": 93.6,
+   "footprint_mm": 4.313933496277663
+  },
+  "drone/photoneo-motioncam3d-l/233": {
+   "position_mm": 1.92,
+   "rotation_arcsec": 8.5,
+   "footprint_mm": 1.9454084812986667
+  },
+  "drone/photoneo-motioncam3d-l/234": {
+   "position_mm": 4.08,
+   "rotation_arcsec": 33.0,
+   "footprint_mm": 4.145119326092242
+  },
+  "drone/photoneo-motioncam3d-l/235": {
+   "position_mm": 2.14,
+   "rotation_arcsec": 71.9,
+   "footprint_mm": 2.285893802842719
+  }
+ },
+ "drone_footprint_rms_mm": 3.0759857348607715,
+ "score": {
+  "schema": "hsc.cloud_score/1",
+  "metric_version": "cloud/1",
+  "threshold_version": "cloud/1",
+  "rule": {
+   "cover_m": 0.003,
+   "use_m": 0.1,
+   "source": "challenge brief (3 mm) and results page (100 mm); both reported"
+  },
+  "sampling": {
+   "samples": 50000,
+   "seed": 3831650445,
+   "area_m2": 1.9218184121359732
+  },
+  "coverage_3mm": 0.66608,
+  "coverage_3mm_ci95": [
+   0.6619335989063361,
+   0.6702008834745213
+  ],
+  "coverage_100mm": 1.0,
+  "coverage_100mm_ci95": [
+   0.9999231767246434,
+   1.0
+  ],
+  "rms_mm": 1.6880044435924872,
+  "coverage_per_rms_pct_per_mm": 59.24155021012592,
+  "points": {
+   "total": 958182,
+   "nonfinite": 0,
+   "used": 958182,
+   "within_3mm": 863991,
+   "beyond_100mm": 0,
+   "beyond_100mm_share": 0.0,
+   "outside_hangar_interior": 0
+  },
+  "components": {
+   "count": 189,
+   "reported": 50,
+   "with_no_coverage": 0,
+   "unsampled": 15,
+   "largest": [
+    {
+     "component": 0,
+     "area_m2": 0.3267884932284866,
+     "samples": 8490,
+     "coverage_3mm": 0.8963486454652533,
+     "coverage_100mm": 1.0
+    },
+    {
+     "component": 4,
+     "area_m2": 0.25646148735781904,
+     "samples": 6652,
+     "coverage_3mm": 0.4478352375225496,
+     "coverage_100mm": 1.0
+    },
+    {
+     "component": 13,
+     "area_m2": 0.24225158206623568,
+     "samples": 6330,
+     "coverage_3mm": 0.3946287519747235,
+     "coverage_100mm": 1.0
+    },
+    {
+     "component": 26,
+     "area_m2": 0.16744711836688783,
+     "samples": 4256,
+     "coverage_3mm": 0.7220394736842105,
+     "coverage_100mm": 1.0
+    },
+    {
+     "component": 17,
+     "area_m2": 0.1224702924170421,
+     "samples": 3165,
+     "coverage_3mm": 0.6726698262243286,
+     "coverage_100mm": 1.0
+    },
+    {
+     "component": 35,
+     "area_m2": 0.10843872603825003,
+     "samples": 2847,
+     "coverage_3mm": 0.6568317527221637,
+     "coverage_100mm": 1.0
+    },
+    {
+     "component": 96,
+     "area_m2": 0.09886559795846034,
+     "samples": 2473,
+     "coverage_3mm": 0.8006469874646178,
+     "coverage_100mm": 1.0
+    },
+    {
+     "component": 30,
+     "area_m2": 0.0782956720946834,
+     "samples": 2088,
+     "coverage_3mm": 0.7897509578544061,
+     "coverage_100mm": 1.0
+    },
+    {
+     "component": 72,
+     "area_m2": 0.05418151011599244,
+     "samples": 1397,
+     "coverage_3mm": 0.7559055118110236,
+     "coverage_100mm": 1.0
+    },
+    {
+     "component": 71,
+     "area_m2": 0.04089613903220223,
+     "samples": 1063,
+     "coverage_3mm": 0.5014111006585137,
+     "coverage_100mm": 1.0
+    },
+    {
+     "component": 84,
+     "area_m2": 0.03732120332553338,
+     "samples": 1036,
+     "coverage_3mm": 0.8667953667953668,
+     "coverage_100mm": 1.0
+    },
+    {
+     "component": 46,
+     "area_m2": 0.03490477501897104,
+     "samples": 903,
+     "coverage_3mm": 0.7342192691029901,
+     "coverage_100mm": 1.0
+    },
+    {
+     "component": 5,
+     "area_m2": 0.03159499324628341,
+     "samples": 886,
+     "coverage_3mm": 0.7765237020316027,
+     "coverage_100mm": 1.0
+    },
+    {
+     "component": 79,
+     "area_m2": 0.024226170901183893,
+     "samples": 625,
+     "coverage_3mm": 0.4112,
+     "coverage_100mm": 1.0
+    },
+    {
+     "component": 21,
+     "area_m2": 0.023166937593453972,
+     "samples": 555,
+     "coverage_3mm": 0.9837837837837838,
+     "coverage_100mm": 1.0
+    },
+    {
+     "component": 59,
+     "area_m2": 0.022549656829969175,
+     "samples": 552,
+     "coverage_3mm": 0.8894927536231884,
+     "coverage_100mm": 1.0
+    },
+    {
+     "component": 56,
+     "area_m2": 0.022420683979427057,
+     "samples": 590,
+     "coverage_3mm": 0.3220338983050847,
+     "coverage_100mm": 1.0
+    },
+    {
+     "component": 55,
+     "area_m2": 0.020692008331702837,
+     "samples": 563,
+     "coverage_3mm": 0.8756660746003553,
+     "coverage_100mm": 1.0
+    },
+    {
+     "component": 98,
+     "area_m2": 0.014263297188421186,
+     "samples": 410,
+     "coverage_3mm": 0.05121951219512195,
+     "coverage_100mm": 1.0
+    },
+    {
+     "component": 60,
+     "area_m2": 0.01405951807406616,
+     "samples": 361,
+     "coverage_3mm": 0.002770083102493075,
+     "coverage_100mm": 1.0
+    },
+    {
+     "component": 101,
+     "area_m2": 0.012982602442562738,
+     "samples": 325,
+     "coverage_3mm": 0.9507692307692308,
+     "coverage_100mm": 1.0
+    },
+    {
+     "component": 25,
+     "area_m2": 0.012287836806187544,
+     "samples": 330,
+     "coverage_3mm": 0.693939393939394,
+     "coverage_100mm": 1.0
+    },
+    {
+     "component": 157,
+     "area_m2": 0.010876624864929168,
+     "samples": 307,
+     "coverage_3mm": 0.9446254071661238,
+     "coverage_100mm": 1.0
+    },
+    {
+     "component": 100,
+     "area_m2": 0.010859124289062761,
+     "samples": 303,
+     "coverage_3mm": 1.0,
+     "coverage_100mm": 1.0
+    },
+    {
+     "component": 158,
+     "area_m2": 0.008584058647863853,
+     "samples": 215,
+     "coverage_3mm": 1.0,
+     "coverage_100mm": 1.0
+    },
+    {
+     "component": 88,
+     "area_m2": 0.008433782317206765,
+     "samples": 235,
+     "coverage_3mm": 1.0,
+     "coverage_100mm": 1.0
+    },
+    {
+     "component": 7,
+     "area_m2": 0.006536244506079522,
+     "samples": 163,
+     "coverage_3mm": 0.8711656441717791,
+     "coverage_100mm": 1.0
+    },
+    {
+     "component": 45,
+     "area_m2": 0.00546278354822414,
+     "samples": 135,
+     "coverage_3mm": 0.9481481481481482,
+     "coverage_100mm": 1.0
+    },
+    {
+     "component": 29,
+     "area_m2": 0.005360925688137451,
+     "samples": 149,
+     "coverage_3mm": 0.8053691275167785,
+     "coverage_100mm": 1.0
+    },
+    {
+     "component": 75,
+     "area_m2": 0.003958818719217889,
+     "samples": 94,
+     "coverage_3mm": 0.9574468085106383,
+     "coverage_100mm": 1.0
+    },
+    {
+     "component": 185,
+     "area_m2": 0.003856423057122569,
+     "samples": 112,
+     "coverage_3mm": 0.9910714285714286,
+     "coverage_100mm": 1.0
+    },
+    {
+     "component": 183,
+     "area_m2": 0.0038564218084371003,
+     "samples": 81,
+     "coverage_3mm": 1.0,
+     "coverage_100mm": 1.0
+    },
+    {
+     "component": 184,
+     "area_m2": 0.003856419540951973,
+     "samples": 106,
+     "coverage_3mm": 0.9811320754716981,
+     "coverage_100mm": 1.0
+    },
+    {
+     "component": 95,
+     "area_m2": 0.0036841063368451953,
+     "samples": 84,
+     "coverage_3mm": 0.0,
+     "coverage_100mm": 1.0
+    },
+    {
+     "component": 87,
+     "area_m2": 0.0034669996831657914,
+     "samples": 88,
+     "coverage_3mm": 0.20454545454545456,
+     "coverage_100mm": 1.0
+    },
+    {
+     "component": 103,
+     "area_m2": 0.003399605973752788,
+     "samples": 93,
+     "coverage_3mm": 1.0,
+     "coverage_100mm": 1.0
+    },
+    {
+     "component": 186,
+     "area_m2": 0.002645459890099286,
+     "samples": 75,
+     "coverage_3mm": 1.0,
+     "coverage_100mm": 1.0
+    },
+    {
+     "component": 188,
+     "area_m2": 0.002644407052723062,
+     "samples": 77,
+     "coverage_3mm": 1.0,
+     "coverage_100mm": 1.0
+    },
+    {
+     "component": 187,
+     "area_m2": 0.0026438576518396156,
+     "samples": 76,
+     "coverage_3mm": 1.0,
+     "coverage_100mm": 1.0
+    },
+    {
+     "component": 172,
+     "area_m2": 0.0025241466214279153,
+     "samples": 54,
+     "coverage_3mm": 0.8333333333333334,
+     "coverage_100mm": 1.0
+    },
+    {
+     "component": 6,
+     "area_m2": 0.0024303393926906015,
+     "samples": 73,
+     "coverage_3mm": 0.3835616438356164,
+     "coverage_100mm": 1.0
+    },
+    {
+     "component": 11,
+     "area_m2": 0.0024131493077046923,
+     "samples": 67,
+     "coverage_3mm": 0.3283582089552239,
+     "coverage_100mm": 1.0
+    },
+    {
+     "component": 128,
+     "area_m2": 0.0023078207980182265,
+     "samples": 57,
+     "coverage_3mm": 0.0,
+     "coverage_100mm": 1.0
+    },
+    {
+     "component": 70,
+     "area_m2": 0.002307820636972813,
+     "samples": 64,
+     "coverage_3mm": 0.0,
+     "coverage_100mm": 1.0
+    },
+    {
+     "component": 136,
+     "area_m2": 0.0023078204249161313,
+     "samples": 57,
+     "coverage_3mm": 0.0,
+     "coverage_100mm": 1.0
+    },
+    {
+     "component": 129,
+     "area_m2": 0.002307820081248863,
+     "samples": 62,
+     "coverage_3mm": 0.0,
+     "coverage_100mm": 1.0
+    },
+    {
+     "component": 170,
+     "area_m2": 0.0020293337461375466,
+     "samples": 60,
+     "coverage_3mm": 0.5833333333333334,
+     "coverage_100mm": 1.0
+    },
+    {
+     "component": 42,
+     "area_m2": 0.0017024937638664545,
+     "samples": 41,
+     "coverage_3mm": 1.0,
+     "coverage_100mm": 1.0
+    },
+    {
+     "component": 114,
+     "area_m2": 0.0016119846537275527,
+     "samples": 35,
+     "coverage_3mm": 0.0,
+     "coverage_100mm": 1.0
+    },
+    {
+     "component": 33,
+     "area_m2": 0.0015788561270159384,
+     "samples": 35,
+     "coverage_3mm": 0.11428571428571428,
+     "coverage_100mm": 1.0
+    }
+   ]
+  }
+ },
+ "wall_s": {
+  "cameras_and_envelope": 12.9,
+  "ground_round_0": 10.9,
+  "drone_round_0": 2.0,
+  "drone_round_1": 109.5,
+  "drone_fuse": 25.7,
+  "judge": 0.8
+ }
+}

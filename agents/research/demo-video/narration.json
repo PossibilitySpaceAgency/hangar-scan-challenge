@@ -1,0 +1,81 @@
+{
+ "_": "One entry per caption beat: cap is the on-screen caption (HTML), say is the voiceover line. record.cjs holds each beat at least as long as its voice line (durations from tts.py). Numbers are from the industrial-arm run a (scan 2a18508a8c672dc19503).",
+ "title": {
+  "say": "Hangar Scan Challenge. Robots scan an unknown object, parked in a hangar, into one survey-grade point cloud."
+ },
+ "pick": {
+  "cap": "Pick an object. Here: an <b>ABB IRB 6700 robot arm</b>, one of 15 test objects.<small>The system is told nothing about where it is parked.</small>",
+  "say": "Pick an object. Here, an A B B industrial robot arm, one of fifteen test objects. The system is told nothing about where it is parked."
+ },
+ "setup": {
+  "cap": "<b>Setup</b> walks the deployment playbook.<small>Each step shows what is installed in the hangar before a scan.</small>",
+  "say": "Setup walks through the deployment playbook."
+ },
+ "s1": {
+  "cap": "<b>Site map</b>: the supplied hangar model is the only prior.",
+  "say": "The supplied hangar map is the only prior."
+ },
+ "s2": {
+  "cap": "<b>Control network</b>: 152 surveyed wall targets every robot localises against.",
+  "say": "A hundred and fifty-two surveyed wall targets give every robot one shared frame."
+ },
+ "s3": {
+  "cap": "<b>Fixed cameras</b>: 8 ceiling cameras watch the whole floor.",
+  "say": "Eight fixed cameras watch the whole floor."
+ },
+ "s4": {
+  "cap": "<b>Robot commissioning</b>: Spot and the drones live on pads in the SE corner.",
+  "say": "Spot and the drones wait on pads in the south-east corner."
+ },
+ "s5": {
+  "cap": "<b>Object in place</b>: the arm is parked; the system must find it.",
+  "say": "The object is parked. The system has to find it."
+ },
+ "env1": {
+  "cap": "<b>Envelope</b>: each fixed camera sees a silhouette where the hangar changed.",
+  "say": "Envelope. Each fixed camera sees a silhouette where the hangar changed."
+ },
+ "env2": {
+  "cap": "Carving the silhouettes leaves the <b>envelope</b>: every place the object could be.<small>Teal is the true object, drawn only for comparison.</small>",
+  "say": "Carving the silhouettes leaves the envelope: every place the object could be. The teal model is the true object, shown only for comparison."
+ },
+ "env3": {
+  "cap": "The envelope becomes <b>scan targets</b>, split between the ground robot and the drones.",
+  "say": "The envelope becomes scan targets, split between the ground robot and the drones."
+ },
+ "fleet": {
+  "cap": "<b>Scan › Fleet</b>: Spot with a RIEGL VZ-600i laser scanner, two Spirit drones with structured-light cameras.",
+  "say": "The fleet at home: Spot with a RIEGL V Z six hundred laser scanner, and two Spirit drones with Photoneo cameras."
+ },
+ "m1": {
+  "cap": "<b>Mission</b>, played at 50×: Spot walks to its stations and scans the floor, undersides and low sides.",
+  "say": "The mission, at fifty times speed. Spot walks to its stations and scans the floor, the undersides and the low sides."
+ },
+ "m2": {
+  "cap": "One Spirit drone flies the tops and high sides; the planner sends a second only when Spot leaves more work.",
+  "say": "One drone flies the tops and high sides. The planner sends a second only when Spot leaves more work."
+ },
+ "home": {
+  "cap": "All home at 14:23 of simulated time. <b>0 contacts</b> with the object, the hangar or each other.",
+  "say": "Everyone is home after fourteen minutes of simulated time, with zero contacts."
+ },
+ "cloud": {
+  "cap": "<b>Cloud</b>: every vehicle located itself on the same wall targets, so the clouds merge into one PLY.",
+  "say": "Every vehicle located itself on the same wall targets, so the clouds merge into one point cloud."
+ },
+ "score": {
+  "cap": "<b>Score</b>: the Judge compares the cloud with the true surface.<small>71.9 % within 3 mm · 97.3 % within 100 mm · 2.27 mm RMS · 14.4 min · 0 contacts</small>",
+  "say": "The judge compares the cloud with the true surface: seventy-two percent within three millimetres, ninety-seven percent within a hundred, and two point three millimetres R M S."
+ },
+ "bom": {
+  "cap": "<b>BOM</b>: 15 of 20 sensors, about $457k, with make, model, source and datasheet per line.",
+  "say": "The bill of materials: fifteen of twenty sensors, about four hundred and fifty-seven thousand dollars, with a source for every line."
+ },
+ "report": {
+  "cap": "<b>Run report</b>: what the operator, the engineer and the evaluator each need, printable to PDF.",
+  "say": "And a run report for the operator, the engineer and the evaluator, printable to P D F."
+ },
+ "end": {
+  "say": "Try it yourself: upload an S T L, watch the replay, and download the point cloud."
+ }
+}

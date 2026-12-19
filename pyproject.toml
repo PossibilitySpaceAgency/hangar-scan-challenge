@@ -1,0 +1,192 @@
+[project]
+name = "hangar"
+version = "0.1.0"
+requires-python = ">=3.12,<3.13"
+dependencies = ["numpy>=2", "open3d==0.20.0", "trimesh>=4"]
+
+[build-system]
+requires = ["uv_build>=0.9,<0.14"]
+build-backend = "uv_build"
+
+[dependency-groups]
+dev = [
+    "pytest",
+    "ruff",
+    "pyright",
+    "import-linter",
+    "manifold3d>=4.0.0",
+    "reportlab>=4",  # BOM PDF (tools/bom.py); hardware lead
+]
+compare = ["embreex"]
+
+[tool.uv]
+required-environments = [
+  "sys_platform == 'darwin' and platform_machine == 'arm64'",
+  "sys_platform == 'linux' and platform_machine == 'x86_64'",
+]
+
+[tool.ruff]
+line-length = 100
+# Repo standards RS6 (docs/design.md § Repo standards). New code must pass every rule.
+[tool.ruff.lint]
+select = [
+    "E4", "E7", "E9", "F", "I", "B", "UP",  # correctness, imports, modern syntax
+    "N",                                    # PEP 8 naming
+    "C90", "PLR0911", "PLR0912", "PLR0913", "PLR0915",  # size and complexity
+    "SIM", "RET", "PIE", "ARG", "ERA",      # simplicity, no dead or commented-out code
+    "FBT001",                               # no boolean positional parameters
+    "T20",                                  # no print in library code
+    "D100", "D104",                         # every module states its purpose
+    "ANN001", "ANN201",                     # public functions are typed
+    "TID252",                               # absolute imports only
+]
+
+[tool.ruff.lint.mccabe]
+max-complexity = 12
+
+[tool.ruff.lint.per-file-ignores]
+# Where the rules don't apply.
+"tests/**" = ["D100", "D104", "ANN001", "ANN201", "ARG", "PLR0913", "FBT001"]
+"tools/**" = ["T20"]
+# Debt: existing violations, each with its owner. Remove a line when its owner fixes it;
+# never add one to make new code pass. tools/repo_lint.py lists the doc debt.
+"src/hangar/catalog/sensors.py" = ["C901", "PLR0912", "PLR0915"]  # hardware lead
+"src/hangar/kernel/coverage/visibility.py" = ["PLR0913"]  # system lead
+"src/hangar/sim/cameras/capture.py" = ["PLR0913"]  # sim owner
+"src/hangar/system/envelope/carve/carve.py" = ["FBT001", "PLR0913", "PLR0915"]  # system lead
+"src/hangar/lab/server.py" = ["C901", "PLR0911", "PLR0912", "RET503", "SIM105", "T20"]  # UI lead
+"src/hangar/lab/demo.py" = ["T20"]  # UI lead
+"config/validate.py" = ["C901", "PLR0912", "T20", "ANN001", "ANN201"]  # hardware lead
+"tools/kernel_coverage.py" = ["PLR0913", "PLR0915"]  # system lead
+"tools/arch_graph.py" = ["C901"]  # hygiene lead
+# Unmasked when the held-path glob went (D29): owners to fix.
+"src/hangar/sim/experiments/drone/world.py" = ["PLR0913"]  # drone platform
+"src/hangar/sim/ground/execute.py" = ["PLR0913"]  # ground platform
+[tool.pyright]
+include = ["src", "tests"]
+typeCheckingMode = "standard"
+venvPath = "."
+venv = ".venv"
+
+[tool.importlinter]
+root_package = "hangar"
+
+# Firewall contracts (docs/design.md, "The firewall"). Import-linter 2.17 raises
+# when a source or forbidden module is missing from the graph, so a contract
+# lists only modules that exist.
+
+[[tool.importlinter.contracts]]
+name = "Kernel is truth-agnostic and part-agnostic"
+type = "forbidden"
+source_modules = ["hangar.kernel"]
+forbidden_modules = [
+    "hangar.artifacts",
+    "hangar.site",
+    "hangar.sim",
+    "hangar.lab",
+    "hangar.system",
+    "hangar.judge",
+    "hangar.design",
+    "hangar.catalog",
+]
+
+[[tool.importlinter.contracts]]
+name = "Artifacts are shared types, not a route into a part"
+type = "forbidden"
+source_modules = ["hangar.artifacts"]
+forbidden_modules = [
+    "hangar.site", "hangar.sim", "hangar.lab", "hangar.system", "hangar.judge", "hangar.design",
+    "hangar.catalog",
+]
+
+[[tool.importlinter.contracts]]
+name = "Design and catalog cannot read scene truth, system, judge or UI"
+type = "forbidden"
+source_modules = ["hangar.design", "hangar.catalog"]
+forbidden_modules = ["hangar.sim", "hangar.system", "hangar.judge", "hangar.lab"]
+
+[[tool.importlinter.contracts]]
+name = "System cannot read scene truth, judge or UI"
+type = "forbidden"
+source_modules = ["hangar.system"]
+forbidden_modules = ["hangar.sim", "hangar.judge", "hangar.lab"]
+
+[[tool.importlinter.contracts]]
+name = "Sim camera models cannot read the system, judge or UI"
+type = "forbidden"
+source_modules = ["hangar.sim.cameras"]
+forbidden_modules = ["hangar.system", "hangar.judge", "hangar.lab"]
+
+[[tool.importlinter.contracts]]
+name = "Service runs parts as subprocesses and imports none"
+type = "forbidden"
+source_modules = ["hangar.service"]
+forbidden_modules = [
+    "hangar.sim", "hangar.system", "hangar.design", "hangar.judge", "hangar.catalog",
+    "hangar.site", "hangar.kernel",
+    "hangar.lab", "hangar.artifacts",
+]
+
+[[tool.importlinter.contracts]]
+name = "UI is a projection: it reads artifact files and imports no part"
+type = "forbidden"
+source_modules = ["hangar.lab"]
+forbidden_modules = [
+    "hangar.sim", "hangar.system", "hangar.design", "hangar.judge", "hangar.catalog",
+    "hangar.site", "hangar.kernel", "hangar.artifacts", "hangar.service",
+]
+
+[[tool.importlinter.contracts]]
+name = "Sim scanner models cannot read the system, judge or UI"
+type = "forbidden"
+source_modules = ["hangar.sim.scanners"]
+forbidden_modules = ["hangar.system", "hangar.judge", "hangar.lab", "hangar.pipeline"]
+
+[[tool.importlinter.contracts]]
+name = "System's entry point cannot read scene truth or the orchestrator"
+type = "forbidden"
+source_modules = ["hangar.pipeline.system_side", "hangar.pipeline.stages"]
+forbidden_modules = ["hangar.sim", "hangar.judge", "hangar.pipeline.run"]
+
+[[tool.importlinter.contracts]]
+name = "Only tools and the CLI import the orchestrator"
+type = "forbidden"
+source_modules = [
+    "hangar.system", "hangar.sim", "hangar.artifacts", "hangar.kernel", "hangar.site",
+    "hangar.judge", "hangar.design", "hangar.catalog", "hangar.service", "hangar.lab", "hangar.runs",
+]
+forbidden_modules = ["hangar.pipeline"]
+
+# Repo standards RS7: the firewall parts are bounded contexts. They share only
+# hangar.artifacts (types), hangar.kernel (truth-agnostic geometry) and hangar.site (the
+# public map). Anything else crossing between parts goes through artifact files.
+[[tool.importlinter.contracts]]
+name = "Firewall parts are independent bounded contexts"
+type = "independence"
+modules = ["hangar.sim", "hangar.system", "hangar.judge", "hangar.design", "hangar.lab"]
+
+[[tool.importlinter.contracts]]
+name = "Catalog is upstream data: it imports no part but the kernel"
+type = "forbidden"
+source_modules = ["hangar.catalog"]
+forbidden_modules = ["hangar.design", "hangar.site"]
+
+[[tool.importlinter.contracts]]
+name = "Runs owns its records and imports no part or adapter"
+type = "forbidden"
+source_modules = ["hangar.runs"]
+forbidden_modules = [
+    "hangar.sim", "hangar.system", "hangar.design", "hangar.judge", "hangar.catalog",
+    "hangar.site", "hangar.kernel", "hangar.artifacts", "hangar.lab", "hangar.service",
+]
+
+[[tool.importlinter.contracts]]
+name = "Operational metadata never enters System or Design"
+type = "forbidden"
+source_modules = ["hangar.system", "hangar.design", "hangar.pipeline.system_side", "hangar.kernel", "hangar.artifacts"]
+forbidden_modules = ["hangar.runs"]
+
+[tool.pytest.ini_options]
+# Generated scan experiments under runs/ can contain copies of the planner tests.
+testpaths = ["tests"]
+pythonpath = ["."]

@@ -1,0 +1,242 @@
+[
+  {
+    "case": "air-compressor",
+    "floor": [
+      34,
+      17
+    ],
+    "distant": [
+      11,
+      0
+    ],
+    "retained": [
+      1.0,
+      1.0
+    ],
+    "candidate_surface": [
+      1.0,
+      1.0
+    ],
+    "coverage_3mm": 0.104925,
+    "coverage_100mm": 0.994395,
+    "points": 41114,
+    "sha256": "e5150a520b01cecee23a3a025a710d953d766c21e3a319c1b37813267ef65cff",
+    "drone_plan": false
+  },
+  {
+    "case": "b787",
+    "floor": [
+      3101,
+      330
+    ],
+    "distant": [
+      2814,
+      180
+    ],
+    "retained": [
+      1.0,
+      1.0
+    ],
+    "candidate_surface": [
+      1.0,
+      1.0
+    ],
+    "coverage_3mm": 0.198375,
+    "coverage_100mm": 0.956425,
+    "points": 30677724,
+    "sha256": "60673a6e5003f70ef5923318126413fb55ed358f5f667412cf347895f0debf17",
+    "drone_plan": true
+  },
+  {
+    "case": "battery-tray",
+    "floor": [
+      43,
+      26
+    ],
+    "distant": [
+      12,
+      1
+    ],
+    "retained": [
+      1.0,
+      1.0
+    ],
+    "candidate_surface": [
+      1.0,
+      1.0
+    ],
+    "coverage_3mm": 0.06772,
+    "coverage_100mm": 0.971215,
+    "points": 61634,
+    "sha256": "42fd15ea6b966cc3d7514d93231bc239b2049df49a0720c78546533d826dac8c",
+    "drone_plan": false
+  },
+  {
+    "case": "concave-machine",
+    "floor": [
+      97,
+      64
+    ],
+    "distant": [
+      25,
+      1
+    ],
+    "retained": [
+      1.0,
+      1.0
+    ],
+    "candidate_surface": [
+      1.0,
+      1.0
+    ],
+    "coverage_3mm": 0.077165,
+    "coverage_100mm": 0.96863,
+    "points": 222667,
+    "sha256": "2bf1d86d7bbe6187124a7c40b82beacf72096ca4678e450739cf2b44d0c3f3fd",
+    "drone_plan": true
+  },
+  {
+    "case": "global-hawk",
+    "floor": [
+      620,
+      148
+    ],
+    "distant": [
+      475,
+      30
+    ],
+    "retained": [
+      1.0,
+      1.0
+    ],
+    "candidate_surface": [
+      1.0,
+      1.0
+    ],
+    "coverage_3mm": 0.12999,
+    "coverage_100mm": 0.849885,
+    "points": 3514764,
+    "sha256": "6e6277947889ab1782c31d802f899e9b94c303a2c0f3eb6040980e7b03356188",
+    "drone_plan": true
+  },
+  {
+    "case": "hull-block",
+    "floor": [
+      824,
+      441
+    ],
+    "distant": [
+      368,
+      5
+    ],
+    "retained": [
+      1.0,
+      1.0
+    ],
+    "candidate_surface": [
+      0.9995,
+      0.9995
+    ],
+    "coverage_3mm": 0.07202,
+    "coverage_100mm": 0.95396,
+    "points": 2769933,
+    "sha256": "ad30fbdec961ab2712783cfca40a392e37120f827fb57f2615b54a746bf6e17d",
+    "drone_plan": true
+  },
+  {
+    "case": "industrial-arm",
+    "floor": [
+      34,
+      18
+    ],
+    "distant": [
+      13,
+      0
+    ],
+    "retained": [
+      1.0,
+      1.0
+    ],
+    "candidate_surface": [
+      1.0,
+      1.0
+    ],
+    "coverage_3mm": 0.09973,
+    "coverage_100mm": 0.970075,
+    "points": 78820,
+    "sha256": "802a4ced955dae95e14bfb392a5a156a9e4bb2e9560646992156023bfda9119e",
+    "drone_plan": true
+  },
+  {
+    "case": "marine-propeller",
+    "floor": [
+      65,
+      46
+    ],
+    "distant": [
+      12,
+      0
+    ],
+    "retained": [
+      1.0,
+      1.0
+    ],
+    "candidate_surface": [
+      1.0,
+      1.0
+    ],
+    "coverage_3mm": 0.148255,
+    "coverage_100mm": 0.976935,
+    "points": 214323,
+    "sha256": "5a139e3d1f8f34c0084e583daf9fef8e74772a0116980146876cca2c141edfdf",
+    "drone_plan": true
+  },
+  {
+    "case": "nacelle-inlet",
+    "floor": [
+      104,
+      72
+    ],
+    "distant": [
+      28,
+      4
+    ],
+    "retained": [
+      1.0,
+      1.0
+    ],
+    "candidate_surface": [
+      1.0,
+      1.0
+    ],
+    "coverage_3mm": 0.15914,
+    "coverage_100mm": 0.96663,
+    "points": 426378,
+    "sha256": "a407c19f8e4bb71aeb62f96cf8e14ae1398aa20392af224a4fb6a4228d00cfb8",
+    "drone_plan": true
+  },
+  {
+    "case": "truck-cap",
+    "floor": [
+      65,
+      48
+    ],
+    "distant": [
+      14,
+      1
+    ],
+    "retained": [
+      1.0,
+      1.0
+    ],
+    "candidate_surface": [
+      1.0,
+      1.0
+    ],
+    "coverage_3mm": 0.129995,
+    "coverage_100mm": 1.0,
+    "points": 148487,
+    "sha256": "a871d9c78ff858ba218e20db1bcf451990e2f3db33ea9c0d035173ec1449aacf",
+    "drone_plan": false
+  }
+]

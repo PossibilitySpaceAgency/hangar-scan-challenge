@@ -1,0 +1,32 @@
+.native-pane { display:flex; flex-direction:column; gap:var(--gap) }
+.control-folder { border-bottom:1px solid var(--line); padding-bottom:6px }
+.control-heading {
+  cursor:pointer; color:var(--ink); font-size:var(--small); font-weight:600;
+  padding:4px 0; list-style:none;
+}
+.control-heading::-webkit-details-marker { display:none }
+.control-heading::before { content:"▸"; color:var(--faint); margin-right:6px }
+.control-folder[open]>.control-heading::before { content:"▾" }
+.control-content { padding:3px 0 0; display:flex; flex-direction:column; gap:4px }
+.control-row {
+  display:grid; grid-template-columns:minmax(0, 1fr) minmax(0, 1.15fr);
+  align-items:center; gap:8px; font-size:var(--small); min-height:24px;
+}
+.control-label { color:var(--dim); overflow:hidden; text-overflow:ellipsis; white-space:nowrap }
+.control-field { display:flex; align-items:center; gap:4px; color:var(--ink) }
+.control-field select,.control-field input:not([type=checkbox]):not([type=range]),.control-button {
+  font:inherit; color:var(--ink); background:var(--raise); border:0;
+  border-radius:4px; padding:4px 6px; max-width:100%;
+}
+.control-field select,.control-field input:not([type=checkbox]):not([type=range]) { width:100% }
+.control-field input[type=range] { width:100%; flex:1; accent-color:var(--acc) }
+.control-field input[type=checkbox] { accent-color:var(--acc); margin:0 }
+.control-field output { color:var(--faint); font-variant-numeric:tabular-nums; white-space:nowrap }
+.control-field:has(input[type=range] + input[type=range]) { flex-wrap:wrap }
+.control-field:has(input[type=range] + input[type=range]) output { width:100%; text-align:right }
+.control-button { cursor:pointer; align-self:flex-start; font-size:var(--small) }
+.control-button:hover,.control-field select:hover { background:var(--hover) }
+.control-disabled,.control-button:disabled { opacity:.6; cursor:default }
+.native-pane [hidden] { display:none }
+.menu.pane { max-height:calc(100vh - 24px); overflow:auto; padding:var(--gap) }
+.menu.pane .native-pane { gap:6px }

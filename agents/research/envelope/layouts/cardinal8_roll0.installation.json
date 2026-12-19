@@ -1,0 +1,424 @@
+{
+ "schema": "hsc.installation/1",
+ "name": "cardinal8_roll0",
+ "cameras": [
+  {
+   "id": "low--",
+   "product_id": "axis-q1809-le-41mp",
+   "intrinsics": {
+    "width_px": 7424,
+    "height_px": 4888,
+    "pixel_pitch_m": 2.315e-06,
+    "focal_m": 0.009055427674974388
+   },
+   "pose": {
+    "position": [
+     -36.5,
+     -35.65,
+     1.0
+    ],
+    "rotation": [
+     [
+      0.6987278605473497,
+      0.2722864665509139,
+      0.6615432389709243
+     ],
+     [
+      -0.7153875711073847,
+      0.2659455488367145,
+      0.646137437515437
+     ],
+     [
+      0.0,
+      -0.9247340402446298,
+      0.38061391831203867
+     ]
+    ]
+   },
+   "mount": {
+    "kind": "low",
+    "inset_m": [
+     3.5,
+     0.35
+    ],
+    "z_m": 1.0,
+    "aim": [
+     0,
+     0,
+     22.0
+    ],
+    "check": {
+     "camera": "low--",
+     "distance_to_structure_m": 0.35,
+     "nearest_part": "walls",
+     "ok": true,
+     "flags": [
+      "clearance_and_service_access_unverified"
+     ]
+    }
+   }
+  },
+  {
+   "id": "low+-",
+   "product_id": "axis-q1809-le-41mp",
+   "intrinsics": {
+    "width_px": 7424,
+    "height_px": 4888,
+    "pixel_pitch_m": 2.315e-06,
+    "focal_m": 0.009055427674974388
+   },
+   "pose": {
+    "position": [
+     36.5,
+     -35.65,
+     1.0
+    ],
+    "rotation": [
+     [
+      0.6987278605473497,
+      -0.2722864665509139,
+      -0.6615432389709243
+     ],
+     [
+      0.7153875711073847,
+      0.2659455488367145,
+      0.646137437515437
+     ],
+     [
+      -0.0,
+      -0.9247340402446298,
+      0.38061391831203867
+     ]
+    ]
+   },
+   "mount": {
+    "kind": "low",
+    "inset_m": [
+     3.5,
+     0.35
+    ],
+    "z_m": 1.0,
+    "aim": [
+     0,
+     0,
+     22.0
+    ],
+    "check": {
+     "camera": "low+-",
+     "distance_to_structure_m": 0.35,
+     "nearest_part": "walls",
+     "ok": true,
+     "flags": [
+      "clearance_and_service_access_unverified"
+     ]
+    }
+   }
+  },
+  {
+   "id": "low-+",
+   "product_id": "axis-q1809-le-41mp",
+   "intrinsics": {
+    "width_px": 7424,
+    "height_px": 4888,
+    "pixel_pitch_m": 2.315e-06,
+    "focal_m": 0.009055427674974388
+   },
+   "pose": {
+    "position": [
+     -34.0,
+     35.65,
+     1.0
+    ],
+    "rotation": [
+     [
+      -0.7236550216880993,
+      0.27063661456774857,
+      0.6348852120193891
+     ],
+     [
+      -0.6901618720167007,
+      -0.28377045027471276,
+      -0.6656958178968005
+     ],
+     [
+      0.0,
+      -0.9199076879808077,
+      0.39213498389432855
+     ]
+    ]
+   },
+   "mount": {
+    "kind": "low",
+    "inset_m": [
+     6.0,
+     0.35
+    ],
+    "z_m": 1.0,
+    "aim": [
+     0,
+     0,
+     22.0
+    ],
+    "check": {
+     "camera": "low-+",
+     "distance_to_structure_m": 0.35,
+     "nearest_part": "walls",
+     "ok": true,
+     "flags": [
+      "clearance_and_service_access_unverified"
+     ]
+    }
+   }
+  },
+  {
+   "id": "low++",
+   "product_id": "axis-q1809-le-41mp",
+   "intrinsics": {
+    "width_px": 7424,
+    "height_px": 4888,
+    "pixel_pitch_m": 2.315e-06,
+    "focal_m": 0.009055427674974388
+   },
+   "pose": {
+    "position": [
+     34.0,
+     35.65,
+     1.0
+    ],
+    "rotation": [
+     [
+      -0.7236550216880993,
+      -0.27063661456774857,
+      -0.6348852120193891
+     ],
+     [
+      0.6901618720167007,
+      -0.28377045027471276,
+      -0.6656958178968005
+     ],
+     [
+      0.0,
+      -0.9199076879808077,
+      0.39213498389432855
+     ]
+    ]
+   },
+   "mount": {
+    "kind": "low",
+    "inset_m": [
+     6.0,
+     0.35
+    ],
+    "z_m": 1.0,
+    "aim": [
+     0,
+     0,
+     22.0
+    ],
+    "check": {
+     "camera": "low++",
+     "distance_to_structure_m": 0.35,
+     "nearest_part": "walls",
+     "ok": true,
+     "flags": [
+      "clearance_and_service_access_unverified"
+     ]
+    }
+   }
+  },
+  {
+   "id": "roofN",
+   "product_id": "lucid-trt245s-8mm",
+   "intrinsics": {
+    "width_px": 5320,
+    "height_px": 4400,
+    "pixel_pitch_m": 2.74e-06,
+    "focal_m": 0.008
+   },
+   "pose": {
+    "position": [
+     0.0,
+     33.0,
+     24.183333333333334
+    ],
+    "rotation": [
+     [
+      -1.0,
+      -0.0,
+      0.0
+     ],
+     [
+      -0.0,
+      0.5910987213071045,
+      -0.8065992199779924
+     ],
+     [
+      0.0,
+      -0.8065992199779924,
+      -0.5910987213071045
+     ]
+    ]
+   },
+   "mount": {
+    "kind": "roof",
+    "xy_m": [
+     0.0,
+     33.0
+    ],
+    "aim": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "roll_deg": 0
+   }
+  },
+  {
+   "id": "roofS",
+   "product_id": "lucid-trt245s-8mm",
+   "intrinsics": {
+    "width_px": 5320,
+    "height_px": 4400,
+    "pixel_pitch_m": 2.74e-06,
+    "focal_m": 0.008
+   },
+   "pose": {
+    "position": [
+     0.0,
+     -33.0,
+     24.183333333333334
+    ],
+    "rotation": [
+     [
+      1.0,
+      0.0,
+      0.0
+     ],
+     [
+      -0.0,
+      -0.5910987213071045,
+      0.8065992199779924
+     ],
+     [
+      0.0,
+      -0.8065992199779924,
+      -0.5910987213071045
+     ]
+    ]
+   },
+   "mount": {
+    "kind": "roof",
+    "xy_m": [
+     0.0,
+     -33.0
+    ],
+    "aim": [
+     0.0,
+     -0.0,
+     0.0
+    ],
+    "roll_deg": 0
+   }
+  },
+  {
+   "id": "roofE",
+   "product_id": "lucid-trt245s-8mm",
+   "intrinsics": {
+    "width_px": 5320,
+    "height_px": 4400,
+    "pixel_pitch_m": 2.74e-06,
+    "focal_m": 0.008
+   },
+   "pose": {
+    "position": [
+     38.0,
+     0.0,
+     30.6
+    ],
+    "rotation": [
+     [
+      0.0,
+      0.6271914143422819,
+      -0.7788651550655789
+     ],
+     [
+      1.0,
+      -0.0,
+      0.0
+     ],
+     [
+      -0.0,
+      -0.7788651550655789,
+      -0.6271914143422819
+     ]
+    ]
+   },
+   "mount": {
+    "kind": "roof",
+    "xy_m": [
+     38.0,
+     0.0
+    ],
+    "aim": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "roll_deg": 0
+   }
+  },
+  {
+   "id": "roofW",
+   "product_id": "lucid-trt245s-8mm",
+   "intrinsics": {
+    "width_px": 5320,
+    "height_px": 4400,
+    "pixel_pitch_m": 2.74e-06,
+    "focal_m": 0.008
+   },
+   "pose": {
+    "position": [
+     -38.0,
+     0.0,
+     30.6
+    ],
+    "rotation": [
+     [
+      0.0,
+      -0.6271914143422819,
+      0.7788651550655789
+     ],
+     [
+      -1.0,
+      -0.0,
+      0.0
+     ],
+     [
+      0.0,
+      -0.7788651550655789,
+      -0.6271914143422819
+     ]
+    ]
+   },
+   "mount": {
+    "kind": "roof",
+    "xy_m": [
+     -38.0,
+     0.0
+    ],
+    "aim": [
+     -0.0,
+     0.0,
+     0.0
+    ],
+    "roll_deg": 0
+   }
+  }
+ ],
+ "crane_x_m": -12.0,
+ "site_modifications": [],
+ "bom": [],
+ "provenance": {
+  "tool": "agents/research/envelope/roof_cardinal.py"
+ }
+}

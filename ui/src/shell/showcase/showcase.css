@@ -1,0 +1,58 @@
+/* Showcase modal: turntable left, copy and data right. Theme tokens from theme.css. */
+dialog.sc { width:min(1240px,95vw); height:min(800px,92vh); max-height:none; padding:0; display:flex; flex-direction:column; overflow:hidden;
+  background:var(--panel); border:1px solid var(--line); border-radius:var(--radius); box-shadow:var(--shadow) }
+dialog.sc:not([open]) { display:none }
+dialog.sc::backdrop { background:var(--scrim); backdrop-filter:blur(3px) }
+.sc header { display:flex; align-items:center; gap:8px; padding:8px 10px 8px 14px; border-bottom:1px solid var(--line) }
+.sc header .grow { flex:1 }
+.sc-tabs { display:flex; gap:4px }
+.sc-tabs button { padding:6px 14px; border-radius:999px; border:1px solid var(--line); background:none; color:var(--dim); font-weight:500; cursor:pointer }
+.sc-tabs button[aria-selected=true] { background:var(--acc); border-color:var(--acc); color:var(--contrast); font-weight:600 }
+.sc-x svg { width:16px; height:16px }
+.sc-body { flex:1; min-height:0; display:grid; grid-template-columns:minmax(0,1.25fr) minmax(360px,1fr) }
+.sc-stage { position:relative; min-height:0; background:radial-gradient(ellipse at 50% 40%, var(--canvas), var(--raise) 85%) }
+.sc-stage[hidden] { display:none }
+.sc-stage[hidden] + .sc-text { grid-column:1 / -1 }
+.sc-cv { position:absolute; inset:0 }
+.sc-cv canvas { width:100%; height:100%; display:block; cursor:grab }
+.sc-acts { position:absolute; left:12px; bottom:12px; display:flex; gap:6px }
+.sc-acts button { padding:5px 12px; border-radius:999px; border:1px solid var(--line); background:color-mix(in srgb,var(--panel) 80%,transparent); color:var(--ink); cursor:pointer; font-size:var(--small) }
+.sc-acts button:disabled { color:var(--acc) }
+.sc-text { overflow:auto; padding:20px 24px 28px; border-left:1px solid var(--line) }
+.sc-eyebrow { margin:0; text-transform:uppercase; letter-spacing:.12em; font-size:var(--small); color:var(--acc); font-weight:600 }
+.sc-text h2 { margin:4px 0 6px; font-size:26px; line-height:1.15 }
+.sc-lede { margin:0 0 16px; font-family:var(--serif); font-size:16px; line-height:1.45; color:var(--ink) }
+.sc-hero { display:grid; grid-template-columns:repeat(auto-fit,minmax(110px,1fr)); gap:8px; margin-bottom:18px }
+.sc-hero div { background:var(--raise); border-radius:var(--radius); padding:10px 12px; display:flex; flex-direction:column }
+.sc-hero b { font-size:22px; font-variant-numeric:tabular-nums }
+.sc-hero span { color:var(--dim); font-size:var(--small) }
+.sc-text section { margin-top:18px }
+.sc-text h3 { margin:0 0 6px; font-size:var(--small); text-transform:uppercase; letter-spacing:.08em; color:var(--dim) }
+.sc-why { margin:0 0 8px; font-family:var(--serif); line-height:1.45 }
+.sc-prod { all:unset; cursor:pointer; color:var(--ink); text-transform:none; letter-spacing:0; font-size:15px; font-weight:600 }
+.sc-prod:hover { color:var(--acc) }
+.sc-links { margin:6px 0 0; font-size:var(--small) }
+.sc-links a { color:var(--acc) }
+.sc-bom { width:100%; border-collapse:collapse; font-size:var(--small) }
+.sc-bom th { text-align:left; color:var(--dim); font-weight:500; border-bottom:1px solid var(--line); padding:4px 6px 4px 0 }
+.sc-bom td { padding:5px 6px 5px 0; border-bottom:1px solid color-mix(in srgb,var(--line) 50%,transparent); vertical-align:top }
+.sc-bom .n { text-align:right; font-variant-numeric:tabular-nums; white-space:nowrap }
+.sc-ref { display:block; color:var(--faint); font-size:11px }
+.sc-card h2 { font-size:22px }
+.sc-open { all:unset; cursor:pointer; color:var(--acc); font-size:var(--small); font-weight:500; display:inline-block; margin:2px 0 6px }
+.sc-open:hover { text-decoration:underline }
+@media (max-width:900px) { .sc-body { grid-template-columns:1fr; grid-template-rows:45% 1fr } .sc-text { border-left:0; border-top:1px solid var(--line) } }
+.sc-card [data-product-modal] { display:none }
+details.sc-why summary { cursor:pointer; list-style:none }
+details.sc-why summary::-webkit-details-marker { display:none }
+details.sc-why summary::after { content:' more'; color:var(--acc); font-family:var(--font); font-size:var(--small) }
+details.sc-why[open] summary::after { content:'' }
+details.sc-why p { margin:4px 0 0; color:var(--dim) }
+.sc-text .kv { max-width:420px }
+.identity-x { float:right; margin:0 }
+.sc-photos { display:flex; gap:10px; overflow-x:auto; margin:0 0 16px; scroll-snap-type:x mandatory }
+.sc-photo { flex:0 0 auto; width:min(100%,260px); margin:0; scroll-snap-align:start }
+.sc-photo:only-child { width:100% }
+.sc-photo img { display:block; width:100%; aspect-ratio:4/3; object-fit:contain; background:var(--raise); border-radius:var(--radius) }
+.sc-photo figcaption { font-size:11px; color:var(--dim); margin-top:4px }
+.sc-photo figcaption a { color:var(--dim) }

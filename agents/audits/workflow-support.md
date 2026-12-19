@@ -1,0 +1,32 @@
+# Can the backend support the workflow?
+
+Audit of c0a1c21 against the [system definitions](../plan/README.md#system-definitions). **Keep the scanning pipeline. Add a common run record before connecting the whole workflow.** The fixed scanner path works independently. The lab, execution service and BOM tools can each select different inputs while the shell shows a single design. There is no reliable way for the viewer to reconcile those choices after the fact.
+
+## What ran
+
+Two fresh local service jobs used the same synthetic 1 m cube centered at (3, −4, 0.5) m, fixed-tls, 12 mm planned spacing. Generated with trimesh.creation.box(), then translated. Run with `uv run --locked python -m hangar.service run runs/workflow-audit-c0a1c21/cube.stl --out runs/workflow-audit-c0a1c21/job` using a fresh output directory each time. Both emitted 292,985 points, 42.11% coverage at 3 mm, 89.2005% at 100 mm over 200,000 samples and 3.162 mm RMS. Both PLYs have SHA-256 `216205054a38e66cdb7c9d122b29f589e9e2251db0a220336154f25eb5a0386c`. This tests repeatability of the full local command. It does not demonstrate truth-free replay, unseen-object performance, hosted availability or physical accuracy.
+
+A third run used the real fixed-tls HTTP service on loopback with external storage disabled. POST /api/jobs accepted the same cube. Polling reached done. GET of the job’s files/scan.ply matched the CLI byte for byte and files/report.json returned hsc.run_report/1. This exercised the working checkout, without a public deployment or clean export.
+
+The PLY header directs readers to report.json for sensor indices. Neither packaged report.json nor run.json contains the mapping. The internal public/result/fuse.json does. Preserve that lookup in the download and test that every sensor index resolves. Full ray replay also needs retained observations or a reproducible replay recipe.
+
+## Support by workflow
+
+Paths below are relative to src/hangar unless prefixed with tools, config or tests. Findings from code inspection except where a run or probe is named.
+
+| Workflow | Supported today | Gap and smallest decisive check |
+|---|---|---|
+| Shell and Blueprint | ui/server.py serves /arch/system-map.json including plan.rows (U1). ui/jobs.py queues and reports jobs. | Store.index lists file presence. U2 needs a selected revision, per-output input identities and last successful run. Return unknown for legacy data. Change optics while a job runs and confirm the old result stays historical. |
+| Scene | ui/server.py exposes the map, site and saved layouts. Design studies hold grid and mount evidence. | No general map editing transaction. service/contract.py _fixed_tls discards the supplied hangar argument. A changed map must reach both validation and simulation or be rejected explicitly. Compare their map hashes. |
+| Envelope sensors and placement | Catalog profiles, named installations, BOM compliance including R4 (catalog/bom.py), and design studies exist. | U3 /api/bom returns assemblies with total_usd.{point,low,high}, sensor_count.{yes,unclear,no} and unpriced. No min_confidence or binding to the selected installation. Local index had three research assemblies, none for fixed-tls. Validate actual installed units across cameras and stations before upload. Demonstrate rejection of a 21st product. |
+| Envelope coverage and run | ui/studies.py and ui/server.py expose nominal studies, masks, envelope, scores and exposure. tools/run_case.py supports fault studies. | Probed Jobs.run_case_argv for recommended and best8_corners with small-part/a. Both use runs/cases and tools/run_case.py keys by case/placement alone. Sequential jobs can replace one another despite queue serialization. Use unique run directories for cases as scans already do. |
+| Sim dock and freeze | Lab cases accept layouts and reject held-out choices. service/contract.py pins a test pipeline. | Jobs.upload always selects recommended. Lab scans and service runs also use different spacing defaults (ui/jobs.py vs service/contract.py). Snapshot inputs at acceptance, including stage configuration, seed, spacing, map and code version. Verify identical effective configuration before comparing results. |
+| Scan sensors, platforms and motion | pipeline/stages.py registers fixed-tls. pipeline/run.py orchestrates planning, acquisition, localization and fusion. Ground and drone experiments have separate tools. | system/planning, system/calibration and sim/platforms are README-only. No interchangeable mobile execution here. Fixed-camera drift injection is separate from estimating every pose. pipeline/run.py takes only the last round's collision list. Prove an early contact survives later rounds and distinguish absent detection from zero. |
+| Cloud and score | Actual local PLY and dual-threshold scoring passed above. ui/scans.py supports /api/jobs/{id}/files/scan.ply. tools/run_scan.py supports suites. | Lab scan discovery requires summary.json, written after Judge. The service runs Judge again after the pipeline. Separate cloud completion from scoring. Force scoring failure and test PLY retrieval, sensor lookup and explicit score failure. No verified truth-free gap estimate for the UI. |
+| Submit | tools/bom.py, tools/submission/export_repo.py, rules.toml and rules_audit.py provide exports and evidence references. tests/test_service.py exercises HTTP with a stub pipeline. | Evidence references do not establish pass status for a frozen revision. Bind checks and packaged artifacts to that revision. Run the actual exported build via HTTP and locally, compare output hashes and record availability separately. No deployment tested. |
+
+## Implementation order
+
+1. Define one immutable design snapshot shared by service and lab. Keep private Sim inputs separate. Reuse the existing installation and scan files. Add an orchestration record keyed by opaque run ID with input identities, stage status, failure reason and produced artifacts. Keep job metadata outside System.
+2. Project that record into the lab index and the BOM summary. Give Claude current, stale, unknown and missing states, explicit capability availability, and scoped download links. Test A finishing after B is selected, including same case and placement under two layouts. Switching back must retrieve A intact.
+3. Preserve partial success, provenance and objective evidence through packaging. Only expose additional platform choices as runnable after they pass the same contract. Keep the private lab server separate from the hosted execution service.

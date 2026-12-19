@@ -1,0 +1,914 @@
+<!doctype html>
+<!--BANNER-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HSC Blueprint</title>
+<script>
+const lightOS = matchMedia("(prefers-color-scheme: light)");
+function applyTheme() {
+  let mode;
+  try { mode = localStorage.getItem("hsc-theme"); } catch { /* Offline storage unavailable. */ }
+  document.documentElement.dataset.theme = mode === "light" || (mode === "auto" && lightOS.matches) ? "light" : "dark";
+}
+lightOS.addEventListener("change", applyTheme);
+window.addEventListener("storage", (e) => { if (!e.key || e.key === "hsc-theme") applyTheme(); });
+applyTheme();
+</script>
+<style>
+/* Standalone copy of the lab palette (ui/src/theme.css). */
+:root {
+  color-scheme: dark;
+  --bg: #121518; --panel: #151515; --ink: #f2f4f5; --muted: #bec6cc; --line: #393c3f;
+  --stable: #79d9b6; --experimental: #e8bd67; --planned: #9ba6b0; --deprecated: #9ba6b0; --unmapped: #ff8686;
+  --core: #80c3f9; --fallback: #79d9b6; --explore: #d6a3f9; --optional: #bec6cc; --unset: #9ba6b0;
+  --truth: #ff8686; --truthbg: #2a1a1a; --sharedbg: #252729; --flow: #87929a; --badge: #151515;
+}
+:root[data-theme=light] {
+  color-scheme: light;
+  --bg: #f3f5f6; --panel: #fff; --ink: #191c20; --muted: #445466; --line: #d1d8de;
+  --stable: #007253; --experimental: #895900; --planned: #586777; --deprecated: #586777; --unmapped: #bc2b2b;
+  --core: #126bb0; --fallback: #007253; --explore: #823bb1; --optional: #445466; --unset: #586777;
+  --truth: #bc2b2b; --truthbg: #fff4f2; --sharedbg: #f2f4f5; --flow: #53616e; --badge: #fff;
+}
+* { box-sizing: border-box; }
+.tip { position: fixed; z-index: 50; max-width: 300px; background: var(--ink); color: var(--bg); font-size: 12px; line-height: 1.35; padding: 6px 8px; border-radius: 6px; pointer-events: none; opacity: 0; transition: opacity .08s; }
+.tip.on { opacity: 1; }
+body { margin: 0; font: 14px/1.45 Inter, system-ui, -apple-system, "Segoe UI", sans-serif; background: var(--bg); color: var(--ink); }
+header { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 18px; padding: 10px 16px; background: var(--panel); border-bottom: 1px solid var(--line); position: sticky; top: 0; z-index: 5; }
+h1 { font-size: 15px; margin: 0; }
+.tabs button, .chip, select, input { font: inherit; color: inherit; }
+.tabs button { border: 1px solid var(--line); background: none; padding: 4px 12px; cursor: pointer; }
+.tabs button:first-child { border-radius: 6px 0 0 6px; } .tabs button:last-child { border-radius: 0 6px 6px 0; }
+.tabs button.on, .pv button:not(.off) { background: #fdb614; color: #151515; }
+.clock { margin-left: auto; color: var(--muted); white-space: nowrap; }
+.clock b { color: var(--ink); }
+.bar { display: flex; flex-wrap: wrap; gap: 6px 14px; align-items: center; padding: 8px 16px; border-bottom: 1px solid var(--line); background: var(--panel); }
+.bar:empty { display: none; }
+.bar .grp { display: flex; flex-wrap: wrap; gap: 4px; align-items: center; }
+.bar .lbl { color: var(--muted); margin-right: 2px; }
+.chip { border: 1px solid var(--line); background: none; border-radius: 999px; padding: 1px 9px; cursor: pointer; display: inline-flex; align-items: center; gap: 5px; }
+.chip.off { color: var(--muted); text-decoration: line-through; }
+.dot { width: 9px; height: 9px; border-radius: 50%; display: inline-block; }
+input[type=search] { border: 1px solid var(--line); background: var(--bg); border-radius: 6px; padding: 3px 8px; width: 170px; }
+select { border: 1px solid var(--line); background: var(--bg); border-radius: 6px; padding: 2px 4px; }
+main { display: flex; min-height: calc(100vh - 100px); }
+#view { flex: 1; overflow: auto; padding: 14px 16px 40px; position: relative; }
+#detail { width: 340px; flex: none; border-left: 1px solid var(--line); background: var(--panel); padding: 14px; overflow: auto; display: none; }
+#detail.open { display: block; }
+#detail h2 { font-size: 15px; margin: 0 0 4px; word-break: break-all; }
+#detail .x { float: right; border: none; background: none; font-size: 18px; cursor: pointer; color: var(--muted); }
+#detail dl { display: grid; grid-template-columns: 88px 1fr; gap: 4px 8px; margin: 10px 0; }
+#detail dt { color: var(--muted); }
+#detail dd { margin: 0; }
+.pill { display: inline-block; border: 1px solid var(--line); border-radius: 4px; padding: 0 5px; margin: 1px 2px 1px 0; font-size: 13px; cursor: pointer; }
+.pill.truth { border-color: var(--truth); color: var(--truth); }
+.grid { display: grid; position: relative; gap: 0; min-width: 980px; }
+.cell { border-right: 1px dashed var(--line); border-bottom: 1px solid var(--line); padding: 8px 6px; display: flex; flex-direction: column; gap: 6px; min-height: 58px; }
+.colhead { font-weight: 600; padding: 6px; border-bottom: 2px solid var(--ink); position: sticky; top: 0; background: var(--bg); z-index: 2; }
+.colhead small { display: block; color: var(--muted); font-weight: 400; }
+.lane { font-weight: 600; padding: 8px; border-bottom: 1px solid var(--line); border-right: 2px solid var(--ink); }
+.lane small { display: block; font-weight: 400; color: var(--muted); }
+.truthrow { background: var(--truthbg); } .sharedrow { background: var(--sharedbg); }
+.lane.truthrow small { color: var(--truth); }
+.card { position: relative; z-index: 1; background: var(--panel); border: 1px solid var(--line); border-left: 5px solid var(--accent); border-radius: 6px; padding: 4px; cursor: pointer; transition: opacity .15s; }
+.card .nm { font-weight: 600; overflow-wrap: anywhere; }
+.card .tags { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 2px; font-size: 13px; }
+.card .tag { font-size: 12px; border-radius: 3px; padding: 0 3px; color: var(--badge); }
+.card.planned { border-style: dashed; border-left-style: dashed; background: transparent; }
+.card.deprecated .nm { text-decoration: line-through; }
+.card.unmapped { border-style: dotted; background: transparent; }
+.card.sel { outline: 2px solid var(--ink); }
+.card.dim { opacity: .22; }
+.card.child { margin-left: 3px; }
+svg.edges { position: absolute; left: 0; top: 0; pointer-events: none; z-index: 0; overflow: visible; }
+svg.edges path { fill: none; stroke: var(--flow); stroke-width: 1.3; opacity: .55; }
+svg.edges path.truth { stroke: var(--truth); stroke-dasharray: 5 3; }
+svg.edges path.imp { stroke-dasharray: 2 3; }
+svg.edges path.hot { opacity: 1; stroke-width: 2.2; }
+svg.edges path.cold { opacity: .07; }
+svg.edges text { font-size: 10px; fill: var(--ink); paint-order: stroke; stroke: var(--bg); stroke-width: 3px; }
+table { border-collapse: collapse; width: 100%; margin: 8px 0 22px; background: var(--panel); }
+th, td { text-align: left; vertical-align: top; padding: 5px 8px; border-bottom: 1px solid var(--line); }
+th { color: var(--muted); font-weight: 600; }
+h3 { margin: 18px 0 4px; font-size: 14px; }
+.note { color: var(--muted); font-size: 13px; }
+.warn { color: var(--truth); }
+.pv { display: flex; gap: 4px; }
+.shell { border: 1px solid var(--line); border-radius: 8px; background: var(--bg); overflow-wrap: anywhere; }
+.sbar { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; padding: 8px 10px; background: var(--panel); border-bottom: 1px solid var(--line); border-radius: 8px 8px 0 0; }
+.sbar .stg { border: none; background: none; font: inherit; color: var(--muted); cursor: pointer; padding: 2px 4px; }
+.sbar .stg.on { color: var(--ink); font-weight: 700; } .sbar .sep { color: var(--muted); }
+.sbar .glob { margin-left: auto; display: flex; flex-wrap: wrap; gap: 6px; }
+.sbody { display: grid; grid-template-columns: minmax(240px, 300px) minmax(0, 1fr) minmax(240px, 300px); gap: 10px; padding: 10px; align-items: stretch; }
+.sbody > .pane:nth-child(2) { min-height: 360px; }
+.sbody > .pane:nth-child(2) .canvasrow { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 6px; }
+.pane { background: var(--panel); border: 1px solid var(--line); border-radius: 8px; padding: 8px; display: flex; flex-direction: column; gap: 6px; }
+.pane > .hd { color: var(--muted); font-size: 13px; text-transform: uppercase; letter-spacing: .04em; }
+.subtabs { display: flex; flex-wrap: wrap; gap: 2px; border-bottom: 1px solid var(--line); padding-bottom: 6px; }
+.subtabs button { font: inherit; color: var(--muted); border: none; background: none; padding: 2px 6px; cursor: pointer; border-radius: 4px; }
+.subtabs button.on { color: var(--ink); background: var(--bg); font-weight: 600; }
+.node { border: 1px solid var(--line); border-left: 4px solid var(--accent); border-radius: 6px; padding: 4px 7px; cursor: pointer; background: var(--panel); }
+.node.planned { border-style: dashed; } .node.sel { outline: 2px solid var(--ink); } .node.dim { opacity: .25; } .node.hit { box-shadow: 0 0 0 2px var(--core); }
+.node .nm { font-weight: 600; } .node .out { color: var(--muted); font-size: 13px; }
+.node .comp { font-size: 13px; padding: 1px 0 1px 10px; border-left: 1px solid var(--line); margin-top: 2px; cursor: pointer; }
+.node .comp.sel { font-weight: 700; } .node .comp.dim { opacity: .3; }
+.pri { font-size: 10px; border: 1px solid var(--line); border-radius: 3px; padding: 0 3px; margin-left: 4px; color: var(--muted); }
+.pri.P0 { border-color: var(--truth); color: var(--truth); }
+.spec h2 { font-size: 16px; margin: 0; } .spec .lvl { color: var(--muted); font-size: 13px; }
+.spec dl { display: grid; grid-template-columns: 90px 1fr; gap: 4px 8px; margin: 6px 0; } .spec dt { color: var(--muted); } .spec dd { margin: 0; }
+.dock { margin: 0 10px 10px; } .dock .pane { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); align-items: start; }
+.dock .pane > .hd { grid-column: 1 / -1; }
+.ind { display: inline-block; }
+.mx td.n { text-align: center; cursor: pointer; } .mx td.z { color: var(--line); } .mx td.miss { color: var(--truth); font-weight: 700; }
+tr.dim { opacity: .3; } tr.selrow { outline: 2px solid var(--ink); }
+/* ---- Story and Decisions tabs */
+.story { max-width: 1240px; margin: 0 auto; }
+section { margin-bottom: 22px; }
+.story h2 { font-size: 18px; margin: 0 0 8px; }
+.story h3 { font-size: 16px; margin: 0; }
+.hero { display: grid; grid-template-columns: 1.6fr 1fr; gap: 24px; align-items: center; }
+.hero h1 { font-size: 25px; line-height: 1.2; letter-spacing: -.02em; }
+.hero p { max-width: 72ch; margin: 8px 0; }
+.weights { display: grid; border-left: 1px solid var(--line); padding-left: 18px; }
+.weights button { border: none; background: transparent; font: inherit; color: inherit; text-align: left; cursor: pointer; }
+.weights button:hover { text-decoration: underline; }
+.weights b { display: inline-block; width: 42px; font-variant-numeric: tabular-nums; }
+.cons { display: flex; flex-wrap: wrap; gap: 4px 16px; margin-bottom: 10px; }
+.cons span { cursor: pointer; font-size: 13px; }
+.cons b { color: var(--muted); margin-right: 4px; }
+.steps, .archs, .limits { display: grid; gap: 10px; }
+.steps { grid-template-columns: repeat(3, 1fr); }
+.step { background: var(--panel); border: 1px solid var(--line); border-top: 3px solid var(--core); border-radius: 8px; padding: 10px 12px; display: flex; flex-direction: column; gap: 6px; }
+.step.sim, .step.judge { border-top-color: var(--truth); }
+.part { float: right; color: var(--muted); font-size: 13px; font-weight: 500; }
+.metric { margin-top: auto; color: var(--muted); }
+.metric b { color: var(--ink); }
+summary { cursor: pointer; color: var(--muted); font-size: 13px; }
+summary:hover { text-decoration: underline; }
+.pill.dp { border-color: var(--core); color: var(--core); }
+.pill.dp.Preference { border-color: var(--experimental); color: var(--experimental); }
+.pill.dp.Withdrawn { border-color: var(--deprecated); color: var(--muted); text-decoration: line-through; }
+.archs, .limits { grid-template-columns: repeat(4, 1fr); }
+.arch { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px; display: flex; flex-direction: column; gap: 4px; }
+.arch.chosen { border: 2px solid var(--stable); }
+.arch .sc { font-weight: 600; font-variant-numeric: tabular-nums; }
+.arch .why { font-size: 13px; }
+.verdict { display: inline-block; font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: .05em; padding: 1px 6px; border-radius: 3px; color: var(--badge); margin-right: 6px; }
+.verdict.chosen { background: var(--stable); } .verdict.fallback { background: var(--fallback); } .verdict.rejected { background: var(--deprecated); } .verdict.absorbed { background: var(--explore); }
+.res { margin: 0; font-variant-numeric: tabular-nums; }
+.res td, .res thead th:not(:first-child) { text-align: right; }
+.res tbody th { color: var(--ink); }
+.coverage { width: 21%; background: linear-gradient(to right, color-mix(in srgb, var(--core) 16%, transparent) var(--value), transparent var(--value)); }
+.limit { background: var(--panel); border: 1px solid var(--line); border-left: 4px solid var(--experimental); border-radius: 8px; padding: 9px 11px; font-size: 13px; display: flex; flex-direction: column; gap: 4px; }
+.limit b { font-size: 13px; } .limit .nx { color: var(--muted); } .limit .nx::before { content: "→ "; font-weight: 600; color: var(--ink); }
+a { color: var(--core); text-underline-offset: 3px; }
+.src { font-size: 13px; overflow-wrap: anywhere; }
+.theme { margin: 0 0 24px; }
+.theme h3 { font-size: 15px; margin: 0; } .theme .decs { margin-top: 8px; }
+.decs { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(340px, 100%), 1fr)); gap: 10px; }
+.dec { background: var(--panel); border: 1px solid var(--line); border-left: 4px solid var(--core); border-radius: 8px; padding: 9px 12px; display: flex; flex-direction: column; gap: 5px; }
+.dec.Preference { border-left-color: var(--experimental); } .dec.Withdrawn { border-left-color: var(--deprecated); } .dec.Unconfirmed { border-left-style: dashed; }
+.dec.sel { outline: 2px solid var(--ink); }
+.dec .top { display: flex; gap: 8px; align-items: baseline; } .dec .top b { font-size: 13px; }
+.dec .top .st { font-size: 10px; text-transform: uppercase; letter-spacing: .05em; font-weight: 700; color: var(--core); }
+.dec.Preference .st { color: var(--experimental); } .dec.Withdrawn .st { color: var(--muted); }
+.dec .top .when { margin-left: auto; color: var(--muted); font-size: 13px; }
+.dec .what { font-size: 13px; }
+.dec blockquote { margin: 0; padding: 2px 0 2px 10px; border-left: 2px solid var(--line); font-family: "Source Serif 4", Georgia, serif; font-style: italic; font-size: 13px; color: var(--muted); }
+.dec .links { display: flex; flex-wrap: wrap; gap: 2px; align-items: center; font-size: 13px; color: var(--muted); }
+@media (max-width: 1000px) {
+  .sbody, .hero { grid-template-columns: 1fr; }
+  .sbody .pane:nth-child(2) { grid-row: 1; }
+  .weights { border: none; padding: 0; grid-template-columns: 1fr 1fr; }
+  .steps, .archs, .limits { grid-template-columns: 1fr 1fr; }
+}
+@media (max-width: 680px) {
+  header { padding: 6px 10px; gap: 6px; }
+  .tabs { order: 3; display: grid; grid-template-columns: repeat(3, 1fr); width: 100%; }
+  .tabs button { padding: 4px; }
+  .clock { font-size: 13px; white-space: normal; }
+  #view { padding: 12px 10px; }
+  #detail.open { position: fixed; inset: auto 0 0; width: 100%; max-height: 48vh; z-index: 4; border-top: 1px solid var(--line); }
+  .steps, .archs, .limits, .weights { grid-template-columns: 1fr; }
+  .hero { gap: 10px; }
+  .res th, .res td { padding: 5px 3px; font-size: 13px; vertical-align: middle; }
+  .coverage { width: auto; }
+  #view > table:not(.mx) { overflow-wrap: anywhere; }
+  .records tr:first-child { position: absolute; clip-path: inset(50%); width: 1px; overflow: hidden; }
+  .records tr { display: grid; padding: 6px; border-bottom: 1px solid var(--line); }
+  .records td { display: grid; grid-template-columns: 86px minmax(0, 1fr); border: 0; }
+  .records td::before { content: attr(data-label); color: var(--muted); }
+  .records td > div { min-width: 0; }
+  .records td:first-child { display: block; font-weight: 700; }
+  .records td:first-child::before, .records td.empty { display: none; }
+  .records td:first-child > div { display: inline; }
+  .records td[data-label="Kind"] { display: block; text-align: right; grid-area: 1 / 2; }
+  .records td[data-label="Kind"]::before { display: none; }
+  .records tr:has([data-label="Kind"]) { grid-template-columns: 1fr auto; }
+  .records td:nth-child(n+3) { grid-column: 1 / -1; }
+  #view > table:not(.mx) :is(th, td) { padding: 5px 3px; font-size: 12px; }
+  #view > table:not(.mx) .pill { max-width: 100%; font-size: 12px; padding: 0 2px; }
+}
+/* ---- Scan planning tab */
+.pnav { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 14px; }
+.pnav a { text-decoration: none; color: var(--ink); border: 1px solid var(--line); background: var(--panel); border-radius: 999px; padding: 3px 11px; font-size: 12px; }
+.pnav a b { color: var(--muted); margin-right: 5px; }
+.flowline { display: flex; flex-wrap: wrap; align-items: center; gap: 4px; font-size: 12px; margin: 0 0 14px; color: var(--muted); }
+.flowline span { border: 1px solid var(--line); border-radius: 4px; padding: 1px 7px; background: var(--panel); color: var(--ink); }
+.openbox { border: 1px solid var(--experimental); background: color-mix(in srgb, var(--experimental) 8%, var(--panel)); border-radius: 10px; padding: 10px 14px; margin: 0 0 22px; font-size: 13px; }
+.openbox b { display: block; margin-bottom: 4px; }
+.openbox ul { margin: 0; padding-left: 18px; } .openbox li { margin: 2px 0; }
+.pstep { display: grid; grid-template-columns: 400px 1fr; gap: 22px; align-items: start; background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 16px 18px; margin: 0 0 16px; scroll-margin-top: 110px; }
+.pstep .fig svg { width: 100%; height: auto; display: block; background: var(--bg); border-radius: 8px; border: 1px solid var(--line); }
+.pstep .fig .cap { font-size: 11px; color: var(--muted); margin-top: 4px; }
+.pstep h3 { margin: 0; font-size: 17px; } .pstep h3 .k { color: var(--muted); font-weight: 400; margin-right: 6px; }
+.pstep .q { color: var(--muted); margin: 2px 0 8px; }
+.chosen { border-left: 4px solid var(--stable); background: color-mix(in srgb, var(--stable) 7%, var(--panel)); padding: 6px 10px; border-radius: 0 6px 6px 0; font-weight: 600; margin: 0 0 8px; }
+.chosen small { display: block; font-weight: 600; color: var(--stable); font-size: 10px; text-transform: uppercase; letter-spacing: .05em; }
+.pstep ol { margin: 0 0 8px; padding-left: 20px; font-size: 13px; } .pstep ol li { margin: 2px 0; }
+.pcols { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; font-size: 12.5px; }
+.pcols .hd { font-size: 10px; text-transform: uppercase; letter-spacing: .05em; color: var(--muted); font-weight: 700; margin-bottom: 3px; }
+.rej { margin: 0 0 5px; } .rej b::before { content: "✕ "; color: var(--truth); }
+.evi { margin: 0 0 5px; } .evi::before { content: "● "; color: var(--stable); font-size: 9px; }
+.ol { margin-top: 8px; font-size: 12.5px; border-left: 3px solid var(--experimental); padding: 3px 9px; }
+.ol::before { content: "Open-loop: "; font-weight: 700; color: var(--experimental); }
+.pstep .links { margin-top: 8px; display: flex; flex-wrap: wrap; gap: 2px; }
+svg .lbl { font: 11px system-ui, sans-serif; fill: var(--ink); } svg .sm { font: 9.5px system-ui, sans-serif; fill: var(--muted); }
+@media (max-width: 1100px) { .pstep { grid-template-columns: 1fr; } .pcols { grid-template-columns: 1fr; } }
+#evidence { width: min(900px, 95vw); padding: 0; border: 1px solid var(--line); border-radius: 10px; color: var(--ink); background: var(--bg); }
+#evidence::backdrop { background: #0009; }
+#evidence form { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 12px 18px; background: var(--panel); }
+#evidence article { padding: 0 18px; max-height: 68vh; overflow: auto; overflow-wrap: anywhere; line-height: 1.6; }
+#evidence table { overflow-wrap: normal; font-size: 13px; }
+</style>
+</head>
+<body>
+<header>
+  <h1>HSC Blueprint</h1>
+  <div class="tabs" id="tabs"></div>
+  <div class="clock" id="clock"></div>
+</header>
+<div class="bar" id="bar"></div>
+<main><div id="view"></div><aside id="detail"></aside></main>
+<dialog id="evidence" aria-labelledby="evidence-title">
+  <form method="dialog"><strong id="evidence-title"></strong><button autofocus>Close</button></form>
+  <article></article>
+</dialog>
+<script>
+"use strict";
+let D = /*SYSTEM_MAP_DATA*/null;
+const TZ = "America/Los_Angeles";
+const REPO = "../"; // relative to arch/, so links work in a checkout and in a clean export
+const S = { tab: "story", dec: null, dq: "", offDec: new Set(), pv: "stage", stage: null, sub: null, node: null, obj: null, hl: null, color: "status", edges: "flows", common: false, q: "", sel: null, art: null, offStatus: new Set(), offTrack: new Set() };
+const $ = (sel) => document.querySelector(sel);
+const esc = (t) => String(t ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
+const cssVar = (name) => getComputedStyle(document.documentElement).getPropertyValue("--" + name).trim();
+const byId = () => Object.fromEntries(D.modules.map((m) => [m.id, m]));
+const truthSet = () => new Set(D.artifacts.filter((a) => a.kind === "truth").map((a) => a.id));
+
+function readHash() {
+  const h = new URLSearchParams(location.hash.slice(1));
+  if (h.get("tab")) S.tab = h.get("tab");
+  if (h.get("module")) S.sel = h.get("module");
+  if (h.get("color")) S.color = h.get("color");
+  if (h.get("node")) S.node = h.get("node");
+  if (h.get("view")) S.pv = h.get("view");
+  if (h.get("dec")) S.dec = h.get("dec");
+}
+function writeHash() {
+  const h = new URLSearchParams({ tab: S.tab, color: S.color });
+  if (S.sel) h.set("module", S.sel);
+  if (S.tab === "plan") { h.set("view", S.pv); if (S.node) h.set("node", S.node); }
+  if (S.tab === "decisions" && S.dec) h.set("dec", S.dec);
+  history.replaceState(null, "", "#" + h);
+}
+
+function visible(m) {
+  if (S.offStatus.has(m.status) || S.offTrack.has(m.track)) return false;
+  if (!S.q) return true;
+  const q = S.q.toLowerCase();
+  return [m.id, m.purpose, m.owner, ...m.inputs, ...m.outputs].some((t) => String(t).toLowerCase().includes(q));
+}
+
+function renderTabs() {
+  $("#tabs").innerHTML = [["story", "Story"], ["planning", "Scan planning"], ["decisions", "Decisions"], ["plan", "Plan"], ["map", "Modules"], ["artifacts", "Artifacts"], ["roadmap", "Roadmap"]]
+    .map(([id, l]) => `<button class="${S.tab === id ? "on" : ""}" data-tab="${id}">${l}</button>`).join("");
+}
+
+function renderBar() {
+  const used = (key) => new Set(D.modules.map((m) => m[key]));
+  const chips = (info, key, off) => Object.entries(info).filter(([k]) => used(key).has(k))
+    .map(([k, t]) => `<button class="chip ${off.has(k) ? "off" : ""}" data-f="${key}" data-v="${k}" title="${esc(t)}"><span class="dot" style="background:var(--${k})"></span>${k}</button>`).join("");
+  if (S.tab === "plan") { $("#bar").innerHTML = planBar(); return; }
+  if (S.tab === "decisions") { $("#bar").innerHTML = decBar(); return; }
+  if (S.tab === "planning") { $("#bar").innerHTML = `<span class="note">The chosen algorithms, step by step, with what was rejected and why. Diagrams are schematics, not to scale.</span>`; return; }
+  $("#bar").innerHTML = S.tab !== "map" ? "" : `
+    <div class="grp"><span class="lbl">Status</span>${chips(D.statuses, "status", S.offStatus)}</div>
+    <div class="grp"><span class="lbl">Track</span>${chips(D.tracks, "track", S.offTrack)}</div>
+    <div class="grp"><span class="lbl">Color</span><select id="color">${["status", "track"].map((c) => `<option ${S.color === c ? "selected" : ""}>${c}</option>`).join("")}</select></div>
+    <div class="grp"><span class="lbl">Edges</span><select id="edges">${[["flows", "artifact flow"], ["imports", "imports"], ["none", "none"]].map(([v, l]) => `<option value="${v}" ${S.edges === v ? "selected" : ""}>${l}</option>`).join("")}</select>
+      <label class="note" title="Artifacts with five or more consumers, such as the hangar map"><input type="checkbox" id="common" ${S.common ? "checked" : ""}> common inputs</label></div>
+    <input type="search" id="q" placeholder="Filter modules…" value="${esc(S.q)}">${S.hl ? ` <button class="chip" data-clearhl title="Clear the highlight from the Plan">plan highlight: ${S.hl.size} ×</button>` : ""}`;
+}
+
+function renderMap() {
+  const stages = D.stages.filter((s) => D.modules.some((m) => m.stage === s.id));
+  D.modules.forEach((m) => { if (!stages.some((s) => s.id === m.stage)) stages.push({ id: m.stage, label: m.stage.charAt(0).toUpperCase() + m.stage.slice(1), pipeline: "" }); });
+  const lanes = D.lanes.filter((l) => D.modules.some((m) => m.part === l.id));
+  const cols = `118px repeat(${stages.length}, minmax(118px, 1fr))`;
+  let html = `<div class="grid" id="grid" style="grid-template-columns:${cols}"><div class="colhead">Part / stage</div>`;
+  html += stages.map((s) => `<div class="colhead">${esc(s.label)}<small>${s.pipeline || ""}</small></div>`).join("");
+  for (const lane of lanes) {
+    const cls = lane.side === "truth" ? "truthrow" : lane.side !== "public" ? "sharedrow" : "";
+    html += `<div class="lane ${cls}">${esc(lane.label)}<small>${{ truth: "may read truth", shared: "truth-agnostic", legacy: "held PLY path; port or delete", public: "public inputs only" }[lane.side]}</small></div>`;
+    for (const st of stages) {
+      const mods = D.modules.filter((m) => m.part === lane.id && m.stage === st.id && visible(m));
+      html += `<div class="cell ${cls}">${mods.map(card).join("")}</div>`;
+    }
+  }
+  html += `<svg class="edges" id="edgesvg"></svg></div>`;
+  $("#view").innerHTML = html;
+  requestAnimationFrame(drawEdges);
+}
+
+function card(m) {
+  const accent = `var(--${S.color === "track" ? m.track : m.status})`;
+  return `<div class="card ${m.status} ${m.parent ? "child" : ""} ${S.sel === m.id ? "sel" : ""}" style="--accent:${accent}" data-m="${esc(m.id)}" title="${esc(m.purpose)}">
+    <div class="nm">${esc(m.id).replaceAll(".", ".<wbr>")}</div>
+    <div class="tags"><span class="tag" style="background:var(--${m.status})">${m.status}</span><span class="tag" style="background:var(--${m.track})">${m.track}</span>${m.code || m.status === "planned" ? "" : '<span class="note">no code</span>'}</div></div>`;
+}
+
+function edgeList() {
+  if (S.edges === "flows") {
+    const truth = truthSet();
+    const fan = Object.fromEntries(D.artifacts.map((a) => [a.id, a.consumers.length]));
+    return D.flows.filter((f) => S.common || fan[f.artifact] < 5 || f.artifact === S.art).map((f) => ({ ...f, truth: truth.has(f.artifact) }));
+  }
+  if (S.edges === "imports") return D.modules.flatMap((m) => m.depends_on.map((d) => ({ from: d, to: m.id, artifact: "import" })));
+  return [];
+}
+
+function drawEdges() {
+  const grid = $("#grid"), svg = $("#edgesvg");
+  if (!grid || !svg) return;
+  const g = grid.getBoundingClientRect();
+  svg.setAttribute("width", grid.scrollWidth); svg.setAttribute("height", grid.scrollHeight);
+  const box = {};
+  grid.querySelectorAll(".card").forEach((el) => { const r = el.getBoundingClientRect(); box[el.dataset.m] = { x: r.left - g.left, y: r.top - g.top, w: r.width, h: r.height }; });
+  const focus = S.sel || S.hover;
+  const out = [];
+  for (const e of edgeList()) {
+    const a = box[e.from], b = box[e.to];
+    if (!a || !b) continue;
+    const x1 = a.x + a.w, y1 = a.y + a.h / 2, back = b.x < x1 - 4;
+    const x2 = back ? b.x + b.w : b.x, y2 = b.y + b.h / 2;
+    const dx = back ? Math.max(60, Math.abs(y2 - y1) / 2) : Math.max(30, (x2 - x1) / 2);
+    const d = `M${x1},${y1} C${x1 + dx},${y1} ${back ? x2 + dx : x2 - dx},${y2} ${x2},${y2}`;
+    const hot = focus && (e.from === focus || e.to === focus);
+    const art = S.art && e.artifact === S.art;
+    const cls = [e.artifact === "import" ? "imp" : "", e.truth ? "truth" : "", hot || art ? "hot" : (focus || S.art) ? "cold" : ""].join(" ");
+    out.push(`<path class="${cls}" d="${d}" marker-end="url(#arr)"><title>${esc(e.artifact)}: ${esc(e.from)} → ${esc(e.to)}</title></path>`);
+    if (hot || art) out.push(`<text x="${(x1 + x2) / 2}" y="${(y1 + y2) / 2 - 3}" text-anchor="middle">${esc(e.artifact)}</text>`);
+  }
+  svg.innerHTML = `<defs><marker id="arr" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="${cssVar("flow")}"/></marker></defs>` + out.join("");
+  dimCards(focus);
+}
+
+function neighbours(id) {
+  const n = new Set([id]);
+  for (const e of edgeList()) { if (e.from === id) n.add(e.to); if (e.to === id) n.add(e.from); }
+  return n;
+}
+function dimCards(focus) {
+  const near = focus ? neighbours(focus) : null;
+  const art = S.art ? D.artifacts.find((a) => a.id === S.art) : null;
+  const artMods = art ? new Set([...art.producers, ...art.consumers]) : null;
+  document.querySelectorAll(".card").forEach((el) => {
+    const id = el.dataset.m;
+    const hl = !near && !artMods && S.hl ? !S.hl.has(id) : false;
+    el.classList.toggle("dim", Boolean((near && !near.has(id)) || (!near && artMods && !artMods.has(id)) || hl));
+  });
+}
+
+function renderDetail() {
+  const el = $("#detail");
+  const m = S.sel && byId()[S.sel];
+  if (!m) { el.className = ""; el.innerHTML = ""; return; }
+  const truth = truthSet();
+  const pills = (xs) => xs.length ? xs.map((x) => `<span class="pill ${truth.has(x) ? "truth" : ""}" data-art="${esc(x)}">${esc(x)}</span>`).join("") : '<span class="note">none</span>';
+  const mods = (xs) => xs.length ? xs.map((x) => `<span class="pill" data-m="${esc(x)}">${esc(x)}</span>`).join("") : '<span class="note">none</span>';
+  const up = [...new Set(D.flows.filter((f) => f.to === m.id).map((f) => f.from))];
+  const down = [...new Set(D.flows.filter((f) => f.from === m.id).map((f) => f.to))];
+  const kids = D.modules.filter((x) => x.parent === m.id).map((x) => x.id);
+  el.className = "open";
+  el.innerHTML = `<button class="x" data-close>×</button><h2>${esc(m.id)}</h2><div>${esc(m.purpose) || '<span class="note">No purpose line in README.</span>'}</div>
+    <dl><dt>Status</dt><dd><span class="dot" style="background:var(--${m.status})"></span> ${m.status} <span class="note">${esc(D.statuses[m.status])}</span></dd>
+    <dt>Track</dt><dd><span class="dot" style="background:var(--${m.track})"></span> ${m.track} <span class="note">${esc(D.tracks[m.track])}</span></dd>
+    <dt>Part · stage</dt><dd>${esc(m.part)} · ${esc(m.stage)}</dd><dt>Owner</dt><dd>${esc(m.owner) || "?"}</dd>
+    <dt>Inputs</dt><dd>${pills(m.inputs)}</dd><dt>Outputs</dt><dd>${pills(m.outputs)}</dd>
+    <dt>From</dt><dd>${mods(up)}</dd><dt>To</dt><dd>${mods(down)}</dd>
+    <dt>Imports</dt><dd>${mods(m.depends_on)}</dd>${m.parent ? `<dt>Parent</dt><dd>${mods([m.parent])}</dd>` : ""}${kids.length ? `<dt>Children</dt><dd>${mods(kids)}</dd>` : ""}
+    <dt>Plan</dt><dd>${nodePills(planRows().filter((r) => r.modules.includes(m.id)))}</dd>
+    <dt>Spec</dt><dd><a href="${REPO}${esc(m.path)}${m.status === "unmapped" ? "" : "/README.md"}" target="_blank" rel="noopener">${esc(m.path)}</a></dd></dl>`;
+}
+
+function renderArtifacts() {
+  const kinds = { truth: "Truth: only Sim and Judge may read it", source: "External input (config, map, layout) or not yet produced by any module", produced: "Produced by a module" };
+  const rows = D.artifacts.map((a) => {
+    const mods = (xs) => xs.map((x) => `<span class="pill" data-m="${esc(x)}">${esc(x)}</span>`).join("") || "—";
+    return `<tr><td><span class="pill ${a.kind === "truth" ? "truth" : ""}" data-art="${esc(a.id)}">${esc(a.id)}</span></td><td title="${esc(kinds[a.kind])}">${a.kind}</td><td>${mods(a.producers)}</td><td>${mods(a.consumers)}</td></tr>`;
+  }).join("");
+  $("#view").innerHTML = `<table><tr><th>Artifact</th><th>Kind</th><th>Produced by</th><th>Consumed by</th></tr>${rows}</table>`;
+}
+
+function fmt(iso) { return new Date(iso).toLocaleString([], { weekday: "short", hour: "2-digit", minute: "2-digit", timeZone: TZ }); }
+
+function renderRoadmap() {
+  const R = D.roadmap || {};
+  const rows = (xs, cols) => xs.map((r) => `<tr>${cols.map((c) => `<td>${esc(r[c])}</td>`).join("")}</tr>`).join("");
+  $("#view").innerHTML = `<h3>Milestones · Pacific time</h3><table><tr><th>#</th><th>Due</th><th>Done when</th></tr>${(R.milestones || []).map((m) => `<tr><td><b>${esc(m.id)}</b></td><td>${m.due ? fmt(m.due) : "?"}</td><td>${esc(m.label)}</td></tr>`).join("")}${R.deadline ? `<tr><td><b>Deadline</b></td><td colspan="2">${fmt(R.deadline)}</td></tr>` : ""}</table>
+    <h3>Phase A</h3><table><tr><th>Thread</th><th>Architecture</th><th>Question</th></tr>${rows(R.threads || [], ["thread", "architecture", "question"])}</table>
+    <h3>Pipeline</h3><table><tr><th>Stage</th><th>Part</th><th>UI stage</th></tr>${rows(R.stages || [], ["stage", "part", "ui"])}</table>
+    <h3>Submission readiness</h3>
+    <table><tr><th>Item</th><th>Source</th><th>Status</th><th>Owner</th><th>Gap or risk</th></tr>${rows(R.readiness || [], ["item", "source", "status", "owner", "gap"])}</table>`;
+}
+
+function renderClock() {
+  const dl = D.roadmap && D.roadmap.deadline;
+  if (!dl) { $("#clock").textContent = ""; return; }
+  const left = Date.parse(dl) - Date.now();
+  const next = (D.roadmap.milestones || []).filter((m) => m.due && Date.parse(m.due) > Date.now())[0];
+  const hm = (ms) => `${Math.floor(ms / 3600e3)}h ${String(Math.floor((ms % 3600e3) / 60e3)).padStart(2, "0")}m`;
+  $("#clock").innerHTML = (next ? `next <b>${esc(next.id)}</b> in ${hm(Date.parse(next.due) - Date.now())} · ` : "") + (left > 0 ? `submit in <b>${hm(left)}</b>` : "<b>deadline passed</b>");
+}
+
+// ---- Plan: the workflow outline (agents/plan/workflow.csv), laid out the way the UI is.
+const planRows = () => (D.plan && D.plan.rows) || [];
+const nodeById = () => Object.fromEntries(planRows().map((r) => [r.id, r]));
+const kidsOf = (id) => planRows().filter((r) => r.parent === id);
+function subtree(id) { const k = kidsOf(id); return [nodeById()[id], ...k.flatMap((c) => subtree(c.id))].filter(Boolean); }
+function ancestors(id) { const N = nodeById(), out = []; for (let n = N[id]; n; n = N[n.parent]) out.push(n); return out; }
+function focusNode(id) {
+  if (!id) return;
+  const up = ancestors(id);
+  const st = up.find((n) => n.level === "superstage"), sub = up.find((n) => n.level === "substage");
+  if (st) { S.stage = st.id; S.sub = sub ? sub.id : null; S.pv = "stage"; } else S.pv = "outline";
+}
+function nodePills(xs) { return xs.length ? xs.map((r) => `<span class="pill" data-node="${esc(r.id)}" title="${esc(r.fr || r.purpose)}">${esc(r.name)}</span>`).join("") : '<span class="note">none</span>'; }
+function objPills(ids) { const N = nodeById(); return ids.length ? ids.map((o) => `<span class="pill ${S.obj === o ? "truth" : ""}" data-obj="${esc(o)}" title="${esc(N[o] ? N[o].name + ": " + N[o].purpose : "")}">${esc(o)}</span>`).join("") : '<span class="note">none</span>'; }
+function modPills(ids) { return ids.length ? ids.map((x) => `<span class="pill" data-m="${esc(x)}">${esc(x)}</span>`).join("") : '<span class="note">none</span>'; }
+const hits = (r) => !S.obj || r.traces.includes(S.obj);
+const planMatch = (r) => !S.pq || [r.id, r.name, r.purpose, r.fr, r.outputs, r.modules.join(" "), r.traces.join(" ")].join(" ").toLowerCase().includes(S.pq.toLowerCase());
+
+function planBar() {
+  const v = [["stage", "Stage view"], ["outline", "Outline"], ["trace", "Traceability"]];
+  return `<div class="grp pv">${v.map(([id, l]) => `<button class="chip ${S.pv === id ? "" : "off"}" style="text-decoration:none" data-pv="${id}">${l}</button>`).join("")}</div>
+    ${S.obj ? `<span class="pill truth" data-obj="${esc(S.obj)}" title="Click to clear">tracing ${esc(S.obj)} ×</span>` : '<span class="note">P0 required for submission</span>'}
+    <input type="search" id="pq" placeholder="Filter rows…" value="${esc(S.pq || "")}">
+    ${location.protocol === "file:" ? srcLink(D.plan?.source, "Workflow CSV") : ""}`;
+}
+
+function nodeBox(r) {
+  const comps = subtree(r.id).slice(1);
+  const dim = !hits(r) && !comps.some(hits);
+  return `<div class="node ${r.status} ${S.node === r.id ? "sel" : ""} ${dim ? "dim" : S.obj ? "hit" : ""}" style="--accent:var(--${r.status})" data-node="${esc(r.id)}" title="${esc(r.fr || r.purpose)}">
+    <div class="nm">${esc(r.name)}<span class="pri ${r.priority}">${r.priority}</span></div>${r.outputs && r.outputs !== "—" ? `<div class="out">→ ${esc(r.outputs)}</div>` : ""}
+    ${comps.map((c) => `<div class="comp ${S.node === c.id ? "sel" : ""} ${hits(c) ? "" : "dim"}" data-node="${esc(c.id)}" title="${esc(c.fr || c.purpose)}">${esc(c.name)} <span class="note">${esc(c.status)}</span></div>`).join("")}</div>`;
+}
+
+function spec(r) {
+  if (!r) return '<p class="note">Nothing selected.</p>';
+  const kids = r.level === "superstage" && S.pv === "stage" ? [] : kidsOf(r.id), path = ancestors(r.id).reverse().slice(0, -1);
+  const allMods = [...new Set(subtree(r.id).flatMap((x) => x.modules))];
+  return `<div class="spec"><div class="lvl">${path.map((p) => `<span class="pill" data-node="${esc(p.id)}">${esc(p.name)}</span>`).join(" › ")} ${esc(r.level)} · <code>${esc(r.id)}</code></div>
+    <h2>${esc(r.name)}<span class="pri ${r.priority}">${r.priority}</span></h2><div>${esc(r.fr || r.purpose)}</div>
+    <dl><dt>Status</dt><dd><span class="dot" style="background:var(--${r.status})"></span> ${esc(r.status)}</dd>
+    <dt>UI</dt><dd title="${esc((D.plan.ui || {})[r.ui])}">${esc(r.ui)}</dd>
+    <dt>Outputs</dt><dd>${esc(r.outputs) || '<span class="note">—</span>'}</dd>
+    <dt>Traces</dt><dd>${objPills(r.traces)}</dd>
+    <dt>Modules</dt><dd>${modPills(r.modules)}${allMods.length ? ` <button class="chip" data-onmap="${esc(r.id)}" title="Open Modules with this node's modules (and its children's) highlighted">show ${allMods.length} on map</button>` : ""}</dd>
+    ${kids.length ? `<dt>Children</dt><dd>${nodePills(kids)}</dd>` : ""}</dl>${r.notes ? `<details><summary>Notes</summary>${esc(r.notes)}</details>` : ""}</div>`;
+}
+
+function renderStageView() {
+  const N = nodeById(), rows = planRows();
+  const stages = rows.filter((r) => r.level === "superstage" && r.ui === "topbar" && kidsOf(r.id).some((k) => k.ui !== "topbar"));
+  const shell = rows.filter((r) => r.level === "superstage" && !stages.includes(r));
+  if (!S.stage || !N[S.stage]) S.stage = stages[0] && stages[0].id;
+  const st = N[S.stage]; if (!st) return '<p class="note">No superstages in the sheet.</p>';
+  const subs = kidsOf(st.id).filter((r) => r.level === "substage");
+  if (S.sub && !subs.some((x) => x.id === S.sub)) S.sub = null;
+  if (!S.sub && subs.length) S.sub = subs[0].id;
+  const scope = [st.id, S.sub].filter(Boolean);
+  const secs = (ui) => scope.flatMap((id) => kidsOf(id).filter((r) => r.level === "section" && r.ui === ui && planMatch(r)));
+  const shellSecs = shell.flatMap((s) => kidsOf(s.id));
+  const strip = stages.map((s, i) => `${i ? '<span class="sep">›</span>' : ""}<button class="stg ${s.id === st.id ? "on" : ""}" data-stage="${esc(s.id)}" title="${esc(s.purpose)}">${esc(s.name)}</button>`).join("");
+  const glob = shellSecs.filter((r) => r.ui === "topbar").map((r) => `<span class="pill" data-node="${esc(r.id)}" title="${esc(r.fr)}">${esc(r.name)}</span>`).join("");
+  const tabs = subs.length ? `<div class="subtabs">${subs.map((x) => `<button class="${x.id === S.sub ? "on" : ""}" data-sub="${esc(x.id)}" title="${esc(x.purpose)}">${esc(x.name)}</button>`).join("")}</div>` : "";
+  const sel = S.node ? N[S.node] : N[S.sub] || st;
+  const canvas = [...secs("canvas"), ...shellSecs.filter((r) => r.ui === "canvas")];
+  const dock = shellSecs.filter((r) => r.ui === "bottom-dock");
+  const none = scope.flatMap((id) => kidsOf(id).filter((r) => r.level === "section" && r.ui === "none"));
+  return `<div class="shell"><div class="sbar">${strip}<div class="glob">${glob}</div></div>
+    <div class="sbody">
+      <div class="pane"><div class="hd">Controls</div>${tabs}${secs("left-section").map(nodeBox).join("") || '<span class="note">No left sections.</span>'}</div>
+      <div class="pane">${spec(sel)}${canvas.length ? `<div class="hd">Canvas</div><div class="canvasrow">${canvas.map(nodeBox).join("")}</div>` : ""}${none.length ? `<div class="hd">No UI</div><div class="canvasrow">${none.map(nodeBox).join("")}</div>` : ""}</div>
+      <div class="pane"><div class="hd">Outputs</div>${secs("right-panel").map(nodeBox).join("") || '<span class="note">No outputs yet.</span>'}</div>
+    </div>
+    <div class="dock"><div class="pane"><div class="hd">Dock</div>${dock.map(nodeBox).join("")}</div></div></div>
+`;
+}
+
+function renderOutline() {
+  const N = nodeById();
+  const tr = planRows().filter(planMatch).map((r) => `<tr class="${S.node === r.id ? "selrow" : ""} ${hits(r) ? "" : "dim"}"><td><span class="ind" style="width:${r.depth * 14}px"></span><span class="pill" data-node="${esc(r.id)}">${esc(r.name)}</span></td>
+    <td class="note">${esc(r.level)}</td><td>${esc(r.ui)}</td><td>${esc(r.fr || r.purpose)}</td><td>${objPills(r.traces)}</td><td>${modPills(r.modules)}</td><td><span class="dot" style="background:var(--${r.status})"></span> ${esc(r.status)}</td><td><span class="pri ${r.priority}">${r.priority}</span></td></tr>`).join("");
+  const sel = S.node && N[S.node];
+  return `${sel ? `<div class="pane" style="margin-bottom:10px">${spec(sel)}</div>` : ""}<table><tr><th>Row</th><th>Level</th><th>UI</th><th>Requirement</th><th>Traces</th><th>Modules</th><th>Status</th><th>Pri</th></tr>${tr}</table>`;
+}
+
+function renderTrace() {
+  const rows = planRows(), N = nodeById();
+  const stages = rows.filter((r) => r.level === "superstage");
+  const under = Object.fromEntries(stages.map((s) => [s.id, subtree(s.id)]));
+  const groups = rows.filter((r) => r.level === "group");
+  let html = `<table class="mx"><tr><th>Objective</th>${stages.map((s) => `<th>${esc(s.name)}</th>`).join("")}<th>Rows</th></tr>`;
+  for (const g of groups) {
+    html += `<tr><th colspan="${stages.length + 2}">${esc(g.name)} <span class="note">${esc(g.purpose)}</span></th></tr>`;
+    for (const o of kidsOf(g.id)) {
+      const per = stages.map((s) => under[s.id].filter((r) => r.traces.includes(o.id)).length);
+      const total = per.reduce((a, b) => a + b, 0), na = o.status === "n/a";
+      html += `<tr class="${S.obj === o.id ? "selrow" : ""}"><td><span class="pill ${S.obj === o.id ? "truth" : ""}" data-obj="${esc(o.id)}">${esc(o.id)}</span> ${esc(o.name)} <span class="pri ${o.priority}">${o.priority}</span></td>
+        ${per.map((n, i) => `<td class="n ${n ? "" : "z"}" data-obj="${esc(o.id)}" data-go="${esc(stages[i].id)}">${n || "·"}</td>`).join("")}<td class="n ${!total && !na ? "miss" : ""}">${na ? "n/a" : total}</td></tr>`;
+    }
+  }
+  return `${html}</table>${S.obj && N[S.obj] ? `<h3>Rows serving ${esc(S.obj)}</h3>${nodePills(rows.filter((r) => r.traces.includes(S.obj)))}` : ""}`;
+}
+
+function renderPlan() {
+  if (!D.plan || !D.plan.rows) { $("#view").innerHTML = '<p class="note">No plan in this map.</p>'; return; }
+  $("#view").innerHTML = ({ stage: renderStageView, outline: renderOutline, trace: renderTrace })[S.pv]?.() || "";
+  labelRecords();
+}
+
+// ---- Story and Decisions: agents/plan/blueprint.toml + design.md § Decisions + README § Results.
+const ST = () => D.story || {};
+const decById = () => Object.fromEntries((ST().decisions || []).map((d) => [d.id, d]));
+// The lab serves plain Markdown. Resolve fragment links against headings here.
+function evidenceBlocks(text) {
+  const inline = s => esc(s.replace(/\[([^\]]+)\]\([^)]+\)/g, "$1"))
+    .replace(/\*\*([^*]+)\*\*/g, "<strong>$1</strong>").replace(/\x60([^\x60]+)\x60/g, "<code>$1</code>");
+  return text.trim().split(/\n\s*\n/).map(block => {
+    if (!block.startsWith("|")) return `<p>${inline(block)}</p>`;
+    const rows = block.split("\n").filter(row => !/^\|[ :|-]+$/.test(row));
+    return "<table>" + rows.map((row, i) => {
+      const tag = i ? "td" : "th";
+      return "<tr>" + row.split("|").slice(1, -1).map(cell => `<${tag}>${inline(cell)}</${tag}>`).join("") + "</tr>";
+    }).join("") + "</table>";
+  }).join("");
+}
+// The lab also handles Escape at document level to close the entire Blueprint.
+$("#evidence").addEventListener("keydown", event => {
+  if (event.key === "Escape") {
+    event.preventDefault();
+    event.currentTarget.close();
+  }
+});
+async function showEvidence(fragment) {
+  const dialog = $("#evidence"), title = $("#evidence-title"), article = $("#evidence article");
+  const request = new AbortController();
+  dialog.addEventListener("close", () => request.abort(), { once: true });
+  title.textContent = "Engineering evidence";
+  article.textContent = "Loading…";
+  dialog.showModal();
+  try {
+    const response = await fetch(REPO + "docs/engineering.md", { signal: request.signal });
+    if (!response.ok) throw Error();
+    const text = await response.text();
+    const slug = s => s.toLowerCase().replace(/[^a-z0-9-]/g, "");
+    const headings = [...text.matchAll(/^#{2,3} (.+)$/gm)];
+    const i = headings.findIndex(h => slug(h[1].replaceAll(" ", "-")) === fragment);
+    if (i < 0) throw Error();
+    title.textContent = headings[i][1];
+    article.innerHTML = evidenceBlocks(text.slice(headings[i].index + headings[i][0].length, headings[i + 1]?.index));
+    article.scrollTo(0, 0);
+  } catch {
+    if (!request.signal.aborted) article.innerHTML = '<p>Section unavailable. <a href="../docs/engineering.md" target="_blank" rel="noopener">Open the full engineering log</a></p>';
+  }
+}
+function srcLink(path, label) {
+  if (!path) return "";
+  const file = path.split("#")[0];
+  // The lab only serves the engineering log and mapped module READMEs.
+  if (location.protocol.startsWith("http") && file !== "docs/engineering.md") {
+    return `<span title="${esc(path)}">${esc(label || file)}</span>`;
+  }
+  const fragment = path.split("#")[1];
+  if (location.protocol.startsWith("http") && fragment) {
+    return `<a href="${esc(REPO + path)}" data-evidence="${esc(fragment)}" aria-haspopup="dialog">View evidence</a>`;
+  }
+  return `<a href="${esc(REPO + path)}" target="_blank" rel="noopener">${esc(label || file)}</a>`;
+}
+function decPills(ids) { const B = decById(); return (ids || []).map((i) => `<span class="pill dp ${esc(B[i]?.status || "")}" data-dec="${esc(i)}" title="${esc(B[i] ? B[i].status + ": " + B[i].decision : "")}">${esc(i)}</span>`).join(""); }
+function planPills(ids) { const N = nodeById(); return (ids || []).map((i) => `<span class="pill" data-node="${esc(i)}" title="${esc(N[i]?.purpose || "")}">${esc(N[i]?.name || i)}</span>`).join(""); }
+const PART = { system: ["System", "map, installation, measurements"], sim: ["Sim", "reads the object"], judge: ["Judge", "reads truth, after"] };
+
+function renderStory() {
+  const s = ST(), N = nodeById();
+  if (!s.story) { $("#view").innerHTML = '<p class="note">No story in this map.</p>'; return; }
+  const h = s.story;
+  const crit = (h.criteria || []).map((id) => N[id]).filter(Boolean).map((r) => { const m = /\((\d+)%\)/.exec(r.name); return { r, w: m ? +m[1] : 0, nm: r.name.replace(/\s*\(\d+%\)/, "") }; });
+  const weights = crit.map(({ r, w, nm }) => `<button data-node="${esc(r.id)}" title="${esc(r.purpose)}"><b>${w ? w + "%" : "—"}</b>${esc(nm)}</button>`).join("");
+  const cons = (h.constraints || []).map((id) => N[id] ? `<span data-node="${esc(id)}" title="${esc(N[id].purpose)}"><b>${esc(id)}</b>${esc(N[id].name)}</span>` : "").join("");
+
+  const steps = (s.steps || []).map((st, i) => {
+    const [pn, pw] = PART[st.part] || [st.part, ""];
+    return `<div class="step ${esc(st.part)}">
+      <h3><span class="part" title="${esc(pw)}">${esc(pn)}</span>${st.part === "judge" ? "" : (i + 1) + ". "}${esc(st.name)}</h3>
+      <div>${esc(st.how)}</div>
+      <div class="metric"><b>${esc(st.metric)}</b> ${esc(st.metric_label)}</div>
+      <details><summary>Evidence</summary>
+      ${st.hardware ? `<p>${esc(st.hardware)}</p>` : ""}
+      <div class="links">${decPills(st.decisions)}${planPills(st.plan)}${(st.modules || []).map((m) => `<span class="pill" data-m="${esc(m)}" title="Module ${esc(m)}">${esc(m)}</span>`).join("")}</div>
+      <div class="src">${srcLink(st.source)}</div></details></div>`;
+  }).join("");
+
+  const archs = (s.architectures || []).slice().sort((a, b) => (a.verdict === "chosen") - (b.verdict === "chosen")).reverse().map((a) => `<div class="arch ${esc(a.verdict)}">
+      <div><span class="verdict ${esc(a.verdict)}">${esc(a.verdict)}</span></div>
+      <h3>${esc(a.name)}</h3><div class="idea">${esc(a.idea)}</div>
+      <div class="sc">${esc(a.score)}</div><div class="why">${esc(a.why)}</div>
+      <div class="links">${decPills(a.decisions)} <span class="src">${srcLink(a.source, location.protocol === "file:" ? "evidence" : "")}</span></div></div>`).join("");
+  const coverage = (value) => `<td class="coverage" style="--value:${value}%">${value == null ? "—" : value + "%"}</td>`;
+  const rows = (s.results || []).map((r) => `<tr><th scope="row">${esc(r.object)}</th>
+    ${coverage(r.c3)}${coverage(r.c100)}<td>${r.rms ?? "—"}</td><td>${r.minutes ?? "—"}</td></tr>`).join("");
+
+  const lims = (s.limits || []).map((l) => `<div class="limit"><b>${esc(l.name)}</b><div>${esc(l.detail)}</div><div class="nx">${esc(l.next)}</div><div class="src">${srcLink(l.source, location.protocol === "file:" ? "source" : "")}</div></div>`).join("");
+
+  $("#view").innerHTML = `<div class="story">
+  <section class="hero"><div><h1>${esc(h.title)}</h1><p>${esc(h.pitch)}</p>
+    <strong>${esc(h.assembly)}</strong> · ${location.protocol === "file:" ? srcLink(h.deployment, "Setup") : planPills(["SCENE"])}${s.roi ? ` · <a href="${esc(s.roi)}" target="_blank" rel="noopener">ROI</a>` : ""}</div>
+    <div class="weights" aria-label="Scoring weights">${weights}</div></section>
+  <section><h2>Simulated coverage · ${srcLink("README.md#results-simulation-frozen-scan-code-c436e50-own-judge", "15-object suite, placement A, scan code c436e50")}</h2>
+    <table class="res"><thead><tr><th>Object</th><th>3 mm</th><th>100 mm</th><th>RMS (mm)</th><th title="Includes return to base. Excludes computation.">Mission (min)</th></tr></thead><tbody>${rows}</tbody></table></section>
+  <section><h2>Scan and evaluation</h2>
+    <div class="cons">${cons}</div>
+    <div class="steps">${steps}</div></section>
+  <section><h2>Known limits</h2><div class="limits">${lims}</div></section>
+  <section><h2>Architecture trials · ${srcLink("agents/plan/gate-midnight.md", "Gate record")}</h2>
+    <div class="archs">${archs}</div></section>
+  </div>`;
+}
+
+function renderDecisions() {
+  const s = ST(), all = s.decisions || [];
+  const q = (S.dq || "").toLowerCase();
+  const shown = (d) => !S.offDec.has(d.status) && (!q || [d.id, d.decision, d.quote].some((t) => t.toLowerCase().includes(q)));
+  const links = s.decision_links || {};
+  const usedBy = {};
+  (s.steps || []).forEach((st) => (st.decisions || []).forEach((d) => (usedBy[d] ||= []).push(st.name)));
+  const card = (d) => { const l = links[d.id] || {}; return `<div class="dec ${esc(d.status)} ${S.dec === d.id ? "sel" : ""}" id="dec-${esc(d.id)}">
+      <div class="top"><b>${esc(d.id)}</b><span class="st">${esc(d.status)}</span><span class="when">${esc(d.date)}${d.time ? " " + esc(d.time) + " PT" : ""}</span></div>
+      <div class="what">${esc(d.decision)}</div><details${S.dec === d.id || (q && d.quote.toLowerCase().includes(q)) ? " open" : ""}><summary>Quote</summary><blockquote>${esc(d.quote)}</blockquote></details>
+      ${(l.plan?.length || l.modules?.length || usedBy[d.id]) ? `<div class="links">${usedBy[d.id] ? `<span>${esc(usedBy[d.id].join(", "))}</span>` : ""}${planPills(l.plan)}${(l.modules || []).map((m) => `<span class="pill" data-m="${esc(m)}">${esc(m)}</span>`).join("")}</div>` : ""}</div>`; };
+  const themed = new Set();
+  let html = "";
+  for (const t of [...(s.themes || []), { id: "other", name: "Other", decisions: all.map((d) => d.id) }]) {
+    const ds = t.decisions.map((i) => all.find((d) => d.id === i)).filter((d) => d && !themed.has(d.id));
+    ds.forEach((d) => themed.add(d.id));
+    const vis = ds.filter(shown);
+    if (vis.length) html += `<div class="theme"><h3>${esc(t.name)} <span class="note">${vis.length}</span></h3><div class="decs">${vis.map(card).join("")}</div></div>`;
+  }
+  $("#view").innerHTML = `<div class="story">
+    ${html || '<p class="note">No decisions match.</p>'}
+</div>`;
+  if (S.dec) document.getElementById("dec-" + S.dec)?.scrollIntoView({ block: "center" });
+}
+function decBar() {
+  const st = ["Law", "Preference", "Withdrawn", "Unconfirmed"].filter((x) => (ST().decisions || []).some((d) => d.status === x));
+  return `<div class="grp"><span class="lbl">Status</span>${st.map((x) => `<button class="chip ${S.offDec.has(x) ? "off" : ""}" data-decst="${x}">${x}</button>`).join("")}</div><input type="search" id="dq" placeholder="Search decisions…" aria-label="Search decisions and quotes" value="${esc(S.dq || "")}">${location.protocol === "file:" ? srcLink("docs/design.md#decisions", "Decision log") : ""}`;
+}
+
+function labelRecords() {
+  // Stack wide records on phones, reusing their column headings.
+  for (const table of document.querySelectorAll("#view > table:not(.mx)")) {
+    if (table.rows[0].cells.length < 3) continue;
+    table.classList.add("records");
+    const labels = Array.from(table.rows[0].cells, (cell) => cell.textContent);
+    for (const cell of table.querySelectorAll("td")) {
+      cell.dataset.label = labels[cell.cellIndex];
+      if (cell.textContent.trim() === "—") cell.classList.add("empty");
+      const content = document.createElement("div");
+      content.append(...cell.childNodes);
+      cell.append(content);
+    }
+  }
+}
+
+// ---- Scan planning: blueprint.toml [[planning]], one schematic per step (not to scale).
+const C = { obj: "#5b6472", cand: "#2563eb", unres: "#c27a00", out: "var(--sharedbg)", ground: "#12805c", air: "#7c3aed", line: "var(--line)", muted: "var(--muted)", truth: "var(--truth)" };
+const svgWrap = (inner, h = 230) => `<svg viewBox="0 0 400 ${h}" role="img">${inner}</svg>`;
+const T = (x, y, t, cls = "lbl", a = "start") => `<text x="${x}" y="${y}" class="${cls}" text-anchor="${a}">${t}</text>`;
+const drone = (x, y, col = C.air) => `<g transform="translate(${x},${y})"><line x1="-9" y1="0" x2="9" y2="0" stroke="${col}" stroke-width="2"/><circle cx="-9" cy="-2" r="3.5" fill="none" stroke="${col}"/><circle cx="9" cy="-2" r="3.5" fill="none" stroke="${col}"/><rect x="-3" y="-2" width="6" height="5" fill="${col}"/></g>`;
+const spot = (x, y) => `<g transform="translate(${x},${y})"><rect x="-8" y="-4" width="16" height="7" rx="2" fill="${C.ground}"/><line x1="-6" y1="3" x2="-7" y2="8" stroke="${C.ground}" stroke-width="1.5"/><line x1="6" y1="3" x2="7" y2="8" stroke="${C.ground}" stroke-width="1.5"/><rect x="-2" y="-9" width="4" height="5" fill="${C.ground}"/></g>`;
+const legend = (items, y) => items.map(([c, t, dash], i) => `<rect x="${12 + i * 96}" y="${y - 8}" width="10" height="10" rx="2" fill="${c}" ${dash ? `stroke="${C.unres}" stroke-dasharray="2 1"` : ""}/>${T(26 + i * 96, y + 1, t, "sm")}`).join("");
+const DIAG = {
+  carve() {
+    const cols = 16, rows = 9, s = 20, ox = 40, oy = 22, cx = 8, cy = 4.5;
+    let g = "";
+    for (let i = 0; i < cols; i++) for (let j = 0; j < rows; j++) {
+      const dx = i + 0.5 - cx, dy = j + 0.5 - cy, d = Math.hypot(dx / 2.2, dy / 1.5);
+      const shadow = dx > 0.5 && dy > 0.3 && dx < 5 && dy < 4 && d < 2.6;
+      const st = d < 1.05 ? "cand" : shadow || (d < 1.5) ? "unres" : "out";
+      g += `<rect x="${ox + i * s}" y="${oy + j * s}" width="${s - 1}" height="${s - 1}" fill="${st === "cand" ? C.cand : st === "unres" ? C.unres : "#8a94a6"}" opacity="${st === "out" ? .22 : st === "cand" ? .55 : .35}"/>`;
+    }
+    g += `<ellipse cx="${ox + cx * s}" cy="${oy + cy * s}" rx="34" ry="18" fill="${C.obj}" opacity=".85"/>`;
+    const cams = [[ox - 6, oy - 6], [ox + cols * s + 6, oy - 6], [ox - 6, oy + rows * s + 6]];
+    for (const [x, y] of cams) g += `<path d="M${x},${y} L${ox + cx * s - 30},${oy + cy * s - 22} L${ox + cx * s + 30},${oy + cy * s + 22} Z" fill="${C.cand}" opacity=".06"/><rect x="${x - 5}" y="${y - 4}" width="10" height="8" fill="${C.muted}"/>`;
+    return svgWrap(g + T(ox + cx * s, oy + cy * s + 4, "object", "sm", "middle").replace('class="sm"', 'class="sm" style="fill:#fff"') + T(200, 12, "top view · cameras in the corners and on the roof", "sm", "middle") + legend([["#8a94a655", "ruled out"], [C.cand, "candidate"], [C.unres, "unresolved (keep-out)"]], 222)) ;
+  },
+  targets() {
+    let g = `<line x1="10" y1="180" x2="390" y2="180" stroke="${C.muted}"/>`;
+    g += `<path d="M90,180 L90,110 Q90,70 140,62 L260,62 Q310,70 310,110 L310,150 L250,150 L250,180" fill="none" stroke="${C.cand}" stroke-width="1.5" stroke-dasharray="4 3"/>`;
+    g += `<path d="M110,180 L110,115 Q112,85 150,80 L250,80 Q290,85 292,115 L292,140 L235,140 L235,180 Z" fill="${C.obj}" opacity=".8"/>`;
+    const arr = (x, y, dx, dy, c) => `<line x1="${x}" y1="${y}" x2="${x + dx}" y2="${y + dy}" stroke="${c}" stroke-width="2.5" marker-end="url(#ah-${c === C.air ? "a" : "g"})"/>`;
+    g += `<defs>${["a", "g"].map((k) => `<marker id="ah-${k}" viewBox="0 0 6 6" refX="5" refY="3" markerWidth="5" markerHeight="5" orient="auto"><path d="M0,0L6,3L0,6z" fill="${k === "a" ? C.air : C.ground}"/></marker>`).join("")}</defs>`;
+    for (const x of [150, 185, 220, 255]) g += arr(x, 80, 0, -20, C.air);
+    g += arr(292, 118, 22, -10, C.air) + arr(110, 118, -22, -10, C.air);
+    g += arr(110, 160, -22, 0, C.ground) + arr(255, 140, 0, 20, C.ground) + arr(275, 140, 0, 20, C.ground) + arr(235, 165, 20, 0, C.ground);
+    g += T(200, 40, "tops and high sides → air", "sm", "middle") + T(395, 196, "undersides, low sides → ground", "sm", "end") + T(320, 98, "envelope", "sm");
+    return svgWrap(g + legend([[C.air, "air (drone)"], [C.ground, "ground (Spot)"], [C.cand, "envelope boundary"]], 222));
+  },
+  spot() {
+    let g = "";
+    for (let x = 30; x <= 370; x += 20) for (let y = 20; y <= 190; y += 20) g += `<circle cx="${x}" cy="${y}" r="1.2" fill="${C.muted}" opacity=".5"/>`;
+    g += `<ellipse cx="200" cy="100" rx="80" ry="42" fill="${C.cand}" opacity=".18" stroke="${C.cand}" stroke-dasharray="4 3"/><ellipse cx="200" cy="100" rx="58" ry="26" fill="${C.obj}" opacity=".8"/>`;
+    const st = [[90, 60], [150, 40], [250, 40], [310, 60], [330, 120], [270, 160], [170, 160], [90, 140]];
+    const home = [370, 190];
+    const tour = [home, ...st.slice(4), ...st.slice(0, 4), home];
+    g += `<polyline points="${tour.map((p) => p.join(",")).join(" ")}" fill="none" stroke="${C.ground}" stroke-width="1.5" stroke-dasharray="5 3"/>`;
+    for (const [x, y] of st) { const a = Math.atan2(100 - y, 200 - x), w = 0.32; g += `<path d="M${x},${y} L${x + 70 * Math.cos(a - w)},${y + 70 * Math.sin(a - w)} A70,70 0 0,1 ${x + 70 * Math.cos(a + w)},${y + 70 * Math.sin(a + w)} Z" fill="${C.ground}" opacity=".13"/><circle cx="${x}" cy="${y}" r="5" fill="${C.ground}"/>`; }
+    g += `<rect x="${home[0] - 9}" y="${home[1] - 9}" width="18" height="14" fill="none" stroke="${C.muted}"/>` + T(home[0] - 12, home[1] + 2, "SE home", "sm", "end");
+    g += T(30, 210, "● station (2 m grid, clear of envelope)  ◢ window  - - tour", "sm");
+    return svgWrap(g, 222);
+  },
+  fleet() {
+    const box = (x, y, w, h, t, c = C.line, sub = "") => `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="6" fill="var(--panel)" stroke="${c}" stroke-width="1.5"/>${T(x + w / 2, y + h / 2 + (sub ? -2 : 4), t, "lbl", "middle")}${sub ? T(x + w / 2, y + h / 2 + 12, sub, "sm", "middle") : ""}`;
+    const ar = (x1, y1, x2, y2, t = "") => `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${C.muted}" marker-end="url(#ahf)"/>${t ? T((x1 + x2) / 2 + 4, (y1 + y2) / 2 - 3, t, "sm") : ""}`;
+    let g = `<defs><marker id="ahf" viewBox="0 0 6 6" refX="5" refY="3" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0L6,3L0,6z" fill="${C.muted}"/></marker></defs>`;
+    g += box(10, 20, 120, 44, "Spot's plan", C.ground, "written before it moves") + ar(130, 42, 160, 42) + box(160, 20, 110, 44, "residual", C.air, "faces Spot will miss");
+    g += ar(270, 42, 292, 42) + box(284, 14, 112, 56, "fits one pack?", C.line, "incl. the trip home");
+    g += ar(320, 70, 250, 120, "yes") + ar(365, 70, 365, 120, "no");
+    g += box(170, 120, 130, 40, "1 Spirit", C.air) + drone(235, 175) + box(316, 120, 78, 40, "2 Spirits", C.air) + drone(338, 178) + drone(374, 178);
+    g += `<rect x="10" y="100" width="150" height="95" rx="6" fill="none" stroke="${C.unres}" stroke-dasharray="4 3"/>` + T(18, 118, "Floor: at least 1 flies", "lbl") + T(18, 136, "If Spot could do it alone,", "sm") + T(18, 150, "the drone lands when", "sm") + T(18, 164, "Spot is home, so scan time", "sm") + T(18, 178, "doesn't grow", "sm");
+    return svgWrap(g, 210);
+  },
+  drone() {
+    let g = `<line x1="10" y1="200" x2="200" y2="200" stroke="${C.muted}"/>`;
+    g += `<path d="M30,200 L30,130 Q34,100 70,96 L140,96 Q176,100 180,130 L180,200 Z" fill="${C.obj}" opacity=".8"/>`;
+    for (const [x, y] of [[60, 66], [100, 66], [140, 66], [192, 104]]) g += `<path d="M${x},${y} L${x - 20},${y + 34} L${x + 22},${y + 30} Z" fill="${C.air}" opacity=".18"/>` + drone(x, y);
+    g += `<line x1="100" y1="70" x2="100" y2="96" stroke="${C.air}" stroke-dasharray="2 2"/>` + T(104, 86, "~1.25 m", "sm") + T(20, 22, "Side: stops at the MotionCam's", "sm") + T(20, 34, "best range, scanner fixed 45° down", "sm");
+    g += `<line x1="210" y1="10" x2="210" y2="215" stroke="${C.line}"/>`;
+    g += `<rect x="230" y="50" width="150" height="120" rx="8" fill="${C.obj}" opacity=".8"/><rect x="230" y="50" width="75" height="120" fill="${C.air}" opacity=".25"/><rect x="305" y="50" width="75" height="120" fill="${C.cand}" opacity=".25"/>`;
+    g += `<path d="M245,60 L245,160 M260,160 L260,60 M275,60 L275,160 M290,160 L290,60" stroke="${C.air}" fill="none" stroke-width="1.3"/><path d="M320,60 L320,160 M335,160 L335,60 M350,60 L350,160 M365,160 L365,60" stroke="${C.cand}" fill="none" stroke-width="1.3"/>`;
+    g += drone(290, 110) + drone(320, 110, C.cand) + `<line x1="299" y1="96" x2="311" y2="96" stroke="${C.truth}" stroke-width="2"/>` + `<text x="305" y="90" class="sm" text-anchor="middle" style="fill:#fff">≥ 2 m</text>`;
+    g += T(222, 22, "Top: one strip each, same sweep;", "sm") + T(222, 34, "holds keep them ≥ 2 m apart", "sm") + T(230, 190, "drone 1", "sm") + T(330, 190, "drone 2", "sm");
+    return svgWrap(g, 222);
+  },
+  locate() {
+    let g = `<rect x="14" y="14" width="372" height="186" fill="none" stroke="${C.muted}" stroke-width="2"/>`;
+    const tg = []; for (let x = 40; x < 380; x += 48) { tg.push([x, 14]); tg.push([x, 200]); } for (let y = 50; y < 190; y += 48) { tg.push([14, y]); tg.push([386, y]); }
+    g += tg.map(([x, y]) => `<rect x="${x - 4}" y="${y - 4}" width="8" height="8" fill="var(--panel)" stroke="${C.ink || "var(--ink)"}"/><rect x="${x - 2}" y="${y - 2}" width="4" height="4" fill="var(--ink)"/>`).join("");
+    const sp = [120, 140], dr = [270, 80];
+    for (const t of [[40, 200], [14, 98], [136, 14], [232, 200]]) g += `<line x1="${sp[0]}" y1="${sp[1]}" x2="${t[0]}" y2="${t[1]}" stroke="${C.ground}" opacity=".55"/>`;
+    for (const t of [[328, 14], [386, 146], [232, 14], [386, 50]]) g += `<line x1="${dr[0]}" y1="${dr[1]}" x2="${t[0]}" y2="${t[1]}" stroke="${C.air}" opacity=".55" stroke-dasharray="3 2"/>`;
+    g += spot(...sp) + drone(...dr);
+    g += `<ellipse cx="255" cy="135" rx="30" ry="14" fill="${C.air}" opacity=".18"/><ellipse cx="282" cy="140" rx="30" ry="14" fill="${C.air}" opacity=".18"/>` + T(268, 165, "ICP on the overlap", "sm", "middle");
+    g += T(120, 165, "Spot: scanner sees the targets", "sm", "middle") + T(200, 222, "152 coded targets on four walls, surveyed once (0.5 mm)", "sm", "middle");
+    return svgWrap(g, 230);
+  },
+  fuse() {
+    const cloud = (x, y, c, n, seed) => { let s = "", r = seed; for (let i = 0; i < n; i++) { r = (r * 9301 + 49297) % 233280; const a = r / 233280; r = (r * 9301 + 49297) % 233280; const b = r / 233280; s += `<circle cx="${x + a * 46}" cy="${y + b * 30}" r="1.6" fill="${c}"/>`; } return s; };
+    let g = cloud(14, 30, C.ground, 40, 3) + T(37, 76, "Spot", "sm", "middle") + cloud(14, 95, C.air, 34, 7) + T(37, 141, "drone 1", "sm", "middle") + cloud(14, 160, C.air, 30, 11) + T(37, 206, "drone 2", "sm", "middle");
+    g += `<defs><marker id="ahu" viewBox="0 0 6 6" refX="5" refY="3" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0L6,3L0,6z" fill="${C.muted}"/></marker></defs>`;
+    for (const y of [45, 110, 175]) g += `<line x1="66" y1="${y}" x2="120" y2="110" stroke="${C.muted}" marker-end="url(#ahu)"/>`;
+    g += `<rect x="122" y="70" width="90" height="80" fill="none" stroke="${C.cand}" stroke-dasharray="4 3"/>`;
+    for (let i = 0; i < 6; i++) for (let j = 0; j < 5; j++) g += `<rect x="${128 + i * 13}" y="${76 + j * 13}" width="12" height="12" fill="${(i + j) % 3 ? C.cand : C.air}" opacity="${0.15 + ((i * j) % 4) * 0.12}"/>`;
+    g += T(167, 64, "crop to envelope", "sm", "middle") + T(167, 166, "1.5 mm voxel merge", "sm", "middle") + T(167, 178, "weights = 1/σ²", "sm", "middle");
+    g += `<line x1="214" y1="110" x2="246" y2="110" stroke="${C.muted}" marker-end="url(#ahu)"/><rect x="248" y="92" width="44" height="36" rx="4" fill="var(--panel)" stroke="${C.line}"/>` + T(270, 114, "PLY", "lbl", "middle");
+    g += `<line x1="292" y1="110" x2="316" y2="110" stroke="${C.truth}" stroke-dasharray="3 2" marker-end="url(#ahu)"/><rect x="318" y="80" width="72" height="60" rx="6" fill="${C.truth}" opacity=".08" stroke="${C.truth}"/>` + T(354, 100, "Judge", "lbl", "middle") + T(354, 114, "vs true mesh", "sm", "middle") + T(354, 127, "3 / 100 mm", "sm", "middle");
+    g += T(354, 160, "reads truth after", "sm", "middle") + T(354, 172, "the run only", "sm", "middle");
+    return svgWrap(g, 222);
+  },
+};
+
+function renderPlanning() {
+  const steps = ST().planning || [];
+  if (!steps.length) { $("#view").innerHTML = '<p class="note">No planning steps in this map.</p>'; return; }
+  const ul = (xs, f) => (xs || []).map(f).join("");
+  const nav = steps.map((p, i) => `<a href="#" data-pstep="${esc(p.id)}"><b>${i + 1}</b>${esc(p.name)}</a>`).join("");
+  const open = steps.filter((p) => p.open_loop).map((p) => `<li><b style="display:inline">${esc(p.name)}:</b> ${esc(p.open_loop)}</li>`).join("");
+  const body = steps.map((p, i) => `<div class="pstep" id="ps-${esc(p.id)}">
+    <div class="fig">${DIAG[p.diagram] ? DIAG[p.diagram]() : ""}<div class="cap">Schematic, not to scale.</div></div>
+    <div><h3><span class="k">${i + 1}</span>${esc(p.name)}</h3><div class="q">${esc(p.question)}</div>
+      <div class="chosen"><small>Chosen</small>${esc(p.chosen)}</div>
+      <ol>${ul(p.how, (h) => `<li>${esc(h)}</li>`)}</ol>
+      <div class="pcols"><div><div class="hd">Rejected</div>${ul(p.rejected, (r) => `<div class="rej"><b>${esc(r.option)}</b>: ${esc(r.why)}</div>`)}</div>
+        <div><div class="hd">Evidence</div>${ul(p.evidence, (e) => `<div class="evi">${esc(e.claim)} ${srcLink(e.source, "›")}</div>`)}</div></div>
+      ${p.open_loop ? `<div class="ol">${esc(p.open_loop)}</div>` : ""}
+      <div class="links">${decPills(p.decisions)}${planPills(p.plan)}${(p.modules || []).map((m) => `<span class="pill" data-m="${esc(m)}">${esc(m)}</span>`).join("")} <span class="src">${srcLink(p.source, "code spec")}</span></div></div></div>`).join("");
+  $("#view").innerHTML = `<div class="story">
+    <section><h2>How the scan is planned</h2><p class="lede">From "the cameras saw something change" to a scored cloud, in seven steps. Each shows what we chose, how it works, what we tried and rejected, and the evidence. Everything System decides uses only the hangar map, the installation and its own measurements.</p>
+    <div class="pnav">${nav}</div>
+    <div class="flowline"><span>camera frames</span>→<span>envelope</span>→<span>scan targets</span>→<span>Spot plan + residual</span>→<span>drone count</span>→<span>drone plan</span>→<span>scans + poses</span>→<span>one PLY</span>→<span>score</span></div>
+    <div class="openbox"><b>What is open-loop today</b>Every plan is made once, before the robots move, and is not revised from what they actually measure:<ul>${open}</ul></div>
+    ${body}</section></div>`;
+}
+
+function render() {
+  writeHash(); renderTabs(); renderBar(); renderClock();
+  ({ story: renderStory, planning: renderPlanning, decisions: renderDecisions, plan: renderPlan, map: renderMap, artifacts: renderArtifacts, roadmap: renderRoadmap })[S.tab]?.();
+  if (S.tab !== "plan") labelRecords();
+  if (S.tab !== "map") { $("#detail").className = ""; $("#detail").innerHTML = ""; } else renderDetail();
+}
+
+document.addEventListener("click", (ev) => {
+  const evidence = ev.target.closest("[data-evidence]");
+  if (evidence) { ev.preventDefault(); showEvidence(evidence.dataset.evidence); return; }
+  const t = ev.target.closest("[data-tab],[data-f],[data-m],[data-art],[data-close],[data-node],[data-stage],[data-sub],[data-pv],[data-obj],[data-onmap],[data-clearhl],[data-dec],[data-decst],[data-pstep]");
+  if (!t) return;
+  ev.stopPropagation();
+  if (!t.dataset.decst) S.dec = null;
+  const previousTab = S.tab;
+  if (t.dataset.pstep) { ev.preventDefault(); document.getElementById("ps-" + t.dataset.pstep)?.scrollIntoView({ behavior: "smooth", block: "start" }); return; }
+  if (t.dataset.dec) { S.dq = ""; S.dec = t.dataset.dec; S.tab = "decisions"; S.offDec.delete(decById()[S.dec]?.status); render(); return; }
+  if (t.dataset.decst) { const v = t.dataset.decst; S.offDec.has(v) ? S.offDec.delete(v) : S.offDec.add(v); render(); return; }
+  if (t.dataset.tab) { S.tab = t.dataset.tab; S.art = null; if (S.tab !== "map") S.hl = null; }
+  else if (t.dataset.node) { S.node = S.node === t.dataset.node && t.closest("#view") ? null : t.dataset.node; focusNode(S.node); S.tab = "plan"; }
+  else if (t.dataset.stage) { S.stage = t.dataset.stage; S.sub = null; S.node = null; S.pv = "stage"; }
+  else if (t.dataset.sub) { S.sub = t.dataset.sub; S.node = null; }
+  else if (t.dataset.pv) S.pv = t.dataset.pv;
+  else if (t.dataset.obj) { S.obj = S.obj === t.dataset.obj ? null : t.dataset.obj; if (t.dataset.go) { S.stage = t.dataset.go; S.sub = null; S.pv = "stage"; } }
+  else if ("clearhl" in t.dataset) S.hl = null;
+  else if (t.dataset.onmap) { S.hl = new Set(subtree(t.dataset.onmap).flatMap((r) => r.modules)); S.sel = null; S.tab = "map"; }
+  else if (t.dataset.f) { const set = t.dataset.f === "status" ? S.offStatus : S.offTrack; set.has(t.dataset.v) ? set.delete(t.dataset.v) : set.add(t.dataset.v); }
+  else if (t.dataset.m) { S.sel = S.sel === t.dataset.m && t.classList.contains("card") ? null : t.dataset.m; S.art = null; if (S.tab !== "map" && !t.closest("#detail")) S.tab = "map"; }
+  else if (t.dataset.art) { S.art = t.dataset.art; S.sel = null; S.tab = "map"; S.edges = "flows"; }
+  else if ("close" in t.dataset) S.sel = null;
+  if (previousTab !== S.tab) window.scrollTo(0, 0);
+  render();
+});
+document.addEventListener("change", (ev) => {
+  if (ev.target.id === "color") S.color = ev.target.value;
+  if (ev.target.id === "edges") S.edges = ev.target.value;
+  if (ev.target.id === "common") S.common = ev.target.checked;
+  render();
+});
+document.addEventListener("input", (ev) => {
+  if (ev.target.id === "dq") { S.dec = null; S.dq = ev.target.value; renderDecisions(); return; }
+  if (ev.target.id === "pq") { S.pq = ev.target.value; renderPlan(); return; }
+  if (ev.target.id !== "q") return;
+  S.q = ev.target.value; renderMap();
+});
+document.addEventListener("mouseover", (ev) => {
+  const c = ev.target.closest(".card"); const id = c ? c.dataset.m : null;
+  if (id !== S.hover) { S.hover = id; if (S.tab === "map" && !S.sel) drawEdges(); }
+});
+window.addEventListener("resize", () => S.tab === "map" && drawEdges());
+setInterval(renderClock, 30e3);
+
+// Live: served over HTTP, poll the JSON beside this page and redraw when it changes.
+async function poll() {
+  try {
+    const r = await fetch("system-map.json", { cache: "no-store" });
+    if (r.ok) { const text = await r.text(); if (text !== poll.last) { poll.last = text; D = JSON.parse(text); render(); } }
+  } catch (e) { /* offline or file:// — keep the inlined data */ }
+}
+if (window.self !== window.top) $("header h1").hidden = true;
+readHash();
+render();
+if (location.protocol.startsWith("http")) { poll(); setInterval(poll, 4000); }
+// One tooltip style, matching the app: native title tooltips (the browser's grey box) are moved
+// into this element on hover, so they never show.
+(() => {
+  const tip = document.createElement("div");
+  tip.className = "tip"; tip.setAttribute("role", "tooltip"); document.body.append(tip);
+  let cur = null;
+  const hide = () => { cur = null; tip.classList.remove("on"); };
+  document.addEventListener("pointerover", (e) => {
+    const el = e.target.closest?.("[title],[data-tip]");
+    if (!el) return hide();
+    if (el.hasAttribute("title")) { el.dataset.tip = el.getAttribute("title"); el.removeAttribute("title"); }
+    if (el === cur || !el.dataset.tip) return;
+    cur = el; tip.textContent = el.dataset.tip; tip.classList.add("on");
+    const b = el.getBoundingClientRect(), w = tip.offsetWidth, h = tip.offsetHeight;
+    let y = b.bottom + 6; if (y + h > innerHeight - 8) y = Math.max(8, b.top - h - 6);
+    tip.style.left = Math.min(innerWidth - w - 8, Math.max(8, b.left + b.width / 2 - w / 2)) + "px"; tip.style.top = y + "px";
+  });
+  document.addEventListener("pointerdown", hide);
+  document.addEventListener("scroll", hide, true);
+})();
+</script>
+</body>
+</html>

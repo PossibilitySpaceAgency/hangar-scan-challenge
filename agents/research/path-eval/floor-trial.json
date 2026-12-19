@@ -1,0 +1,58 @@
+{
+  "source": "3a9bdd6",
+  "patch": "agents/research/path-eval/handoff/floor-support.patch",
+  "climb_check": "4f872d8",
+  "stage": "ground-drone",
+  "seed": 7,
+  "judge_samples": 50000,
+  "edge_baseline": "c076210",
+  "placement_a_baseline": "c72d0dd",
+  "cases": {
+    "plate": {
+      "baseline": "agents/research/edge-cases/runs/plate-c076210/summary.json",
+      "placement": {
+        "x_m": -15.0,
+        "y_m": -12.0,
+        "yaw_deg": 40.0,
+        "z_m": 0.0
+      },
+      "before": {
+        "coverage_3mm": 0.37354,
+        "contacts": 3
+      },
+      "after": {
+        "coverage_3mm": 0.3946,
+        "contacts": 0
+      },
+      "passed": true
+    },
+    "wall": {
+      "baseline": "agents/research/edge-cases/runs/wall/summary.json",
+      "placement": {
+        "x_m": 38.0,
+        "y_m": 0.0,
+        "yaw_deg": 0.0,
+        "z_m": 0.0
+      },
+      "before": {
+        "coverage_3mm": 0.51838,
+        "contacts": 2
+      },
+      "after": {
+        "coverage_3mm": 0.48662,
+        "contacts": 0
+      },
+      "passed": false
+    }
+  },
+  "passed": false,
+  "decision": "Rejected. Near-wall coverage fell by 3.176 percentage points versus the historical baseline. This comparison does not isolate the floor change.",
+  "stopped": "Corey prioritized other jobs after two serial scans.",
+  "unrun": [
+    "small-a",
+    "concave-a",
+    "mast-a",
+    "rocket-a",
+    "b787-a"
+  ]
+}

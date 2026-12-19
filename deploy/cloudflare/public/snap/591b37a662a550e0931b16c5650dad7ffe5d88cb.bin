@@ -1,0 +1,300 @@
+{
+ "schema": "hsc.envelope_score/2",
+ "metric_version": "envelope/2",
+ "threshold_version": "envelope/1",
+ "thresholds": {
+  "retain_min": 0.999,
+  "open_max_exclusive": 0.5,
+  "candidate_min": 0.5
+ },
+ "volumes_m3": {
+  "excluded": 20622.375,
+  "ruled_out": 154485.625,
+  "candidate": 394.625,
+  "unresolved": 3057.375
+ },
+ "search_volume_m3": 157937.625,
+ "open_fraction": 0.021856729832425936,
+ "regions": 11,
+ "recovery_reason": null,
+ "sampling": {
+  "samples": 50000,
+  "seed": 3831650445
+ },
+ "components": [
+  {
+   "component": 0,
+   "samples": 41029,
+   "retained": 1.0,
+   "pass": true
+  },
+  {
+   "component": 1,
+   "samples": 2048,
+   "retained": 1.0,
+   "pass": true
+  },
+  {
+   "component": 2,
+   "samples": 2048,
+   "retained": 1.0,
+   "pass": true
+  },
+  {
+   "component": 3,
+   "samples": 2048,
+   "retained": 1.0,
+   "pass": true
+  },
+  {
+   "component": 4,
+   "samples": 2048,
+   "retained": 1.0,
+   "pass": true
+  },
+  {
+   "component": 5,
+   "samples": 2048,
+   "retained": 1.0,
+   "pass": true
+  },
+  {
+   "component": 6,
+   "samples": 2048,
+   "retained": 1.0,
+   "pass": true
+  },
+  {
+   "component": 7,
+   "samples": 2048,
+   "retained": 1.0,
+   "pass": true
+  },
+  {
+   "component": 8,
+   "samples": 2048,
+   "retained": 1.0,
+   "pass": true
+  },
+  {
+   "component": 9,
+   "samples": 2048,
+   "retained": 1.0,
+   "pass": true
+  },
+  {
+   "component": 10,
+   "samples": 2048,
+   "retained": 1.0,
+   "pass": true
+  },
+  {
+   "component": 11,
+   "samples": 2048,
+   "retained": 1.0,
+   "pass": true
+  },
+  {
+   "component": 12,
+   "samples": 2048,
+   "retained": 1.0,
+   "pass": true
+  },
+  {
+   "component": 13,
+   "samples": 1110,
+   "retained": 1.0,
+   "pass": true
+  },
+  {
+   "component": 14,
+   "samples": 2048,
+   "retained": 1.0,
+   "pass": true
+  },
+  {
+   "component": 15,
+   "samples": 2048,
+   "retained": 1.0,
+   "pass": true
+  },
+  {
+   "component": 16,
+   "samples": 2048,
+   "retained": 1.0,
+   "pass": true
+  },
+  {
+   "component": 17,
+   "samples": 2048,
+   "retained": 1.0,
+   "pass": true
+  },
+  {
+   "component": 18,
+   "samples": 1709,
+   "retained": 1.0,
+   "pass": true
+  },
+  {
+   "component": 19,
+   "samples": 2048,
+   "retained": 1.0,
+   "pass": true
+  },
+  {
+   "component": 20,
+   "samples": 1147,
+   "retained": 1.0,
+   "pass": true
+  },
+  {
+   "component": 21,
+   "samples": 2048,
+   "retained": 1.0,
+   "pass": true
+  },
+  {
+   "component": 22,
+   "samples": 2048,
+   "retained": 1.0,
+   "pass": true
+  },
+  {
+   "component": 23,
+   "samples": 2048,
+   "retained": 1.0,
+   "pass": true
+  },
+  {
+   "component": 24,
+   "samples": 2048,
+   "retained": 1.0,
+   "pass": true
+  },
+  {
+   "component": 25,
+   "samples": 2048,
+   "retained": 1.0,
+   "pass": true
+  },
+  {
+   "component": 26,
+   "samples": 2048,
+   "retained": 1.0,
+   "pass": true
+  },
+  {
+   "component": 27,
+   "samples": 2048,
+   "retained": 1.0,
+   "pass": true
+  },
+  {
+   "component": 28,
+   "samples": 2048,
+   "retained": 1.0,
+   "pass": true
+  },
+  {
+   "component": 29,
+   "samples": 2048,
+   "retained": 1.0,
+   "pass": true
+  },
+  {
+   "component": 30,
+   "samples": 2048,
+   "retained": 1.0,
+   "pass": true
+  },
+  {
+   "component": 31,
+   "samples": 2048,
+   "retained": 1.0,
+   "pass": true
+  },
+  {
+   "component": 32,
+   "samples": 2048,
+   "retained": 1.0,
+   "pass": true
+  },
+  {
+   "component": 33,
+   "samples": 2048,
+   "retained": 1.0,
+   "pass": true
+  },
+  {
+   "component": 34,
+   "samples": 2048,
+   "retained": 1.0,
+   "pass": true
+  },
+  {
+   "component": 35,
+   "samples": 2048,
+   "retained": 1.0,
+   "pass": true
+  },
+  {
+   "component": 36,
+   "samples": 2048,
+   "retained": 1.0,
+   "pass": true
+  },
+  {
+   "component": 37,
+   "samples": 2048,
+   "retained": 1.0,
+   "pass": true
+  },
+  {
+   "component": 38,
+   "samples": 2048,
+   "retained": 1.0,
+   "pass": true
+  },
+  {
+   "component": 39,
+   "samples": 2048,
+   "retained": 1.0,
+   "pass": true
+  },
+  {
+   "component": 40,
+   "samples": 2048,
+   "retained": 1.0,
+   "pass": true
+  },
+  {
+   "component": 41,
+   "samples": 2048,
+   "retained": 1.0,
+   "pass": true
+  }
+ ],
+ "thin_features": {},
+ "surface_share": {
+  "candidate": 1.0,
+  "unresolved": 0.0,
+  "ruled_out": 0.0,
+  "excluded": 0.0,
+  "outside_grid": 0.0
+ },
+ "surface_below_floor": 0.0,
+ "surface_retained": 1.0,
+ "true_cells": 1264,
+ "candidate_precision": 0.40038010769718085,
+ "candidate_to_surface_cells": 2.497626582278481,
+ "regions_touching_object": 1,
+ "checks": {
+  "E3_surface_retained": true,
+  "E5_useful": true
+ },
+ "timing_s": {
+  "sim": 1.2,
+  "system": 15.1
+ }
+}

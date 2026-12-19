@@ -1,0 +1,39 @@
+Verdict: FAIL — BP Blueprint Story and Decisions tabs, 635a4df^..f203180 (commits 635a4df, f203180 only)
+
+Reviewer: handoff-review (Claude, read-only). Range given by the caller; intervening commits from other threads ignored.
+
+## Gate
+
+- `uv run --locked --python /usr/bin/python3.12 sh tools/check.sh`: not rerun, per the caller. The caller reports it passed at f203180 (285 passed) after installing libegl1. **Inferred**, not observed by this reviewer.
+- `uv run --locked --python /usr/bin/python3.12 python tools/system_map.py --check`: `system_map: up to date` (**Observed**).
+- `uv run --locked --python /usr/bin/python3.12 pytest -q tests/test_system_map.py`: 11 passed (**Observed**).
+- f203180 is on origin/main (**Observed**).
+
+## Scope
+
+Changed: `agents/COLLAB.md` (one claim line), `agents/plan/README.md`, `agents/plan/blueprint.toml` (new), `agents/research/system-map/blueprint/{decisions,story,story-dark}.png` (new), `arch/README.md`, `arch/system-map.{html,json}`, `tests/test_system_map.py`, `tools/system_map.{py,html}`. All are in the caller's list. The ledger claim at `agents/COLLAB.md:682` names only `tools/system_map.{py,html}`, `tests/test_system_map.py`, `arch/system-map.*` and `agents/plan/blueprint.toml`. See B4.
+
+## Findings
+
+| # | Finding | Location | Grade | Block/note | Smallest fix |
+|---|---|---|---|---|---|
+| B1 | BOM numbers are stale, and the named source does not contain them. Blueprint says "13 of 20 sensors, about $453k (config/README.md)". `config/README.md` has neither number. README.md:7 at f203180 says "15 of 20 sensors, about $455k", after 939f3d6 (17:19 UTC, 3 min before f203180) added the SF45/B lidar. 13/$453k comes from the superseded 12/17 ledger entry (`agents/COLLAB.md:632`). | `agents/plan/blueprint.toml:14` | Observed | block | Use "15 of 20 sensors, about $455k" and cite `README.md` (or the BOM output), then regenerate. |
+| B2 | Wrong drone obstacle sensor. Step "scan" lists "Livox Mid-360" on the Spirits. The submitted assembly's obstacle sensor is LightWare SF45/B ×2 (`config/assemblies/ground-drone.toml:169-176`, `ref = "lightware-sf45b"`). Livox appears only in `agents/plan/gate-midnight.md:11` (pre-939f3d6) and `src/hangar/sim/experiments/drone/profiles.py`. The step's named source (`docs/how-a-scan-works.md`) names no product. A judge-facing page would contradict the BOM. | `agents/plan/blueprint.toml:55` | Observed | block | Replace "Livox Mid-360" with "LightWare SF45/B obstacle lidar". |
+| B3 | "About 30 drone batteries (D36)" is not backed by its source or the decision it cites. The limit's source is `docs/engineering.md#ground--drone-stage`, which has no such figure. D36 (`docs/design.md:334`) has no number. The only "~30" is `agents/plan/gate-midnight.md:38`, which says a *full* 787 takes "~30 one-pack Spirit sorties" for drone-primary scanning. "Finishing its tops" is a different claim. | `agents/plan/blueprint.toml:169,171` | Observed | block | Change it to "a full 787 by drone would take ~30 one-pack Spirit sorties", set `source = "agents/plan/gate-midnight.md"`, and drop "(D36)" from the number or move it to the "stress case" clause. |
+| B4 | Paths outside the ledger claim: `agents/plan/README.md`, `arch/README.md` and `agents/research/system-map/blueprint/*.png` are not in the BP claim line. The edits are correct docs-move-with-code changes, and no other open claim covers these paths (checked `agents/COLLAB.md`). | `agents/COLLAB.md:682` | Observed | block (procedural) | In the handoff entry, list the three paths as claimed and released. |
+| B5 | Law overreach: "Corey's decisions on 12/17 narrowed it to one Spot and two drones". No Decisions row sets two drones. D27 says "one ground robot and one drone", and D32 sets Spot. The two-Spirit quote ("2+ ascent spirits") exists only in the assembly justification (`config/assemblies/ground-drone.toml:129`), not as a design.md row. | `tools/system_map.html` (Story, "Why ground + drone" lede; diff line ~176) | Observed | block | Use "...narrowed it to Spot and drones (the fleet study set two Spirits)". Alternatively, add a Decisions row quoting the 20:07 PT message. That is the owner of design.md's call, not this thread's. |
+| N1 | Firewall wording: the Sim box says "The only code that reads the object", but the Judge box beside it says "Reads truth after the run". `docs/how-a-scan-works.md:18` has the same tension. design.md:28 scopes the firewall to the test-time path, and Judge/Evaluation read truth (D25). The rest of the box checks out: own process (`design.md:260`, `python -I -m hangar.pipeline.system_side`) and import contracts (`pyproject.toml:74ff`). | `tools/system_map.html` (`.fw` block, diff ~171) | Observed | note | Use "The only code that reads the object at test time". |
+| N2 | The Locate metric drops the qualifier. The source says the nav camera is within 1 point of a total station "on feature-rich objects". The 787 slab is 2.9 points (`docs/engineering.md:383`, `ground-drone.toml:167`). | `agents/plan/blueprint.toml:72` | Observed | note | Add "on feature-rich objects". |
+| N3 | The "next" for limit 1 ("Second views from the leftover time box...") is not in its named source `agents/research/accuracy/README.md`. It comes from the SS handoff (`agents/COLLAB.md:680`). The source's own next steps are AC-2/AC-3 (`agents/plan/gate-midnight.md:42`). | `agents/plan/blueprint.toml:152-153` | Observed | note | Cite the source it comes from, or use the AC-2/AC-3 wording. |
+| N4 | The Story bar calls every decision a "ruling" ("Decisions has every ruling verbatim"), but 3 are Preferences and 2 are Withdrawn. | `tools/system_map.html` (Story bar text, diff ~107) | Observed | note | Use "every decision verbatim". |
+| N5 | The thread tag "BP" collides with the existing "Claude BP (backend plan)" row and its claims (`agents/COLLAB.md:37,452`). That thread also once claimed `arch/README.md`. This makes ledger greps ambiguous. | `agents/COLLAB.md:682` | Observed | note | Use a distinct tag (e.g. "BPS") in the handoff entry. |
+| N6 | New screenshots are referenced nowhere, and they show the stale BOM line from B1. | `agents/research/system-map/blueprint/*.png` | Observed (unreferenced); Inferred (stale content, not opened) | note | Regenerate after B1–B3, and link them from `arch/README.md` or the handoff entry. |
+| N7 | No handoff entry yet (the ledger has only the claim). Expected, since this review precedes it. | `agents/COLLAB.md:682` | Observed | note | The handoff entry should name who, last passing command, current failure, measured result and next experiment, and release each path. |
+
+## Checked and fine
+
+- All other numbers match their sources: 100 % envelope, 31 vs 61 captures with a 2.0-point cost (58.1 vs 60.1), 0.3–0.8 mm, 0.906→0.91 mm / 7.1 mm / 2.65 mm, 98.6 % / 69.2 % / 30 min, ≤30 min (787 stress case is 30.3), 5–20 s + ~70 s, 45° mount, 85.2 % / 13 GB / 33 min–17 h (E), 31.6 % / 98 % / 12.8 h (D), 84.8 % (A+B), 0.9 mm / 7 mm wire, 82.9 % rocket, the camera models (Axis Q1809-LE ×4, LUCID TRT245S ×4) and the score weights (parsed from workflow.csv M1–M5, summing to 100).
+- Decisions and law: statuses are parsed from design.md, and an unknown status falls back to "Unconfirmed", never "Law". All 39 rows (D1–D39) sit in exactly one theme. The `lawnote` text matches D15. The blueprint.toml header calls itself a convention.
+- Source anchors in blueprint.toml resolve to real headings.
+- Standards: no new per-file ignores or DEBT entries. Generator errors are checked on unknown plan, module and decision ids and on duplicate themes (tested). Docs moved with code (`arch/README.md`, `agents/plan/README.md`). `tools/system_map.py` stays standard library only (tomllib).
+- Truth: the generator reads only docs and manifests. No object geometry, poses or `private.json`.

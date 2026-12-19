@@ -1,0 +1,70 @@
+/* BOM modal (project lead 12/18 09:33 PT: modal, more legible, hover cards). #bom is the scrim; .bom-win the window. */
+#bom-tab {flex:none;font-size:12px;white-space:nowrap;padding:5px;color:var(--ink)}
+#bom-tab[aria-expanded=true]{background:var(--raise)}
+.interval {font-size:11px;color:var(--dim);white-space:nowrap;font-weight:400}
+#bom:not([hidden]) {position:fixed;inset:0;z-index:500;background:var(--scrim);backdrop-filter:blur(3px);display:flex;align-items:center;justify-content:center}
+.bom-win {width:min(1440px,96vw);height:min(900px,94vh);background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);display:flex;flex-direction:column;font-variant-numeric:tabular-nums;overflow:hidden}
+.bom-heading,.bom-filter,.checks {display:flex;gap:10px;align-items:center}
+.bom-heading {padding:14px 16px 12px 20px;border-bottom:1px solid var(--line);font-size:12px;color:var(--dim)}
+.bom-heading>div {flex:1}
+.bom-heading .eyebrow {text-transform:uppercase;letter-spacing:.12em;font-size:11px;color:var(--acc);font-weight:600}
+.bom-heading h2 {margin:2px 0 2px;font:600 20px var(--font);color:var(--ink)}
+.bom-heading code {font-size:11px}
+.bom-heading .exports a {margin-left:6px}
+.bom-x svg {width:16px;height:16px}
+.bom-body {display:grid;grid-template-columns:minmax(0,1fr) min(28vw,400px);min-height:0;flex:1}
+.bom-body>div {overflow:auto;padding:16px 20px}
+.bom-detail {border-left:1px solid var(--line);overflow-wrap:anywhere;font-size:13px}
+.bom-detail h3 {margin:0 0 8px;font-size:11px;text-transform:uppercase;letter-spacing:.08em;color:var(--dim)}
+.bom-center {font-size:13px}
+.bom-center>* {min-width:0}
+.bom-win :focus-visible {outline:2px solid var(--acc);outline-offset:-2px}
+.totals {display:grid;grid-template-columns:2.2fr 1fr 1fr;color:var(--dim);gap:0}
+.totals>div+div {border-left:1px solid var(--line);padding-left:16px}
+.totals>div {padding-right:12px}
+.totals .l {display:block;font-size:12px}
+.totals b {display:block;font-size:26px;color:var(--ink);font-weight:600;margin:2px 0 4px}
+.totals b small {font-size:14px;color:var(--dim);font-weight:400}
+.totals b.fail {color:var(--bad)}
+.totals strong {font-size:30px;color:var(--ink);margin-right:8px;font-weight:600}
+.totals meter {width:100%}
+.confidence {height:6px;background:var(--line);display:flex;border-radius:3px;overflow:hidden;margin:8px 0 4px;gap:2px}
+.confidence i {background:currentColor}
+.totals .lg {font-size:11px;display:flex;gap:10px;flex-wrap:wrap}
+.split {display:flex;gap:2px;height:14px;margin:18px 0 6px;border-radius:3px;overflow:hidden}
+.split button {all:unset;cursor:pointer;min-width:3px}
+.split button:hover {filter:brightness(1.15)}
+.split-lg {display:flex;flex-wrap:wrap;gap:4px 14px;font-size:12px;color:var(--dim)}
+.split-lg button {all:unset;cursor:pointer;display:inline-flex;align-items:center;gap:5px}
+.split-lg button:hover {color:var(--ink)}
+.split-lg i,.bom-rows .sw {display:inline-block;width:9px;height:9px;border-radius:2px}
+.split-lg b {color:var(--ink);font-weight:500}
+.checks {flex-wrap:wrap;gap:6px;margin:12px 0 8px;font-size:12px;color:var(--dim)}
+.rules-sum {cursor:default;border-bottom:1px dotted var(--faint)}
+.bom-filter {padding:10px 0;border-top:1px solid var(--line);font-size:12px}
+.bom-filter input {accent-color:var(--acc);vertical-align:middle}
+.bom-filter input[type=search] {flex:1;background:var(--raise);border:1px solid var(--line);border-radius:4px;padding:7px 8px;color:inherit;font:13px var(--font)}
+.bom-rows table {width:100%;border-collapse:collapse}
+.bom-rows thead th {text-align:left;font-size:11px;font-weight:500;color:var(--dim);padding:6px;border-bottom:1px solid var(--line);position:sticky;top:-16px;background:var(--panel);z-index:1}
+.bom-rows tr[data-key] {cursor:pointer;border-bottom:1px solid color-mix(in srgb,var(--line) 55%,transparent)}
+.bom-rows td {padding:8px 6px;white-space:nowrap;vertical-align:top}
+.bom-rows td:first-child {white-space:normal;overflow-wrap:anywhere}
+.bom-rows td:first-child small {display:block;font-size:11px;color:var(--dim);inline-size:0;min-inline-size:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.bom-rows td .badge {margin-left:6px}
+.bom-rows .n {text-align:right}
+.bom-rows .subtotal th {font-size:13px;font-weight:600;padding:14px 6px 8px;color:var(--ink);text-align:left;border-bottom:2px solid var(--line);scroll-margin-top:28px}
+.bom-rows .subtotal th.n {text-align:right}
+.bom-rows .subtotal .sw {margin-right:8px}
+.bom-rows .subtotal.total th {font-size:15px;border-bottom:0;border-top:2px solid var(--ink)}
+.bom-rows .interval {margin-left:8px}
+.bom-rows summary {padding:10px 0;cursor:pointer}
+.bom-heading a {color:var(--blue)}
+@media(max-width:1200px){
+  .bom-body .bom-center,.bom-body .bom-detail {padding-inline:12px}
+  .totals>div {padding-right:6px}
+  .totals>div+div {padding-left:8px}
+  .totals strong {font-size:25px}
+  .bom-rows td,.bom-rows thead th {padding-inline:4px}
+}
+@media(max-width:980px){.bom-body{display:block;overflow:auto}}
+.totals .lg span { white-space:nowrap }

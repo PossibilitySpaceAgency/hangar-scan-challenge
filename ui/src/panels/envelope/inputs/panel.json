@@ -1,0 +1,1 @@
+{"id":"envelope.inputs","title":"Inputs and method","stage":"Envelope","sub_stage":"inputs","slot":"controls","order":1,"status":"fixed","tooltip":"Select a measured camera mask. The method and thresholds are read from the saved run."}

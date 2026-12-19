@@ -1,0 +1,1 @@
+{"id":"placement.coverage-stats","title":"Coverage of the search volume","stage":"Placement","sub_stage":"coverage","slot":"results","order":10,"status":"fixed","tooltip":"Raycast coverage of the empty search volume. Every figure carries its denominator (P3); the recount column is computed here from the cell arrays as a check on the stated figures."}
